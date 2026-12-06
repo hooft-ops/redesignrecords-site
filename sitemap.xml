@@ -7,4 +7,8 @@
     <image:image><image:loc>https://www.redesignrecords.com/covers/rr036.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.redesignrecords.com/covers/rr037.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://www.redesignrecords.com/privacy.html</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
 </urlset>
