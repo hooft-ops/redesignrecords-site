@@ -448,13 +448,13 @@ const litWord=st=>{const w=Math.floor(st/2)%words.length;if(w!==lastW){words.for
 
 // release status: one place decides Soon / Pre-order / Beatport exclusive / Buy, everywhere on the page
 const LABEL_BP='https://www.beatport.com/label/redesign-records/99354';
-const REL={
-  rr036:{out:'2026-12-11T00:00:00+01:00',buy:'',preorder:'',exclusiveUntil:''},
-  rr037:{out:'2027-01-15T00:00:00+01:00',buy:'',preorder:'',exclusiveUntil:''}};
-const relState=k=>{const r=REL[k],now=Date.now();
-  if(now<Date.parse(r.out))return r.preorder?{t:'Pre-order on Beatport',href:r.preorder}:{t:'Soon on Beatport'};
-  if(r.exclusiveUntil&&now<Date.parse(r.exclusiveUntil))return{t:'Beatport exclusive',href:r.buy||LABEL_BP};
-  return{t:'Buy on Beatport',href:r.buy||LABEL_BP}};
+const REL={ // url = the track page on Beatport (one link per release); dates as entered in AMPsuite
+  rr036:{url:'',out:'2026-12-11T00:00:00+01:00',preorderFrom:'',exclusiveUntil:''},
+  rr037:{url:'',out:'2027-01-15T00:00:00+01:00',preorderFrom:'',exclusiveUntil:''}};
+const relState=k=>{const r=REL[k],now=Date.now(),on=d=>d&&now>=Date.parse(d);
+  if(now<Date.parse(r.out))return r.url&&on(r.preorderFrom)?{t:'Pre-order on Beatport',href:r.url}:{t:'Soon on Beatport'};
+  if(r.exclusiveUntil&&now<Date.parse(r.exclusiveUntil))return{t:'Beatport exclusive',href:r.url||LABEL_BP};
+  return{t:'Buy on Beatport',href:r.url||LABEL_BP}};
 const buyHTML=(k,cls)=>{const st=relState(k);return st.href?`<a class="${cls}" href="${esc(st.href)}">${st.t}</a>`:`<span class="${cls} soon" aria-disabled="true">${st.t}</span>`};
 document.querySelectorAll('[data-buy]').forEach(el=>{el.outerHTML=buyHTML(el.dataset.buy,el.dataset.cls)});
 
