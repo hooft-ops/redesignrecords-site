@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redesign Records</title>
+<meta name="description" content="Redesign Records. Built for the underground. Techno from Ibiza.">
+<meta property="og:title" content="Redesign Records">
+<meta property="og:description" content="Built for the underground. Techno from Ibiza.">
+<meta property="og:image" content="https://redesignrecords.com/covers/rr036.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/redesign-logo-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a dark room at 3 AM. Few words, hard contrast, nothing corporate.
+   IDEA: the label as a drum machine. The logo is the kick, the page is the sequencer.
+   PICTURE: the Redesign wordmark huge in the dark, punching on every kick of Turismo (140 BPM), a 16-step row lighting underneath.
+   COLOUR and TYPE: black, white, three greys. Jost (Futura lineage, like the covers), caps for catalogue numbers only.
+   LAYOUT: full-screen logo, ticker, latest release, then the whole catalogue as a black and white cover wall. */
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--g1:#8a8a8a;--g2:#2a2a2a;--g3:#121212;--k:0;--j:0;--bpm:140}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,"Futura","Century Gothic",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* grit */
+.grain{position:fixed;inset:-50%;z-index:50;pointer-events:none;opacity:.13;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .5s steps(1) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-7%,4%)}40%{transform:translate(5%,-6%)}60%{transform:translate(-3%,8%)}80%{transform:translate(8%,2%)}}
+.scratch{position:fixed;inset:0;z-index:49;pointer-events:none;opacity:.05;background:repeating-linear-gradient(90deg,#fff0 0 37px,#fff 37px 38px,#fff0 38px 211px)}
+.logo{filter:drop-shadow(0 0 calc(var(--k)*36px) #fff8)}
+.names,.latest h3,.tmp h2,.words{filter:url(#rough)}
+.kb img,.card img{filter:contrast(1.18) brightness(.92)}
+/* top bar */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(4vw,16px);background:#000d;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.top img{height:20px;width:auto}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14px;font-weight:500;letter-spacing:.04em}
+.top nav a{text-decoration:none;opacity:.75;padding:10px 0}
+.top nav a:hover{opacity:1}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;isolation:isolate;padding:96px max(5vw,16px) 64px}
+.hero::before{content:"";position:absolute;inset:-20%;z-index:-2;background:radial-gradient(closest-side,#fff 0%,#fff0 70%);opacity:calc(var(--k)*.07);transform:scale(calc(.8 + var(--k)*.25))}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.12;mix-blend-mode:screen;
+ background:repeating-linear-gradient(0deg,#ffffff08 0 1px,#0000 1px 3px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:-3}
+.vig{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,#0000 40%,#000 100%)}
+.core{display:grid;justify-items:center;gap:clamp(28px,5vh,56px);width:100%}
+.logo{width:min(84vw,1100px);height:auto;transform:translateX(calc(var(--j)*1px)) scale(calc(1 + var(--k)*.065));will-change:transform}
+.steps{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:clamp(3px,.7vw,8px);width:min(84vw,1100px)}
+.steps i{height:clamp(6px,1vw,10px);background:var(--g2);transition:background .06s}
+.steps i:nth-child(4n+1){background:#3c3c3c}
+.steps i.on{background:#fff}
+.tag{margin:0;font-size:clamp(16px,2vw,20px);font-weight:400;color:#8f8f8f;letter-spacing:.02em;text-align:center}
+.sound{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 22px;border:1px solid #fff;background:#000;color:#fff;cursor:pointer;font-weight:500;letter-spacing:.06em;font-size:15px}
+.sound:hover,.sound[aria-pressed=true]{background:#fff;color:#000}
+.sound b{font-weight:700}
+.bars{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
+.bars span{width:3px;background:currentColor;height:30%}
+.sound[aria-pressed=true] .bars span{animation:eq .43s infinite alternate}
+.bars span:nth-child(2){animation-delay:-.2s!important}.bars span:nth-child(3){animation-delay:-.1s!important}
+@keyframes eq{to{height:100%}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.kb{overflow:hidden;aspect-ratio:1;background:var(--g3)}
+.kb img{width:100%;height:100%;object-fit:cover;animation:kb 28s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.12) translate(-2%,-1%)}}
+/* ticker */
+.tick{overflow:hidden;border-block:1px solid var(--g2);background:#000;white-space:nowrap}
+.tick div{display:inline-flex;gap:48px;padding:14px 0;animation:run calc(60s/var(--bpm)*32) linear infinite;font-weight:700;letter-spacing:.08em;font-size:clamp(15px,1.6vw,18px)}
+.tick span{flex:none}
+.tick em{font-style:normal;color:var(--g1);font-weight:400}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* sections */
+.band{padding:clamp(48px,7vw,110px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h2{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 8px;font-weight:900;letter-spacing:-.01em;text-wrap:balance}
+.sub{margin:0 0 clamp(28px,4vw,48px);color:var(--g1);font-size:17px}
+
+/* latest */
+.latest{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.latest .cover{aspect-ratio:1;background:var(--g3);transform:scale(calc(1 + var(--k)*.012))}
+.cat{font-weight:700;letter-spacing:.08em;font-size:15px;color:var(--g1)}
+.latest h3{font-size:clamp(44px,8vw,104px);line-height:.95;margin:10px 0 6px;font-weight:900;text-transform:uppercase}
+.latest .who{font-size:clamp(18px,2vw,22px);margin:0 0 22px}
+.date{display:inline-block;border:1px solid var(--g2);padding:8px 14px;font-size:15px;margin-bottom:26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:#fff;color:#000;text-decoration:none;font-weight:700;letter-spacing:.05em;font-size:15px;border:1px solid #fff}
+.btn.ghost{background:#000;color:#fff}
+.btn:hover{background:#000;color:#fff}.btn.ghost:hover{background:#fff;color:#000}
+
+/* catalogue */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(16px,2.4vw,32px)}
+.dig{display:block;position:relative;margin-top:clamp(56px,8vw,120px);text-decoration:none;overflow:hidden;border-block:1px solid var(--g2);padding:clamp(20px,3vw,40px) 0;background:#000}
+.dig-row{white-space:nowrap;font-weight:900;font-size:clamp(56px,11vw,160px);line-height:1;letter-spacing:-.02em;color:#161616;animation:run calc(60s/var(--bpm)*64) linear infinite;width:max-content;transition:-webkit-text-stroke-color .3s}
+.dig-row.rev{animation-direction:reverse;color:#0e0e0e}
+.dig-row span{padding-right:.35em}
+.dig-row{transition:color .4s}.dig:hover .dig-row,.dig:focus-visible .dig-row{color:#3a3a3a}.dig:hover .dig-row.rev{color:#262626}
+.dig-cta{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;pointer-events:none;background:radial-gradient(60% 70% at 50% 50%,#000e 30%,#0000 75%)}
+.dig-cta span{font-size:clamp(28px,4.4vw,56px);font-weight:900;line-height:1.05}
+.dig-cta b{font-weight:500;letter-spacing:.06em;font-size:clamp(15px,1.5vw,18px);border:1px solid #fff;padding:12px 20px;transition:background .2s,color .2s}
+.dig:hover .dig-cta b{background:#fff;color:#000}
+.card{display:flex;flex-direction:column;background:#000}
+.card .img{position:relative;aspect-ratio:1;background:var(--g3);overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .2s}
+.card:hover img{transform:scale(1.04);filter:contrast(1.25)}
+.card .no{position:absolute;left:0;top:0;background:#000;padding:5px 9px;font-weight:700;font-size:13px;letter-spacing:.08em}
+.card .meta{padding:12px 0 0;display:grid;gap:2px}
+.card .t{font-weight:700;font-size:17px;line-height:1.25}
+.card .a{color:var(--g1);font-size:15px;line-height:1.35}
+.card .buy{margin-top:10px;display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;letter-spacing:.06em;text-decoration:none;border-top:1px solid var(--g2);padding-top:2px}
+.card .buy:hover{text-decoration:underline}
+.card .arch{margin-top:10px;min-height:44px;display:flex;align-items:center;font-size:14px;color:#5c5c5c;border-top:1px solid var(--g2)}
+
+/* artists */
+.artists{border-top:1px solid var(--g2);padding-block:clamp(64px,9vw,140px)}
+.names{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:.05em 0;font-size:clamp(36px,6.6vw,96px);font-weight:900;line-height:1.04;text-transform:uppercase;letter-spacing:-.015em}
+.names li{color:#1a1a1a;transition:color .2s,-webkit-text-stroke-color .2s;cursor:default}
+.names li::after{content:"/";color:#262626;font-weight:400;margin:0 .28em}
+.names li:last-child::after{content:none}
+.names li.lit{color:#fff}
+.names li:hover{color:transparent;-webkit-text-stroke:1px #fff}
+/* midnight project */
+.tmp{border-top:1px solid var(--g2);position:relative;overflow:hidden}
+.tmp .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:end}
+.tmp h2{font-size:clamp(44px,8vw,112px);line-height:.92;text-transform:uppercase;margin-bottom:24px}
+.tmp p{font-size:clamp(18px,1.8vw,21px);color:#cfcfcf;max-width:34ch;margin:0 0 28px}
+.clock{border:1px solid var(--g2);padding:clamp(20px,3vw,36px)}
+.clock small{display:block;color:var(--g1);font-size:14px;letter-spacing:.06em;margin-bottom:12px}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;font-variant-numeric:tabular-nums}
+.cd div{display:grid;gap:2px}.cd b{font-size:clamp(34px,5vw,64px);font-weight:900;line-height:1}.cd span{color:var(--g1);font-size:13px}
+.clock .when{margin:18px 0 0;color:#cfcfcf;font-size:15px}
+/* world */
+.world{border-top:1px solid var(--g2)}
+.words{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.1em .45em;font-size:clamp(34px,6.4vw,92px);font-weight:900;line-height:1.02;text-transform:uppercase}
+.words li{color:#1c1c1c;transition:color .25s}
+.words li.lit{color:#fff}
+.world p{margin:clamp(24px,3vw,40px) 0 0;font-size:clamp(18px,1.8vw,21px);color:#cfcfcf;max-width:46ch}
+@media(max-width:760px){.tmp .wrap{grid-template-columns:minmax(0,1fr)}}
+/* about + footer */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start;border-top:1px solid var(--g2)}
+.about p{margin:0 0 16px;font-size:clamp(17px,1.6vw,19px);color:#d8d8d8;max-width:60ch}
+.links{display:grid;gap:0;border-top:1px solid var(--g2)}
+.links a{display:flex;justify-content:space-between;align-items:center;min-height:64px;border-bottom:1px solid var(--g2);text-decoration:none;font-size:clamp(20px,2.4vw,28px);font-weight:700}
+.links a span{color:var(--g1);font-size:15px;font-weight:400}
+.links a:hover{padding-left:10px;transition:padding .2s}
+footer{padding:48px max(5vw,16px) 40px;border-top:1px solid var(--g2);display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center;color:var(--g1);font-size:14px}
+footer img{height:22px;width:auto;opacity:.9}
+footer .loc{color:#fff;font-weight:500;letter-spacing:.06em}
+
+@media(max-width:600px){.logo,.steps{width:86vw}.hero{padding-top:84px}.cd b{font-size:clamp(30px,9vw,44px)}.dig-cta span{font-size:30px}.top nav{gap:4px 16px}}
+@media(max-width:760px){.latest,.about{grid-template-columns:minmax(0,1fr)}.top nav a:not(.keep){display:none}}
+@media(prefers-reduced-motion:reduce){.grain{animation:none}.dig-row{animation:none}.rv{opacity:1;transform:none}.kb img{animation:none}.logo,.latest .cover,.hero::before{transform:none!important;filter:none!important}.tick div{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="3"/></filter></svg>
+<div class="grain" aria-hidden="true"></div><div class="scratch" aria-hidden="true"></div>
+<header class="top">
+  <a href="#top" aria-label="Redesign Records, back to top"><img src="assets/redesign-logo-white.png" alt="Redesign"></a>
+  <nav>
+    <a href="#latest">Turismo</a>
+    <a href="#artists" class="keep">Artists</a>
+    <a href="#midnight">The Midnight Project</a>
+    <a href="https://www.beatport.com/label/redesign-records/99354" class="keep">Beatport</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Redesign Records">
+  <canvas id="fx" aria-hidden="true"></canvas><div class="vig" aria-hidden="true"></div>
+  <div class="core">
+    <h1 style="margin:0"><img class="logo" id="logo" src="assets/redesign-logo-rough.png" alt="Redesign Records" width="1400" height="286"></h1>
+    <div class="steps" id="steps" aria-hidden="true"></div>
+    <button class="sound" id="sound" aria-pressed="false"><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span><span id="slabel">Sound on <b>RR036 Turismo</b></span></button>
+  </div>
+</section>
+
+<div class="tick" aria-hidden="true"><div id="tick"></div></div>
+
+<section class="band" id="latest">
+  <div class="wrap latest">
+    <div class="kb cover rv"><img src="covers/rr036.jpg" alt="RR036 Sebastiaan Hooft, Turismo cover" width="800" height="800"></div>
+    <div class="rv">
+      <div class="cat">RR036 &middot; New release</div>
+      <h3>Turismo</h3>
+      <p class="who">Sebastiaan Hooft</p>
+      <div class="date">Out Friday 11 December 2026</div>
+      <div class="btns">
+        <a class="btn" href="https://www.beatport.com/label/redesign-records/99354">Buy on Beatport</a>
+        <a class="btn ghost" href="#releases">Full catalogue</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band artists" id="artists">
+  <div class="wrap">
+    <div class="cat rv" style="margin-bottom:22px">Released on Redesign</div>
+    <ul class="names rv" id="names"></ul>
+  </div>
+</section>
+
+<section id="releases">
+  <a class="dig" href="https://www.beatport.com/label/redesign-records/99354" aria-label="Dig the full Redesign Records catalogue on Beatport">
+    <div class="dig-row" id="digrow" aria-hidden="true"></div>
+    <div class="dig-row rev" id="digrow2" aria-hidden="true"></div>
+    <div class="dig-cta"><span>Dig the full catalogue</span><b>RR001 &ndash; RR036 on Beatport &nearr;</b></div>
+  </a>
+</section>
+
+<section class="band tmp" id="midnight">
+  <div class="wrap">
+    <div class="rv">
+      <div class="cat">Every Wednesday &middot; 6:00 CET</div>
+      <h2>The Midnight Project</h2>
+      <p>The Midnight Project is a weekly techno discovery podcast by Ibiza-based DJ Sebastiaan Hooft. One hour of new and unreleased techno, picked from hundreds of promos every week.</p>
+      <div class="btns">
+        <a class="btn" href="https://sebastiaanhooft.com/the-midnight-project">Listen now</a>
+        <a class="btn ghost" href="https://www.1001tracklists.com/source/80bhhv/the-midnight-project/index.html">Tracklists</a>
+      </div>
+    </div>
+    <div class="clock rv" aria-live="off">
+      <small>Next episode in</small>
+      <div class="cd" id="cd"><div><b>0</b><span>days</span></div><div><b>00</b><span>hours</span></div><div><b>00</b><span>minutes</span></div><div><b>00</b><span>seconds</span></div></div>
+      <p class="when" id="when">Wednesday, 6:00 CET</p>
+    </div>
+  </div>
+</section>
+
+<section class="band world" id="world">
+  <div class="wrap">
+    <div class="cat rv" style="margin-bottom:22px">The world around the music</div>
+    <ul class="words rv" id="words"><li>Ravers</li><li>Coffee nerds</li><li>Gym rats</li><li>Crate diggers</li><li>Night owls</li><li>Island dwellers</li><li>Plant eaters</li><li>Early birds</li><li>Wanderers</li><li>Dog people</li></ul>
+    <p class="rv">Music first, always. The people who tune in to The Midnight Project every Wednesday are the Midnighters. Come and find us.</p>
+  </div>
+</section>
+
+<section class="band" id="label">
+  <div class="wrap about" style="padding-top:clamp(40px,5vw,72px)">
+    <div>
+      <h2 class="rv">The label</h2>
+      <p>Built for the underground. Techno from Ibiza.</p>
+    </div>
+    <div class="links">
+      <a href="https://www.beatport.com/label/redesign-records/99354">Beatport <span>Buy the tracks</span></a>
+      <a href="https://www.instagram.com/redesignrecords/">Instagram <span>@redesignrecords</span></a>
+      <a href="https://sebastiaanhooft.com/the-midnight-project">The Midnight Project <span>Weekly podcast</span></a>
+      <a href="https://sebastiaanhooft.com">Sebastiaan Hooft <span>Artist site</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="assets/redesign-logo-white.png" alt="Redesign">
+  <span class="loc">Es Cubells, Ibiza</span>
+  <span>&copy; <span id="yr">2026</span> Redesign Records &middot; founded by Sebastiaan Hooft</span>
+</footer>
+
+<audio id="aud" src="assets/turismo-teaser.mp3" preload="none" loop playsinline></audio>
+
+<script>
+{
+const BP='https://www.beatport.com/release/';
+const SH='Sebastiaan Hooft';
+// [cat, artist, title, beatport path or '']
+const R=[
+['RR036',SH,'Turismo',''],
+['RR035',SH,'Paws','paws/7193444'],
+['RR034','Sebastiaan Hooft, Bruno Power, Laybe',"Let's Go (Slim Black Remix)",'lets-go-slim-black-remix/6958927']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const card=r=>{const[c,a,t,b]=r;const buy=c==='RR036'
+  ?`<a class="buy" href="https://www.beatport.com/label/redesign-records/99354">Out 11.12.2026 &rarr;</a>`
+  :b?`<a class="buy" href="${BP+esc(b)}">Buy on Beatport &rarr;</a>`:`<span class="arch">Archive</span>`;
+  return `<article class="card rv"><div class="img"><img loading="lazy" src="covers/${c.toLowerCase()}.jpg" alt="${esc(c+' '+a+', '+t)} cover" width="800" height="800"><span class="no">${c}</span></div><div class="meta"><span class="t">${esc(t)}</span><span class="a">${esc(a)}</span>${buy}</div></article>`};
+
+
+const tk=['RR036 <em>Sebastiaan Hooft</em> Turismo <em>out 11.12.2026</em>','Redesign Records <em>Ibiza</em>','Built for the underground'];
+document.getElementById('tick').innerHTML=[...tk,...tk,...tk,...tk].map(s=>`<span>${s}</span><span>&mdash;</span>`).join('');
+{const cats=[];for(let i=36;i>=1;i--)cats.push('RR'+String(i).padStart(3,'0'));const h=cats.map(c=>`<span>${c}</span>`).join('');document.getElementById('digrow').innerHTML=h+h;const h2=[...cats].reverse().map(c=>`<span>${c}</span>`).join('');document.getElementById('digrow2').innerHTML=h2+h2}
+const ARTISTS=['Sebastiaan Hooft','Haddock','Misjn','Charles Mooyaart','Slim Black','Fabio Salvati','Hans J','Saints (CL)','Paula Sanz','Raftek','Silvius','Laybe','Bruno Power','Emison'];
+const namesEl=document.getElementById('names');namesEl.innerHTML=ARTISTS.map(n=>`<li>${esc(n)}</li>`).join('');
+const nameLis=[...namesEl.children];
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// beat engine
+const BPM=140,BEAT=60/BPM,STEP=BEAT/4;
+const steps=document.getElementById('steps');steps.innerHTML='<i></i>'.repeat(16);const cells=[...steps.children];
+const root=document.documentElement,aud=document.getElementById('aud'),btn=document.getElementById('sound'),lab=document.getElementById('slabel');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ctx=null,an=null,buf=null,env=0,avg=0,last=-1,t0=performance.now();
+const startAudio=async()=>{
+  if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(AC){ctx=new AC();const src=ctx.createMediaElementSource(aud);an=ctx.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=0;buf=new Uint8Array(an.frequencyBinCount);src.connect(an);an.connect(ctx.destination)}}
+  if(ctx&&ctx.state==='suspended')await ctx.resume();
+  await aud.play();
+};
+btn.addEventListener('click',async()=>{
+  if(aud.paused){try{await startAudio();btn.setAttribute('aria-pressed','true');lab.innerHTML='Sound off <b>RR036 Turismo</b>'}catch(e){lab.textContent='Audio blocked by this browser'}}
+  else{aud.pause();btn.setAttribute('aria-pressed','false');lab.innerHTML='Sound on <b>RR036 Turismo</b>'}
+});
+// haze and light beams
+const fx=document.getElementById('fx'),fc=fx.getContext('2d');
+const small=matchMedia('(max-width:700px)').matches;const DPR=small?1:Math.min(window.devicePixelRatio||1,1.5);let heroOn=true;new IntersectionObserver(es=>{heroOn=es[0].isIntersecting}).observe(document.querySelector('.hero'));let tbuf=null;
+const fit=()=>{fx.width=Math.round(fx.clientWidth*DPR);fx.height=Math.round(fx.clientHeight*DPR)};
+const fitObs=new ResizeObserver(fit);fitObs.observe(fx);
+const blobs=[...Array(small?3:6)].map((_,i)=>({x:Math.random(),y:.3+Math.random()*.6,r:.35+Math.random()*.35,s:.02+Math.random()*.03,p:i*1.7}));
+const drawFx=(t,k)=>{const W=fx.width,H=fx.height;if(!W)return;fc.globalCompositeOperation='source-over';fc.fillStyle='#000';fc.fillRect(0,0,W,H);fc.globalCompositeOperation='lighter';
+  for(const b of blobs){const x=(b.x+Math.sin(t*b.s+b.p)*.18)*W,y=(b.y+Math.cos(t*b.s*.8+b.p)*.08)*H,r=b.r*Math.max(W,H);
+    const g=fc.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,255,255,${.01+k*.03})`);g.addColorStop(1,'rgba(255,255,255,0)');fc.fillStyle=g;fc.fillRect(0,0,W,H)}
+  for(let i=0;i<3;i++){const ox=W*(.2+.3*i),a=Math.sin(t*.13+i*2.1)*.5,len=H*1.4,w=W*.05;
+    fc.save();fc.translate(ox,-H*.05);fc.rotate(a);const g=fc.createLinearGradient(0,0,0,len);g.addColorStop(0,`rgba(255,255,255,${.045+k*.09})`);g.addColorStop(1,'rgba(255,255,255,0)');
+    fc.fillStyle=g;fc.beginPath();fc.moveTo(-2,0);fc.lineTo(2,0);fc.lineTo(w,len);fc.lineTo(-w,len);fc.closePath();fc.fill();fc.restore()}
+};
+const frame=now=>{
+  let k,pos;
+  if(!aud.paused&&an){
+    an.getByteFrequencyData(buf);
+    const bin=ctx.sampleRate/an.fftSize;let s=0,n=0;for(let i=Math.max(1,Math.floor(40/bin));i<=Math.ceil(130/bin);i++){s+=buf[i];n++}
+    const v=s/n/255;avg=avg*.97+v*.03;const hit=Math.max(0,(v-avg*.92))/(1-avg*.92+1e-3);
+    env=Math.max(hit*1.6,env*.86);k=Math.min(1,env);pos=aud.currentTime;
+  }else{pos=(now-t0)/1000;const ph=(pos%BEAT)/BEAT;k=Math.exp(-ph*7)*.55}
+  if(still)k=0;
+  root.style.setProperty('--k',k.toFixed(3));
+  root.style.setProperty('--j',(k>.8&&Math.random()<.35?(Math.random()-.5)*14:0).toFixed(1));
+  if(heroOn)drawFx(now/1000,k)
+  const st=Math.floor(pos/STEP)%16;
+  if(st!==last){if(last>=0)cells[last].classList.remove('on');cells[st].classList.add('on');last=st;if(st%4===0){litWord(Math.floor(pos/BEAT));litName(Math.floor(pos/BEAT))}}
+  requestAnimationFrame(frame);
+};
+requestAnimationFrame(frame);
+
+// countdown to next Wednesday 6:00 Amsterdam time
+const cdB=[...document.querySelectorAll('#cd b')];
+const ams=d=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(d).map(x=>[x.type,x.value]));return Date.UTC(+p.year,p.month-1,+p.day,+p.hour,+p.minute,+p.second)-d.getTime()};
+const nextEp=()=>{const now=new Date();let t=new Date(now.getTime());for(let i=0;i<8;i++){const c=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()+i,6,0,0));const real=new Date(c.getTime()-ams(c));const wd=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short'}).format(real);if(wd==='Wed'&&real>now)return real}return now};
+let target=nextEp();
+const tickCd=()=>{let s=Math.max(0,Math.floor((target-Date.now())/1000));if(s===0){target=nextEp()}const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];v.forEach((n,i)=>cdB[i].textContent=i?String(n).padStart(2,'0'):n)};
+tickCd();setInterval(tickCd,1000);
+const words=[...document.querySelectorAll('#words li')];let lastW=-1;
+const litName=b=>{if(!nameLis)return;const i=b%nameLis.length;nameLis.forEach((x,j)=>x.classList.toggle('lit',j===i))};
+const litWord=st=>{const w=Math.floor(st/2)%words.length;if(w!==lastW){words.forEach((x,i)=>x.classList.toggle('lit',i===w));lastW=w}};
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
