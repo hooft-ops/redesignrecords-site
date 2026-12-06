@@ -8,5 +8,4 @@ Static website for Redesign Records, served by GitHub Pages.
 
 To feature a new release:
 1. Add `covers/rrNNN.jpg` (800 px, black and white) and a short MP3 teaser in `assets/`.
-2. In `index.html`, add the release at the top of `TRACKS` (the DJ deck shows the newest three).
-3. Update the Latest section and the ticker.
+2. In `index.html`, update the Latest section, the hero sound button, the `<audio>` source and the ticker.
