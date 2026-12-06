@@ -171,6 +171,9 @@ h2{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 8px;font-weight:90
 .clock .when{margin:18px 0 0;color:#cfcfcf;font-size:15px}
 /* world */
 .world{border-top:1px solid var(--g2)}
+.floor{border-top:1px solid var(--g2)}.floor h2{font-size:clamp(34px,5vw,64px);font-weight:900;text-transform:uppercase;line-height:1;margin:0 0 10px}.floorsub{margin:0 0 24px;color:var(--g1);font-size:15px}
+#floorc{display:block;width:100%;height:clamp(260px,32vw,400px);touch-action:pan-y;cursor:default;-webkit-user-select:none;user-select:none}#floorc.drag{cursor:grabbing}
+.floorbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:20px}.flshare{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:16px}.flsh{color:#bbb;font-size:15px}.flstat{margin:0;color:#bbb;font-size:15px;font-variant-numeric:tabular-nums}.floorkey{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);min-height:0;padding:0}.floorkey:focus{position:static;width:auto;height:auto;clip:auto;min-height:48px;padding:0 22px}
 .words{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.1em 0;font-size:clamp(22px,4.8vw,68px);font-weight:900;line-height:1.06;text-transform:uppercase}
 .words li{color:#3a3a3a;transition:color .25s}
 .words li.lit{color:#fff}.words li::after{content:"/";color:#262626;font-weight:400;margin:0 .28em}.words li:last-child::after{content:none}
@@ -354,6 +357,30 @@ footer img{height:22px;width:auto;opacity:.9}
   </div>
 </section>
 
+<section class="band floor" id="floor" aria-labelledby="floorh">
+  <div class="wrap">
+    <div class="cat rv" style="margin-bottom:14px">The floor</div>
+    <h2 class="rv" id="floorh">Dance floor, not the booth.</h2>
+    <p class="floorsub rv" id="floorsub">VIPs keep sneaking into the DJ booth. Tap them back onto the floor. Same booth for everyone today. How fast can you clear it?</p>
+    <canvas id="floorc" role="img" aria-label="A crowd dancing in front of a DJ booth, with VIPs filming from inside the booth"></canvas>
+    <div class="floorbar">
+      <div class="btns">
+        <button class="btn" id="flplay">Clear the booth</button>
+        <button class="btn ghost floorkey" id="flkey">Send a VIP to the floor</button>
+      </div>
+      <p class="flstat" id="flstat" aria-live="polite"></p>
+    </div>
+    <div class="flshare">
+      <span class="flsh">Challenge friends</span>
+      <div class="btns">
+        <a class="btn ghost" id="flwa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn ghost" id="flmail" href="#">E-mail</a>
+        <button class="btn ghost" id="flig">Instagram story</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="label">
   <div class="wrap about" style="padding-top:clamp(40px,5vw,72px)">
     <div>
@@ -463,11 +490,143 @@ const drawFx=(t,k,beat)=>{const W=fx.width,H=fx.height;if(!W)return;fc.fillStyle
     const r=st.r*DPR*(1+st.t*.8);fc.globalAlpha=a;fc.beginPath();fc.arc(st.x,st.y,r,0,6.283);fc.fill();
     if(st.r>1.2&&st.t>.2){fc.globalAlpha=st.t*.35*st.v;fc.fillRect(st.x-r*5,st.y-.5*DPR,r*10,DPR);fc.fillRect(st.x-.5*DPR,st.y-r*5,DPR,r*10)}}
   fc.globalAlpha=1;drawMoon(W,H)};
+// the floor: VIPs keep sneaking into the DJ booth; send them back to the dance floor
+const floorC=document.getElementById('floorc'),flc=floorC.getContext('2d');let floorOn=false;
+new IntersectionObserver(es=>{floorOn=es[0].isIntersecting}).observe(floorC);
+const FL={W:0,H:0,dpr:Math.min(window.devicePixelRatio||1,2),crowd:[],vip:[],move:[],dj:null,drag:null,booth:{x:0,y:0,w:0,h:0},next:0,game:null,last:0};
+const STY=['bounce','hands','pump','sway','wave','jump'],SLOTS=[.07,.2,.33,.67,.8,.93];
+const mkDancer=i=>({i,x:Math.random(),d:Math.random(),sty:STY[i%STY.length],ph:Math.random()*6.28,h:.9+Math.random()*.25,hair:Math.random()<.35,sx:0,sy:0});
+const depthY=d=>FL.H*(.5+d*.42),scaleOf=d=>(FL.H/300)*(.55+d*.5);
+const slotXY=n=>{const B=FL.booth;return[B.x+B.w*SLOTS[n],B.y+B.h*.35]};
+const RND=()=>FL.game&&!FL.game.done?FL.game.r():Math.random();
+const freeSlot=()=>{const used=new Set([...FL.vip.map(v=>v.slot),...FL.move.filter(m=>m.up).map(m=>m.f.slot)]);const fr=SLOTS.map((_,n)=>n).filter(n=>!used.has(n));return fr.length?fr[Math.floor(RND()*fr.length)]:-1};
+const floorFit=()=>{const r=floorC.getBoundingClientRect();if(!r.width)return;FL.W=r.width;FL.H=r.height;floorC.width=Math.round(r.width*FL.dpr);floorC.height=Math.round(r.height*FL.dpr);
+  const bw=Math.min(380,FL.W*.72);FL.booth={x:FL.W/2-bw/2,y:FL.H*.2,w:bw,h:Math.max(30,FL.H*.11)};
+  if(!FL.dj){const n=FL.W<600?10:18;for(let i=0;i<n;i++)FL.crowd.push(mkDancer(i));FL.dj=mkDancer(n);FL.dj.sty='dj';
+    for(const s of[0,4,5]){const v=mkDancer(n+1+s);v.sty='vip';v.slot=s;FL.vip.push(v)}}};
+new ResizeObserver(floorFit).observe(floorC);
+// one figure: head, body, arms, legs; all strokes, round caps, white on black. VIPs hold a phone up.
+let FG=null;
+const figure=(x,y,s,f,t,k,beat,alpha,sty)=>{const g=FG||flc,L=s*FL.dpr;g.save();g.translate(x*FL.dpr,y*FL.dpr);g.globalAlpha=alpha;g.strokeStyle='#fff';g.fillStyle='#fff';g.lineCap='round';g.lineJoin='round';
+  const bf=beat%1,b2=Math.floor(beat)%2,hit=k;let jump=0,lean=0,armL=[-.6,.5],armR=[.6,.5];
+  switch(sty||f.sty){case'bounce':jump=hit*7;armL=[-.5,.35-hit*.3];armR=[.5,.35-hit*.3];break;
+    case'hands':jump=hit*3;armL=[-.35,-1.1];armR=[.35,-1.1];lean=Math.sin(beat*Math.PI/2+f.ph)*.08;break;
+    case'pump':jump=hit*4;armL=[-.5,.45];armR=b2?[.25,-1.2+hit*.3]:[.45,-.2];break;
+    case'sway':lean=Math.sin(beat*Math.PI/2+f.ph)*.16;armL=[-.55,.25];armR=[.55,.25];jump=hit*2;break;
+    case'wave':armL=[-.5,.4];armR=[.5+Math.sin(beat*Math.PI+f.ph)*.25,-1];jump=hit*3;break;
+    case'jump':jump=hit*12;armL=[-.6,-.6-hit*.4];armR=[.6,-.6-hit*.4];break;
+    case'dj':armL=[-.15,.55];armR=[.3+Math.sin(beat*Math.PI)*.08,.55];lean=-.02;jump=hit*1.5;break;
+    case'vip':armL=[-.45,.45];armR=[.3,-.75];lean=Math.sin(t*1.3+f.ph)*.04;break;
+    case'walk':armL=[-.45+Math.sin(t*9+f.ph)*.2,.5];armR=[.45-Math.sin(t*9+f.ph)*.2,.5];jump=Math.abs(Math.sin(t*9+f.ph))*2;break}
+  const H=58*f.h*L;g.translate(0,-jump*L);g.rotate(lean);
+  const hip=-H*.48,neck=-H*.86,head=-H*1.0;g.lineWidth=Math.max(1.5,6*L);
+  const kne=(sty||f.sty)==='dj'||(sty||f.sty)==='vip'?0:(bf<.5?hit*4*L:0);g.beginPath();g.moveTo(-5*L,0);g.lineTo(-4*L+kne,hip*.5);g.lineTo(0,hip);g.lineTo(4*L-kne,hip*.5);g.lineTo(5*L,0);g.stroke();
+  g.lineWidth=Math.max(2,9*L);g.beginPath();g.moveTo(0,hip);g.lineTo(0,neck);g.stroke();
+  g.lineWidth=Math.max(1.5,5*L);const sh=neck+4*L;let hand=null;
+  for(const a of[armL,armR]){const hx=a[0]*H*.55,hy=sh+a[1]*H*.4;g.beginPath();g.moveTo(0,sh);g.lineTo(hx*.5+(a[0]>0?3:-3)*L,(sh+hy)/2+4*L);g.lineTo(hx,hy);g.stroke();hand=[hx,hy]}
+  if((sty||f.sty)==='vip'){g.fillRect(hand[0]-3*L,hand[1]-12*L,7*L,11*L)}
+  g.beginPath();g.arc(0,head+hit*2*L,7.5*L,0,6.283);g.fill();
+  if(f.hair){g.beginPath();g.arc(0,head-3*L+hit*2*L,8.5*L,Math.PI*1.1,Math.PI*1.9);g.stroke()}
+  g.restore()};
+// someone from the crowd walks up to the booth
+const sneak=now=>{const s=freeSlot();if(s<0||FL.crowd.length<4)return;const f=FL.crowd.splice(Math.floor(Math.random()*FL.crowd.length),1)[0];f.slot=s;
+  const[tx,ty]=slotXY(s);FL.move.push({f,up:true,a:[f.sx||FL.W/2,f.sy||FL.H*.8,scaleOf(f.d)],b:[tx,ty,scaleOf(.35)],t0:now,dur:1300})};
+// a VIP goes back down to the floor
+const sendDown=(v,now,x,d)=>{FL.vip.splice(FL.vip.indexOf(v),1);v.sty=STY[Math.floor(Math.random()*STY.length)];v.x=x!=null?x:Math.random();v.d=d!=null?d:.35+Math.random()*.6;
+  const[sx,sy]=v.slot>=0?slotXY(v.slot):[v.dx,v.dy];FL.move.push({f:v,up:false,a:[sx,sy,scaleOf(.35)],b:[24+v.x*(FL.W-48),depthY(v.d),scaleOf(v.d)],t0:now,dur:650});
+  if(FL.game&&!FL.game.done)FL.game.n++};
+const flUpdate=now=>{const g=FL.game,live=g&&!g.done;
+  if(now>=FL.next){sneak(now);FL.next=now+(live?450+RND()*550:5000+Math.random()*3000)}
+  for(let i=FL.move.length-1;i>=0;i--){const m=FL.move[i];if(now-m.t0>=m.dur){FL.move.splice(i,1);if(m.up){m.f.sty='vip';FL.vip.push(m.f)}else FL.crowd.push(m.f)}}
+  if(live&&now>=g.start){if(!FL.vip.length&&!FL.move.some(m=>m.up)&&!FL.drag)endGame(now);else if(now-g.start>60000)endGame(now,true);else if(now-g.shown>90)flStat(now)}};
+const drawFloor=(t,k,beat)=>{if(!FL.W)return;const now=performance.now();flUpdate(now);const g=flc,W=FL.W,H=FL.H,P=FL.dpr,B=FL.booth;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,floorC.width,floorC.height);
+  const grd=g.createRadialGradient(W/2*P,B.y*P,0,W/2*P,B.y*P,W*.55*P);grd.addColorStop(0,`rgba(255,255,255,${.06+k*.06})`);grd.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=grd;g.fillRect(0,0,W*P,H*P);
+  // DJ and the VIPs behind the booth
+  figure(W/2,B.y+B.h*.35,scaleOf(.35),FL.dj,t,k,beat,1);
+  for(const v of FL.vip){if(v===FL.drag)continue;const[x,y]=slotXY(v.slot);v.sx=x;v.sy=y;figure(x,y,scaleOf(.35),v,t,k*.2,beat,.85)}
+  g.fillStyle='#000';g.fillRect(B.x*P,B.y*P,B.w*P,B.h*P);g.strokeStyle='#bbb';g.lineWidth=1.2*P;g.strokeRect(B.x*P,B.y*P,B.w*P,B.h*P);
+  const dr=Math.min(B.h*.32,B.w*.07),dx=[.39,.61];for(const fx2 of dx){g.beginPath();g.arc((B.x+B.w*fx2)*P,(B.y+B.h*.42)*P,dr*P,0,6.283);g.stroke();
+    g.beginPath();const ang=t*3.6;g.moveTo((B.x+B.w*fx2)*P,(B.y+B.h*.42)*P);g.lineTo((B.x+B.w*fx2+Math.cos(ang)*dr)*P,(B.y+B.h*.42+Math.sin(ang)*dr)*P);g.stroke()}
+  g.strokeRect((B.x+B.w*.47)*P,(B.y+B.h*.2)*P,B.w*.06*P,B.h*.5*P);
+  g.fillStyle='#8a8a8a';g.font=`700 ${10*P}px Jost,sans-serif`;g.textAlign='center';g.fillText(FL.vip.length?'DJ BOOTH':'BOOTH CLEAR',(W/2)*P,(B.y+B.h+14)*P);
+  const list=[...FL.crowd].sort((a,b)=>a.d-b.d);
+  for(const f of list){const x=24+f.x*(W-48),y=depthY(f.d);f.sx=x;f.sy=y;figure(x,y,scaleOf(f.d),f,t,k,beat+f.ph*.05,.35+f.d*.6)}
+  for(const m of FL.move){const p=Math.min(1,(now-m.t0)/m.dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,x=m.a[0]+(m.b[0]-m.a[0])*e,y=m.a[1]+(m.b[1]-m.a[1])*e,s=m.a[2]+(m.b[2]-m.a[2])*e;m.f.sx=x;m.f.sy=y;figure(x,y,s,m.f,now/1000,0,beat,.9,'walk')}
+  if(FL.drag){const f=FL.drag;figure(f.dx,f.dy,scaleOf(.6),f,t,0,beat,1,'walk')}};
+// hit test in CSS pixels: VIPs in the booth and people walking up to it
+const pick=(x,y)=>{let best=null,bd=1e9;const cand=[...FL.vip.map(v=>({v,w:false})),...FL.move.filter(m=>m.up).map(m=>({v:m.f,w:m}))];
+  for(const c of cand){const s=scaleOf(.35),cx=c.v.sx,cy=c.v.sy-30*s,d=Math.hypot(x-cx,(y-cy)*.7);if(d<Math.max(26,40*s)&&d<bd){best=c;bd=d}}return best};
+const outBooth=(x,y)=>y>FL.booth.y+FL.booth.h+10;
+let downAt=null;
+const pt=e=>{const r=floorC.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+const catchWalker=(c,now)=>{const m=c.w;FL.move.splice(FL.move.indexOf(m),1);m.f.slot=-1;m.f.dx=m.f.sx;m.f.dy=m.f.sy;FL.vip.push(m.f);sendDown(m.f,now)};
+floorC.addEventListener('pointerdown',e=>{const[x,y]=pt(e);const c=pick(x,y);if(!c)return;e.preventDefault();
+  if(c.w){catchWalker(c,performance.now());return}
+  downAt={x,y,f:c.v,moved:false}});
+floorC.addEventListener('pointermove',e=>{const[x,y]=pt(e);if(!downAt){floorC.style.cursor=pick(x,y)?'pointer':'default';return}
+  if(!downAt.moved&&Math.hypot(x-downAt.x,y-downAt.y)>6){downAt.moved=true;FL.drag=downAt.f;floorC.classList.add('drag');try{floorC.setPointerCapture(e.pointerId)}catch(_){}}
+  if(FL.drag){FL.drag.dx=x;FL.drag.dy=y+30}});
+const endDrag=(e,cancel)=>{if(!downAt)return;const[x,y]=pt(e),f=downAt.f,now=performance.now();
+  if(!cancel&&!downAt.moved)sendDown(f,now);
+  else if(!cancel&&FL.drag&&outBooth(x,y)){f.slot=-1;f.dx=x;f.dy=y+30;sendDown(f,now,Math.min(1,Math.max(0,(x-24)/(FL.W-48))),Math.min(1,Math.max(0,((y+30)/FL.H-.5)/.42)))}
+  FL.drag=null;downAt=null;floorC.classList.remove('drag')};
+floorC.addEventListener('pointerup',e=>endDrag(e,false));floorC.addEventListener('pointercancel',e=>endDrag(e,true));
+// keyboard: one button that sends the next VIP down
+document.getElementById('flkey').addEventListener('click',()=>{const now=performance.now();if(FL.vip.length)sendDown(FL.vip[0],now);else{const w=FL.move.find(m=>m.up);if(w)catchWalker({w},now)}});
+// a round: the booth fills up, the clock runs until it is empty (DJ stays). Share the time; nothing is stored.
+const flStatEl=document.getElementById('flstat'),flPlay=document.getElementById('flplay');
+const dare=(()=>{const n=parseFloat(new URLSearchParams(location.search).get('booth'));return n>0&&n<60?Math.round(n*100)/100:null})();
+if(dare!=null)flStatEl.textContent=`A friend cleared the booth in ${dare.toFixed(2)} seconds. Beat that.`;
+let best=null,bestN=0;
+// one booth a day, the same for everyone (like a daily puzzle): numbered from launch day, seeded by that number
+const dayNo=Math.floor((Date.now()-Date.UTC(2026,11,6))/864e5)+1;
+const seeded=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const rank=sec=>sec<3?'Headliner':sec<5?'Peak time':sec<8?'Resident':sec<12?'Warm-up':'Still on the guest list';
+const flStat=now=>{const g=FL.game;if(!g)return;g.shown=now;const sec=((g.done?g.time:now-g.start)/1000).toFixed(g.done?2:1);
+  if(!g.done){const v=FL.vip.length;flStatEl.textContent=`${sec} s · ${v} VIP${v===1?'':'s'} in the booth`;return}
+  if(g.out){flStatEl.textContent='Time is up. The VIPs won this one.';return}
+  flStatEl.textContent=`Booth clear in ${sec} seconds. ${rank(g.time/1000)}.`+(dare!=null?(g.time/1000<dare?' You beat your friend.':` Your friend did ${dare.toFixed(2)}.`):'')};
+const endGame=(now,out)=>{const g=FL.game;g.done=true;g.out=!!out;g.time=now-g.start;if(!out&&(best==null||g.time<best)){best=g.time;bestN=g.n}flStat(now);flPlay.textContent='Play again';flLinks()};
+flPlay.addEventListener('click',()=>{const now=performance.now();
+  for(const m of FL.move.filter(m=>m.up)){FL.move.splice(FL.move.indexOf(m),1);m.f.sty='vip';FL.vip.push(m.f)}
+  let s;while((s=freeSlot())>=0&&FL.crowd.length>4){const f=FL.crowd.splice(Math.floor(Math.random()*FL.crowd.length),1)[0];f.sty='vip';f.slot=s;FL.vip.push(f)}
+  FL.game={start:now+600,n:0,done:false,shown:0,r:seeded(dayNo*7919)};FL.next=now+1400;flPlay.textContent='Restart';flStatEl.textContent='Go.';
+  floorC.scrollIntoView({block:'nearest',behavior:'smooth'})});
+// invite: WhatsApp and e-mail links, and a story image to post (made here in the browser)
+const flUrl=()=>`https://www.redesignrecords.com/${best!=null?`?booth=${(best/1000).toFixed(2)}`:''}#floor`;
+const flText=()=>{if(best==null)return`Booth #${dayNo}: the VIPs are in the DJ booth again. Can you clear it?`;const sec=best/1000;
+  return`Booth #${dayNo} cleared in ${sec.toFixed(2)} s\n${'\u2B1C'.repeat(Math.min(bestN,20))} ${bestN} VIPs back on the floor\n${rank(sec)}. Dance floor, not the booth.\nYour turn:`};
+const flLinks=()=>{const msg=`${flText()} ${flUrl()}`;document.getElementById('flwa').href='https://wa.me/?text='+encodeURIComponent(msg);
+  document.getElementById('flmail').href='mailto:?subject='+encodeURIComponent('Dance floor, not the booth')+'&body='+encodeURIComponent(msg)};
+flLinks();
+const logoImg=new Image();logoImg.src='assets/redesign-logo-white.png';
+const storyPng=async()=>{try{await document.fonts.load('700 40px Jost')}catch(_){}
+  const c=document.createElement('canvas');c.width=1080;c.height=1920;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,1080,1920);
+  const id=g.getImageData(0,0,1080,1920),d=id.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*26;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}g.putImageData(id,0,0);
+  if(logoImg.complete&&logoImg.naturalWidth){const w=300,h=w*logoImg.naturalHeight/logoImg.naturalWidth;g.drawImage(logoImg,540-w/2,300,w,h)}
+  g.fillStyle='#fff';g.textAlign='center';const t=best!=null?(best/1000).toFixed(2):null;
+  g.font='700 46px Jost,sans-serif';g.fillText(t?`BOOTH #${dayNo} CLEARED IN`:`BOOTH #${dayNo}: VIPS IN THE BOOTH`,540,500);
+  g.font='700 210px Jost,sans-serif';g.fillText(t?t+' s':'AGAIN.',540,710);if(t){g.fillStyle='#bbb';g.font='500 44px Jost,sans-serif';g.fillText(rank(best/1000).toUpperCase(),540,790);g.fillStyle='#fff'}
+  // the scene: booth, DJ, the crowd in front
+  const save={dpr:FL.dpr,H:FL.H};FL.dpr=1;FL.H=300;FG=g;
+  const bx=240,by=960,bw=600,bh=70;figure(540,by+bh*.35,1.6,FL.dj,0,0,0,1);
+  g.fillStyle='#000';g.fillRect(bx,by,bw,bh);g.strokeStyle='#bbb';g.lineWidth=3;g.strokeRect(bx,by,bw,bh);
+  for(const fx2 of[.39,.61]){g.beginPath();g.arc(bx+bw*fx2,by+bh*.45,22,0,6.283);g.stroke()}
+  const people=[...FL.crowd].slice(0,9);people.forEach((f,i)=>{const x=150+i*(780/Math.max(1,people.length-1)),row=i%2;figure(x,1250+row*90,1.7+row*.35,f,0,.6,i%2?.25:.75,.55+row*.45)});
+  FG=null;FL.dpr=save.dpr;FL.H=save.H;
+  g.fillStyle='#fff';g.font='700 44px Jost,sans-serif';g.fillText('DANCE FLOOR, NOT THE BOOTH.',540,1470);
+  g.fillStyle='#8a8a8a';g.font='500 36px Jost,sans-serif';g.fillText('Your turn: redesignrecords.com',540,1540);
+  return new Promise(r=>c.toBlob(r,'image/png'))};
+document.getElementById('flig').addEventListener('click',async e=>{const btn=e.currentTarget,blob=await storyPng();if(!blob)return;
+  const file=new File([blob],'redesign-booth.png',{type:'image/png'});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(err){if(err&&err.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='redesign-booth.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  btn.textContent='Saved. Post it as a story';setTimeout(()=>btn.textContent='Instagram story',3000)});
 let stillAt=-1e9;
 const mw=document.getElementById('mw'),MW=['Built','for','the','underground.'];// a 32-beat loop (8 bars): BUILT FOR THE on beats 1-3, UNDERGROUND. from beat 4 to 32
 if(still){mw.textContent='Built for the underground.';document.getElementById('logo').classList.add('still')}
 const frame=now=>{
-  if(still){if(heroOn&&fx.width&&now-stillAt>2000){drawFx(0,0,-1);stillAt=now}requestAnimationFrame(frame);return}
+  if(still){if(heroOn&&fx.width&&now-stillAt>2000){drawFx(0,0,-1);stillAt=now}if(floorOn)drawFloor(0,0,0);requestAnimationFrame(frame);return}
   let k,pos;
   if(!aud.paused&&an){
     an.getByteFrequencyData(buf);
@@ -478,6 +637,7 @@ const frame=now=>{
   if(still)k=0;
   root.style.setProperty('--k',k.toFixed(3));
   if(heroOn)drawFx(now/1000,k,Math.floor(pos/BEAT))
+  if(floorOn)drawFloor(now/1000,k,pos/BEAT)
   const st=Math.floor(pos/STEP)%16;
   if(st!==last){if(last>=0)cells[last].classList.remove('on');cells[st].classList.add('on');last=st;if(st%4===0){const bt=Math.floor(pos/BEAT);litWord(bt);litName(bt);mw.textContent=MW[Math.min(3,bt%32)]}}
   requestAnimationFrame(frame);
