@@ -171,9 +171,23 @@ h2{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 8px;font-weight:90
 .clock .when{margin:18px 0 0;color:#cfcfcf;font-size:15px}
 /* world */
 .world{border-top:1px solid var(--g2)}
-.floor{border-top:1px solid var(--g2)}.floor h2{font-size:clamp(34px,5vw,64px);font-weight:900;text-transform:uppercase;line-height:1;margin:0 0 10px}.floorsub{margin:0 0 24px;color:var(--g1);font-size:15px}
-#floorc{scroll-margin-top:96px;display:block;width:100%;height:clamp(260px,32vw,400px);touch-action:pan-y;cursor:default;-webkit-user-select:none;user-select:none}#floorc.drag{cursor:grabbing}
-.floorbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:20px}.floorhow{padding-left:1.3em;margin-bottom:8px;line-height:1.6}.floorhow b{color:#fff}.flshare{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:16px}.flsh{color:#bbb;font-size:15px}.flstat{margin:0;color:#bbb;font-size:15px;font-variant-numeric:tabular-nums}.floorkey{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);min-height:0;padding:0}.floorkey:focus{position:static;width:auto;height:auto;clip:auto;min-height:48px;padding:0 22px}
+.floor{border-top:1px solid var(--g2)}.floor h2{font-size:clamp(34px,5vw,64px);font-weight:900;text-transform:uppercase;line-height:1;margin:0 0 10px}.floorsub{margin:0 0 20px;color:var(--g1);font-size:15px}
+.flstat{margin:-8px 0 16px;color:#fff;font-size:15px}.flstat:empty{display:none}
+.flhud{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:1px solid #222;padding-top:10px}
+.flclock{font-weight:900;font-size:clamp(40px,6vw,72px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.flleft{font-size:15px;color:#bbb;text-transform:uppercase;letter-spacing:.12em;font-weight:700}.flleft.idle{animation:flblink 1.1s steps(2,jump-none) infinite}
+@keyframes flblink{50%{opacity:.25}}
+.flstage{position:relative}
+#floorc{scroll-margin-top:96px;display:block;width:100%;height:clamp(300px,34vw,420px);touch-action:pan-y;cursor:default;-webkit-user-select:none;user-select:none}#floorc.drag{cursor:grabbing}
+.flwin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(0,0,0,.86);padding:12px;animation:flin .5s cubic-bezier(.2,.8,.2,1) both}
+.flwin[hidden]{display:none}
+@keyframes flin{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+.flwin-k{font-size:13px;letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:#bbb}
+.flwin-t{font-weight:900;font-size:clamp(56px,9vw,112px);line-height:1;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.flwin-r{white-space:pre-line;font-size:15px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:18px}
+.flwin-b{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.flwin-b .btn{min-height:42px;padding:0 16px;font-size:14px}
+.floorkey{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);min-height:0;padding:0}.floorkey:focus{position:static;width:auto;height:auto;clip:auto;min-height:48px;padding:0 22px;margin-top:12px}
+@media (prefers-reduced-motion:reduce){.flwin{animation:none}.flleft.idle{animation:none}}
 .words{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.1em 0;font-size:clamp(22px,4.8vw,68px);font-weight:900;line-height:1.06;text-transform:uppercase}
 .words li{color:#3a3a3a;transition:color .25s}
 .words li.lit{color:#fff}.words li::after{content:"/";color:#262626;font-weight:400;margin:0 .28em}.words li:last-child::after{content:none}
@@ -360,29 +374,25 @@ footer img{height:22px;width:auto;opacity:.9}
 <section class="band floor" id="floor" aria-labelledby="floorh">
   <div class="wrap">
     <div class="cat rv" style="margin-bottom:14px">The floor</div>
-    <h2 class="rv" id="floorh">Dance floor, not the booth.</h2>
-    <ol class="floorsub floorhow rv" id="floorsub">
-      <li>Press <b>Clear the booth</b>. The clock starts.</li>
-      <li>Tap every VIP next to the DJ to send them to the dance floor.</li>
-      <li>They sneak back up, so be quick. The clock stops when only the DJ is left.</li>
-    </ol>
-    <p class="floorsub rv">Same booth for everyone today. Under 10 seconds is good.</p>
-    <canvas id="floorc" role="img" aria-label="A crowd dancing in front of a DJ booth, with VIPs filming from inside the booth"></canvas>
-    <div class="floorbar">
-      <div class="btns">
-        <button class="btn" id="flplay">Clear the booth</button>
-        <button class="btn ghost floorkey" id="flkey">Send a VIP to the floor</button>
-      </div>
-      <p class="flstat" id="flstat" aria-live="polite"></p>
-    </div>
-    <div class="flshare">
-      <span class="flsh">Challenge friends</span>
-      <div class="btns">
-        <a class="btn ghost" id="flwa" href="#" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="btn ghost" id="flmail" href="#">E-mail</a>
-        <button class="btn ghost" id="flig">Instagram story</button>
+    <h2 class="rv" id="floorh">Bring back the dance floor.</h2>
+    <p class="floorsub rv">VIPs took over the booth. Tap them back to the floor. One booth a day, same for everyone.</p>
+    <p class="flstat" id="flstat" aria-live="polite"></p>
+    <div class="flhud"><span class="flclock" id="flclock">0.00</span><span class="flleft" id="flleft">Tap a VIP to start</span></div>
+    <div class="flstage">
+      <canvas id="floorc" role="img" aria-label="A crowd dancing in front of a DJ booth, with VIPs filming from inside the booth"></canvas>
+      <div class="flwin" id="flwin" hidden>
+        <div class="flwin-k" id="flwink">Booth clear</div>
+        <div class="flwin-t" id="flwint">0.00 s</div>
+        <div class="flwin-r" id="flwinr"></div>
+        <div class="flwin-b">
+          <button class="btn" id="flagain">Again</button>
+          <a class="btn ghost" id="flwa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn ghost" id="flmail" href="#">E-mail</a>
+          <button class="btn ghost" id="flig">Story</button>
+        </div>
       </div>
     </div>
+    <button class="btn ghost floorkey" id="flkey">Send a VIP to the floor</button>
   </div>
 </section>
 
@@ -508,7 +518,7 @@ const freeSlot=()=>{const used=new Set([...FL.vip.map(v=>v.slot),...FL.move.filt
 const floorFit=()=>{const r=floorC.getBoundingClientRect();if(!r.width)return;FL.W=r.width;FL.H=r.height;floorC.width=Math.round(r.width*FL.dpr);floorC.height=Math.round(r.height*FL.dpr);
   const bw=Math.min(380,FL.W*.72);FL.booth={x:FL.W/2-bw/2,y:FL.H*.2,w:bw,h:Math.max(30,FL.H*.11)};
   if(!FL.dj){const n=FL.W<600?10:18;for(let i=0;i<n;i++)FL.crowd.push(mkDancer(i));FL.dj=mkDancer(n);FL.dj.sty='dj';
-    for(const s of[0,4,5]){const v=mkDancer(n+1+s);v.sty='vip';v.slot=s;FL.vip.push(v)}}};
+    for(const s of[0,1,2,4,5]){const v=mkDancer(n+1+s);v.sty='vip';v.slot=s;FL.vip.push(v)}}};
 new ResizeObserver(floorFit).observe(floorC);
 // one figure: head, body, arms, legs; all strokes, round caps, white on black. VIPs hold a phone up.
 let FG=null;
@@ -541,23 +551,23 @@ const sendDown=(v,now,x,d)=>{FL.vip.splice(FL.vip.indexOf(v),1);v.sty=STY[Math.f
   const[sx,sy]=v.slot>=0?slotXY(v.slot):[v.dx,v.dy];FL.move.push({f:v,up:false,a:[sx,sy,scaleOf(.35)],b:[24+v.x*(FL.W-48),depthY(v.d),scaleOf(v.d)],t0:now,dur:650});
   if(FL.game&&!FL.game.done)FL.game.n++};
 const flUpdate=now=>{const g=FL.game,live=g&&!g.done;
-  if(now>=FL.next){sneak(now);FL.next=now+(live?1700+RND()*900:5000+Math.random()*3000)}
+  if(now>=FL.next){if(live||(!g&&FL.vip.length+FL.move.filter(m=>m.up).length<5))sneak(now);FL.next=now+(live?1700+RND()*900:350)}
   for(let i=FL.move.length-1;i>=0;i--){const m=FL.move[i];if(now-m.t0>=m.dur){FL.move.splice(i,1);if(m.up){m.f.sty='vip';FL.vip.push(m.f)}else FL.crowd.push(m.f)}}
-  if(live&&now>=g.start){if(!FL.vip.length&&!FL.move.some(m=>m.up)&&!FL.drag)endGame(now);else if(now-g.start>60000)endGame(now,true);else if(now-g.shown>90)flStat(now)}};
-const drawFloor=(t,k,beat)=>{if(!FL.W)return;const now=performance.now();flUpdate(now);const g=flc,W=FL.W,H=FL.H,P=FL.dpr,B=FL.booth;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,floorC.width,floorC.height);
-  const grd=g.createRadialGradient(W/2*P,B.y*P,0,W/2*P,B.y*P,W*.55*P);grd.addColorStop(0,`rgba(255,255,255,${.06+k*.06})`);grd.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=grd;g.fillRect(0,0,W*P,H*P);
+  if(live){if(!FL.vip.length&&!FL.move.some(m=>m.up)&&!FL.drag)endGame(now);else if(now-g.start>60000)endGame(now,true);else hud(now)}};
+const drawFloor=(t,k,beat)=>{if(!FL.W)return;const now=performance.now();flUpdate(now);const wp=FL.win?(now-FL.win)/1000:9,party=wp<3&&!still;if(party)k=Math.max(k,Math.abs(Math.sin(wp*Math.PI*2.4)));const pop=FL.pop?Math.max(0,1-(now-FL.pop)/250):0;const g=flc,W=FL.W,H=FL.H,P=FL.dpr,B=FL.booth;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,floorC.width,floorC.height);
+  const grd=g.createRadialGradient(W/2*P,B.y*P,0,W/2*P,B.y*P,W*.55*P);grd.addColorStop(0,`rgba(255,255,255,${.06+k*.06+pop*.12+(party?.12:0)})`);grd.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=grd;g.fillRect(0,0,W*P,H*P);
   // DJ and the VIPs behind the booth
-  figure(W/2,B.y+B.h*.35,scaleOf(.35),FL.dj,t,k,beat,1);
-  for(const v of FL.vip){if(v===FL.drag)continue;const[x,y]=slotXY(v.slot);v.sx=x;v.sy=y;figure(x,y,scaleOf(.35),v,t,k*.2,beat,.85);g.fillStyle='#8a8a8a';g.font=`700 ${9*P}px Jost,sans-serif`;g.textAlign='center';g.fillText('VIP',x*P,(y-80*scaleOf(.35))*P)}
+  figure(W/2,B.y+B.h*.35,scaleOf(.35),FL.dj,t,k,beat,1,party?'hands':null);
+  for(const v of FL.vip){if(v===FL.drag)continue;const[x,y]=slotXY(v.slot);v.sx=x;v.sy=y;figure(x,y,scaleOf(.35),v,t,k*.2,beat,.85)}
   g.fillStyle='#000';g.fillRect(B.x*P,B.y*P,B.w*P,B.h*P);g.strokeStyle='#bbb';g.lineWidth=1.2*P;g.strokeRect(B.x*P,B.y*P,B.w*P,B.h*P);
   const dr=Math.min(B.h*.32,B.w*.07),dx=[.39,.61];for(const fx2 of dx){g.beginPath();g.arc((B.x+B.w*fx2)*P,(B.y+B.h*.42)*P,dr*P,0,6.283);g.stroke();
     g.beginPath();const ang=t*3.6;g.moveTo((B.x+B.w*fx2)*P,(B.y+B.h*.42)*P);g.lineTo((B.x+B.w*fx2+Math.cos(ang)*dr)*P,(B.y+B.h*.42+Math.sin(ang)*dr)*P);g.stroke()}
   g.strokeRect((B.x+B.w*.47)*P,(B.y+B.h*.2)*P,B.w*.06*P,B.h*.5*P);
-  g.fillStyle='#8a8a8a';g.font=`700 ${10*P}px Jost,sans-serif`;g.textAlign='center';g.fillText(FL.vip.length?'DJ BOOTH':'BOOTH CLEAR',(W/2)*P,(B.y+B.h+14)*P);
   const list=[...FL.crowd].sort((a,b)=>a.d-b.d);
-  for(const f of list){const x=24+f.x*(W-48),y=depthY(f.d);f.sx=x;f.sy=y;figure(x,y,scaleOf(f.d),f,t,k,beat+f.ph*.05,.35+f.d*.6)}
+  for(const f of list){const x=24+f.x*(W-48),y=depthY(f.d);f.sx=x;f.sy=y;figure(x,y,scaleOf(f.d),f,t,k,beat+f.ph*.05,.35+f.d*.6,party?'jump':null)}
   for(const m of FL.move){const p=Math.min(1,(now-m.t0)/m.dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,x=m.a[0]+(m.b[0]-m.a[0])*e,y=m.a[1]+(m.b[1]-m.a[1])*e,s=m.a[2]+(m.b[2]-m.a[2])*e;m.f.sx=x;m.f.sy=y;figure(x,y,s,m.f,now/1000,0,beat,.9,'walk')}
-  if(FL.drag){const f=FL.drag;figure(f.dx,f.dy,scaleOf(.6),f,t,0,beat,1,'walk')}};
+  if(FL.drag){const f=FL.drag;figure(f.dx,f.dy,scaleOf(.6),f,t,0,beat,1,'walk')}
+  if(party&&wp<1.2&&!still&&Math.floor(wp*9)%2===0){g.fillStyle=`rgba(255,255,255,${.5*(1-wp/1.2)})`;g.fillRect(0,0,W*P,H*P)}};
 // hit test in CSS pixels: VIPs in the booth and people walking up to it
 const pick=(x,y)=>{let best=null,bd=1e9;const cand=[...FL.vip.map(v=>({v,w:false})),...FL.move.filter(m=>m.up).map(m=>({v:m.f,w:m}))];
   const B=FL.booth,near=x>B.x-40&&x<B.x+B.w+40&&y>B.y-90*scaleOf(.35)&&y<B.y+B.h+16;
@@ -567,7 +577,8 @@ let downAt=null;
 const pt=e=>{const r=floorC.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 const catchWalker=(c,now)=>{const m=c.w;FL.move.splice(FL.move.indexOf(m),1);m.f.slot=-1;m.f.dx=m.f.sx;m.f.dy=m.f.sy;FL.vip.push(m.f);sendDown(m.f,now)};
 floorC.addEventListener('pointerdown',e=>{const[x,y]=pt(e);const c=pick(x,y);if(!c)return;e.preventDefault();
-  if(c.w){catchWalker(c,performance.now());return}
+  const now=performance.now();if(FL.game&&FL.game.done)return;if(!FL.game){startGame(now);if(c.w){c.w=false}}FL.pop=now;
+  if(c.w){catchWalker(c,now);return}
   downAt={x,y,f:c.v,moved:false}});
 floorC.addEventListener('pointermove',e=>{const[x,y]=pt(e);if(!downAt){floorC.style.cursor=pick(x,y)?'pointer':'default';return}
   if(!downAt.moved&&Math.hypot(x-downAt.x,y-downAt.y)>6){downAt.moved=true;FL.drag=downAt.f;floorC.classList.add('drag');try{floorC.setPointerCapture(e.pointerId)}catch(_){}}
@@ -578,32 +589,38 @@ const endDrag=(e,cancel)=>{if(!downAt)return;const[x,y]=pt(e),f=downAt.f,now=per
   FL.drag=null;downAt=null;floorC.classList.remove('drag')};
 floorC.addEventListener('pointerup',e=>endDrag(e,false));floorC.addEventListener('pointercancel',e=>endDrag(e,true));
 // keyboard: one button that sends the next VIP down
-document.getElementById('flkey').addEventListener('click',()=>{const now=performance.now();if(FL.vip.length)sendDown(FL.vip[0],now);else{const w=FL.move.find(m=>m.up);if(w)catchWalker({w},now)}});
-// a round: the booth fills up, the clock runs until it is empty (DJ stays). Share the time; nothing is stored.
-const flStatEl=document.getElementById('flstat'),flPlay=document.getElementById('flplay');
+document.getElementById('flkey').addEventListener('click',()=>{const now=performance.now();if(FL.game&&FL.game.done)return;if(!FL.game)startGame(now);if(FL.vip.length)sendDown(FL.vip[0],now);else{const w=FL.move.find(m=>m.up);if(w)catchWalker({w},now)}});
+// a round: first tap on a VIP starts the clock; it stops when only the DJ is left. Nothing is stored.
+const flStatEl=document.getElementById('flstat'),flClock=document.getElementById('flclock'),flLeft=document.getElementById('flleft'),flWin=document.getElementById('flwin');
 const dare=(()=>{const n=parseFloat(new URLSearchParams(location.search).get('booth'));return n>0&&n<60?Math.round(n*100)/100:null})();
-if(dare!=null)flStatEl.textContent=`A friend cleared the booth in ${dare.toFixed(2)} seconds. Beat that.`;
+if(dare!=null)flStatEl.textContent=`A friend cleared the booth in ${dare.toFixed(2)} seconds. Your turn.`;
 let best=null,bestN=0;
 // one booth a day, the same for everyone (like a daily puzzle): numbered from launch day, seeded by that number
 const dayNo=Math.floor((Date.now()-Date.UTC(2026,11,6))/864e5)+1;
 const seeded=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const rank=sec=>sec<4?'Headliner':sec<6?'Peak time':sec<8?'Resident':sec<10?'Warm-up':'Still on the guest list';
-const flStat=now=>{const g=FL.game;if(!g)return;g.shown=now;const sec=((g.done?g.time:now-g.start)/1000).toFixed(g.done?2:1);
-  if(!g.done){const v=FL.vip.length;flStatEl.textContent=`${sec} s · ${v} VIP${v===1?'':'s'} in the booth`;return}
-  if(g.out){flStatEl.textContent='Time is up. The VIPs won this one.';return}
-  flStatEl.textContent=`Booth clear in ${sec} seconds. ${rank(g.time/1000)}.`+(dare!=null?(g.time/1000<dare?' You beat your friend.':` Your friend did ${dare.toFixed(2)}.`):'')};
-const endGame=(now,out)=>{const g=FL.game;g.done=true;g.out=!!out;g.time=now-g.start;if(!out&&(best==null||g.time<best)){best=g.time;bestN=g.n}flStat(now);flPlay.textContent='Play again';flLinks()};
-flPlay.addEventListener('click',()=>{const now=performance.now();
-  for(const m of FL.move.filter(m=>m.up)){FL.move.splice(FL.move.indexOf(m),1);m.f.sty='vip';FL.vip.push(m.f)}
-  let s;while(FL.vip.length<5&&(s=freeSlot())>=0&&FL.crowd.length>4){const f=FL.crowd.splice(Math.floor(Math.random()*FL.crowd.length),1)[0];f.sty='vip';f.slot=s;FL.vip.push(f)}
-  FL.game={start:now+600,n:0,done:false,shown:0,r:seeded(dayNo*7919)};FL.next=now+1400;flPlay.textContent='Restart';flStatEl.textContent='Go. Tap the VIPs.';
-  floorC.scrollIntoView({block:'nearest',behavior:'smooth'})});
+const hud=now=>{const g=FL.game;
+  if(!g){flClock.textContent='0.00';flLeft.textContent='Tap a VIP to start';flLeft.classList.add('idle');return}
+  flLeft.classList.remove('idle');
+  if(!g.done){flClock.textContent=((now-g.start)/1000).toFixed(2);const v=FL.vip.length+FL.move.filter(m=>m.up).length;flLeft.textContent=`${v} VIP${v===1?'':'s'} in the booth`;return}
+  flClock.textContent=g.out?'--':(g.time/1000).toFixed(2);flLeft.textContent=g.out?'The VIPs won':'Booth clear'};
+const endGame=(now,out)=>{const g=FL.game;g.done=true;g.out=!!out;g.time=now-g.start;FL.win=out?0:now;
+  if(!out&&(best==null||g.time<best)){best=g.time;bestN=g.n}hud(now);flLinks();
+  const sec=g.time/1000,k=document.getElementById('flwink'),t=document.getElementById('flwint'),r=document.getElementById('flwinr');
+  k.textContent=out?'Time is up':`Booth #${dayNo} clear`;r.textContent=out?'The VIPs won this one':rank(sec)+(dare!=null?(sec<dare?'\nBeat your friend':`\nFriend: ${dare.toFixed(2)} s`):'');
+  setTimeout(()=>{flWin.hidden=false;if(out){t.textContent='60 s';return}const t0=performance.now();
+    const up=()=>{const p=Math.min(1,(performance.now()-t0)/700);t.textContent=(sec*(1-Math.pow(1-p,3))).toFixed(2)+' s';if(p<1)requestAnimationFrame(up)};up()},out?0:1100)};
+const fillBooth=()=>{for(const m of FL.move.filter(m=>m.up)){FL.move.splice(FL.move.indexOf(m),1);m.f.sty='vip';FL.vip.push(m.f)}
+  let s;while(FL.vip.length<5&&(s=freeSlot())>=0&&FL.crowd.length>4){const f=FL.crowd.splice(Math.floor(Math.random()*FL.crowd.length),1)[0];f.sty='vip';f.slot=s;FL.vip.push(f)}};
+function startGame(now){fillBooth();FL.game={start:now,n:0,done:false,time:0,r:seeded(dayNo*7919)};FL.next=now+1700;FL.win=0}
+document.getElementById('flagain').addEventListener('click',()=>{flWin.hidden=true;FL.game=null;FL.win=0;FL.next=0;hud(0);floorC.scrollIntoView({block:'nearest',behavior:'smooth'})});
+hud(0);
 // invite: WhatsApp and e-mail links, and a story image to post (made here in the browser)
 const flUrl=()=>`https://www.redesignrecords.com/${best!=null?`?booth=${(best/1000).toFixed(2)}`:''}#floor`;
 const flText=()=>{if(best==null)return`Booth #${dayNo}: the VIPs are in the DJ booth again. Can you clear it?`;const sec=best/1000;
-  return`Booth #${dayNo} cleared in ${sec.toFixed(2)} s\n${'\u2B1C'.repeat(Math.min(bestN,20))} ${bestN} VIPs back on the floor\n${rank(sec)}. Dance floor, not the booth.\nYour turn:`};
+  return`Booth #${dayNo} cleared in ${sec.toFixed(2)} s\n${'\u2B1C'.repeat(Math.min(bestN,20))} ${bestN} VIPs back on the floor\n${rank(sec)}. Bring back the dance floor.\nYour turn:`};
 const flLinks=()=>{const msg=`${flText()} ${flUrl()}`;document.getElementById('flwa').href='https://wa.me/?text='+encodeURIComponent(msg);
-  document.getElementById('flmail').href='mailto:?subject='+encodeURIComponent('Dance floor, not the booth')+'&body='+encodeURIComponent(msg)};
+  document.getElementById('flmail').href='mailto:?subject='+encodeURIComponent('Bring back the dance floor')+'&body='+encodeURIComponent(msg)};
 flLinks();
 const logoImg=new Image();logoImg.src='assets/redesign-logo-white.png';
 const storyPng=async()=>{try{await document.fonts.load('700 40px Jost')}catch(_){}
@@ -620,14 +637,14 @@ const storyPng=async()=>{try{await document.fonts.load('700 40px Jost')}catch(_)
   for(const fx2 of[.39,.61]){g.beginPath();g.arc(bx+bw*fx2,by+bh*.45,22,0,6.283);g.stroke()}
   const people=[...FL.crowd].slice(0,9);people.forEach((f,i)=>{const x=150+i*(780/Math.max(1,people.length-1)),row=i%2;figure(x,1250+row*90,1.7+row*.35,f,0,.6,i%2?.25:.75,.55+row*.45)});
   FG=null;FL.dpr=save.dpr;FL.H=save.H;
-  g.fillStyle='#fff';g.font='700 44px Jost,sans-serif';g.fillText('DANCE FLOOR, NOT THE BOOTH.',540,1470);
+  g.fillStyle='#fff';g.font='700 44px Jost,sans-serif';g.fillText('BRING BACK THE DANCE FLOOR.',540,1470);
   g.fillStyle='#8a8a8a';g.font='500 36px Jost,sans-serif';g.fillText('Your turn: redesignrecords.com',540,1540);
   return new Promise(r=>c.toBlob(r,'image/png'))};
 document.getElementById('flig').addEventListener('click',async e=>{const btn=e.currentTarget,blob=await storyPng();if(!blob)return;
   const file=new File([blob],'redesign-booth.png',{type:'image/png'});
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(err){if(err&&err.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='redesign-booth.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-  btn.textContent='Saved. Post it as a story';setTimeout(()=>btn.textContent='Instagram story',3000)});
+  btn.textContent='Saved';setTimeout(()=>btn.textContent='Story',2500)});
 let stillAt=-1e9;
 const mw=document.getElementById('mw'),MW=['Built','for','the','underground.'];// a 32-beat loop (8 bars): BUILT FOR THE on beats 1-3, UNDERGROUND. from beat 4 to 32
 if(still){mw.textContent='Built for the underground.';document.getElementById('logo').classList.add('still')}
