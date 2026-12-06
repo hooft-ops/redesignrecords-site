@@ -172,8 +172,8 @@ h2{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 8px;font-weight:90
 /* world */
 .world{border-top:1px solid var(--g2)}
 .floor{border-top:1px solid var(--g2)}.floor h2{font-size:clamp(34px,5vw,64px);font-weight:900;text-transform:uppercase;line-height:1;margin:0 0 10px}.floorsub{margin:0 0 24px;color:var(--g1);font-size:15px}
-#floorc{display:block;width:100%;height:clamp(260px,32vw,400px);touch-action:pan-y;cursor:default;-webkit-user-select:none;user-select:none}#floorc.drag{cursor:grabbing}
-.floorbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:20px}.flshare{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:16px}.flsh{color:#bbb;font-size:15px}.flstat{margin:0;color:#bbb;font-size:15px;font-variant-numeric:tabular-nums}.floorkey{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);min-height:0;padding:0}.floorkey:focus{position:static;width:auto;height:auto;clip:auto;min-height:48px;padding:0 22px}
+#floorc{scroll-margin-top:96px;display:block;width:100%;height:clamp(260px,32vw,400px);touch-action:pan-y;cursor:default;-webkit-user-select:none;user-select:none}#floorc.drag{cursor:grabbing}
+.floorbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:20px}.floorhow{padding-left:1.3em;margin-bottom:8px;line-height:1.6}.floorhow b{color:#fff}.flshare{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:16px}.flsh{color:#bbb;font-size:15px}.flstat{margin:0;color:#bbb;font-size:15px;font-variant-numeric:tabular-nums}.floorkey{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);min-height:0;padding:0}.floorkey:focus{position:static;width:auto;height:auto;clip:auto;min-height:48px;padding:0 22px}
 .words{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.1em 0;font-size:clamp(22px,4.8vw,68px);font-weight:900;line-height:1.06;text-transform:uppercase}
 .words li{color:#3a3a3a;transition:color .25s}
 .words li.lit{color:#fff}.words li::after{content:"/";color:#262626;font-weight:400;margin:0 .28em}.words li:last-child::after{content:none}
@@ -361,7 +361,12 @@ footer img{height:22px;width:auto;opacity:.9}
   <div class="wrap">
     <div class="cat rv" style="margin-bottom:14px">The floor</div>
     <h2 class="rv" id="floorh">Dance floor, not the booth.</h2>
-    <p class="floorsub rv" id="floorsub">VIPs keep sneaking into the DJ booth. Tap them back onto the floor. Same booth for everyone today. How fast can you clear it?</p>
+    <ol class="floorsub floorhow rv" id="floorsub">
+      <li>Press <b>Clear the booth</b>. The clock starts.</li>
+      <li>Tap every VIP next to the DJ to send them to the dance floor.</li>
+      <li>They sneak back up, so be quick. The clock stops when only the DJ is left.</li>
+    </ol>
+    <p class="floorsub rv">Same booth for everyone today. Under 10 seconds is good.</p>
     <canvas id="floorc" role="img" aria-label="A crowd dancing in front of a DJ booth, with VIPs filming from inside the booth"></canvas>
     <div class="floorbar">
       <div class="btns">
@@ -530,20 +535,20 @@ const figure=(x,y,s,f,t,k,beat,alpha,sty)=>{const g=FG||flc,L=s*FL.dpr;g.save();
   g.restore()};
 // someone from the crowd walks up to the booth
 const sneak=now=>{const s=freeSlot();if(s<0||FL.crowd.length<4)return;const f=FL.crowd.splice(Math.floor(Math.random()*FL.crowd.length),1)[0];f.slot=s;
-  const[tx,ty]=slotXY(s);FL.move.push({f,up:true,a:[f.sx||FL.W/2,f.sy||FL.H*.8,scaleOf(f.d)],b:[tx,ty,scaleOf(.35)],t0:now,dur:1300})};
+  const[tx,ty]=slotXY(s);FL.move.push({f,up:true,a:[f.sx||FL.W/2,f.sy||FL.H*.8,scaleOf(f.d)],b:[tx,ty,scaleOf(.35)],t0:now,dur:2000})};
 // a VIP goes back down to the floor
 const sendDown=(v,now,x,d)=>{FL.vip.splice(FL.vip.indexOf(v),1);v.sty=STY[Math.floor(Math.random()*STY.length)];v.x=x!=null?x:Math.random();v.d=d!=null?d:.35+Math.random()*.6;
   const[sx,sy]=v.slot>=0?slotXY(v.slot):[v.dx,v.dy];FL.move.push({f:v,up:false,a:[sx,sy,scaleOf(.35)],b:[24+v.x*(FL.W-48),depthY(v.d),scaleOf(v.d)],t0:now,dur:650});
   if(FL.game&&!FL.game.done)FL.game.n++};
 const flUpdate=now=>{const g=FL.game,live=g&&!g.done;
-  if(now>=FL.next){sneak(now);FL.next=now+(live?450+RND()*550:5000+Math.random()*3000)}
+  if(now>=FL.next){sneak(now);FL.next=now+(live?1700+RND()*900:5000+Math.random()*3000)}
   for(let i=FL.move.length-1;i>=0;i--){const m=FL.move[i];if(now-m.t0>=m.dur){FL.move.splice(i,1);if(m.up){m.f.sty='vip';FL.vip.push(m.f)}else FL.crowd.push(m.f)}}
   if(live&&now>=g.start){if(!FL.vip.length&&!FL.move.some(m=>m.up)&&!FL.drag)endGame(now);else if(now-g.start>60000)endGame(now,true);else if(now-g.shown>90)flStat(now)}};
 const drawFloor=(t,k,beat)=>{if(!FL.W)return;const now=performance.now();flUpdate(now);const g=flc,W=FL.W,H=FL.H,P=FL.dpr,B=FL.booth;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,floorC.width,floorC.height);
   const grd=g.createRadialGradient(W/2*P,B.y*P,0,W/2*P,B.y*P,W*.55*P);grd.addColorStop(0,`rgba(255,255,255,${.06+k*.06})`);grd.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=grd;g.fillRect(0,0,W*P,H*P);
   // DJ and the VIPs behind the booth
   figure(W/2,B.y+B.h*.35,scaleOf(.35),FL.dj,t,k,beat,1);
-  for(const v of FL.vip){if(v===FL.drag)continue;const[x,y]=slotXY(v.slot);v.sx=x;v.sy=y;figure(x,y,scaleOf(.35),v,t,k*.2,beat,.85)}
+  for(const v of FL.vip){if(v===FL.drag)continue;const[x,y]=slotXY(v.slot);v.sx=x;v.sy=y;figure(x,y,scaleOf(.35),v,t,k*.2,beat,.85);g.fillStyle='#8a8a8a';g.font=`700 ${9*P}px Jost,sans-serif`;g.textAlign='center';g.fillText('VIP',x*P,(y-80*scaleOf(.35))*P)}
   g.fillStyle='#000';g.fillRect(B.x*P,B.y*P,B.w*P,B.h*P);g.strokeStyle='#bbb';g.lineWidth=1.2*P;g.strokeRect(B.x*P,B.y*P,B.w*P,B.h*P);
   const dr=Math.min(B.h*.32,B.w*.07),dx=[.39,.61];for(const fx2 of dx){g.beginPath();g.arc((B.x+B.w*fx2)*P,(B.y+B.h*.42)*P,dr*P,0,6.283);g.stroke();
     g.beginPath();const ang=t*3.6;g.moveTo((B.x+B.w*fx2)*P,(B.y+B.h*.42)*P);g.lineTo((B.x+B.w*fx2+Math.cos(ang)*dr)*P,(B.y+B.h*.42+Math.sin(ang)*dr)*P);g.stroke()}
@@ -555,7 +560,8 @@ const drawFloor=(t,k,beat)=>{if(!FL.W)return;const now=performance.now();flUpdat
   if(FL.drag){const f=FL.drag;figure(f.dx,f.dy,scaleOf(.6),f,t,0,beat,1,'walk')}};
 // hit test in CSS pixels: VIPs in the booth and people walking up to it
 const pick=(x,y)=>{let best=null,bd=1e9;const cand=[...FL.vip.map(v=>({v,w:false})),...FL.move.filter(m=>m.up).map(m=>({v:m.f,w:m}))];
-  for(const c of cand){const s=scaleOf(.35),cx=c.v.sx,cy=c.v.sy-30*s,d=Math.hypot(x-cx,(y-cy)*.7);if(d<Math.max(26,40*s)&&d<bd){best=c;bd=d}}return best};
+  const B=FL.booth,near=x>B.x-40&&x<B.x+B.w+40&&y>B.y-90*scaleOf(.35)&&y<B.y+B.h+16;
+  for(const c of cand){const s=scaleOf(.35),cx=c.v.sx,cy=c.v.sy-30*s,d=Math.hypot(x-cx,(y-cy)*.7);if((near&&!c.w||d<Math.max(34,50*s))&&d<bd){best=c;bd=d}}return best};
 const outBooth=(x,y)=>y>FL.booth.y+FL.booth.h+10;
 let downAt=null;
 const pt=e=>{const r=floorC.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
@@ -581,7 +587,7 @@ let best=null,bestN=0;
 // one booth a day, the same for everyone (like a daily puzzle): numbered from launch day, seeded by that number
 const dayNo=Math.floor((Date.now()-Date.UTC(2026,11,6))/864e5)+1;
 const seeded=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const rank=sec=>sec<3?'Headliner':sec<5?'Peak time':sec<8?'Resident':sec<12?'Warm-up':'Still on the guest list';
+const rank=sec=>sec<4?'Headliner':sec<6?'Peak time':sec<8?'Resident':sec<10?'Warm-up':'Still on the guest list';
 const flStat=now=>{const g=FL.game;if(!g)return;g.shown=now;const sec=((g.done?g.time:now-g.start)/1000).toFixed(g.done?2:1);
   if(!g.done){const v=FL.vip.length;flStatEl.textContent=`${sec} s · ${v} VIP${v===1?'':'s'} in the booth`;return}
   if(g.out){flStatEl.textContent='Time is up. The VIPs won this one.';return}
@@ -589,8 +595,8 @@ const flStat=now=>{const g=FL.game;if(!g)return;g.shown=now;const sec=((g.done?g
 const endGame=(now,out)=>{const g=FL.game;g.done=true;g.out=!!out;g.time=now-g.start;if(!out&&(best==null||g.time<best)){best=g.time;bestN=g.n}flStat(now);flPlay.textContent='Play again';flLinks()};
 flPlay.addEventListener('click',()=>{const now=performance.now();
   for(const m of FL.move.filter(m=>m.up)){FL.move.splice(FL.move.indexOf(m),1);m.f.sty='vip';FL.vip.push(m.f)}
-  let s;while((s=freeSlot())>=0&&FL.crowd.length>4){const f=FL.crowd.splice(Math.floor(Math.random()*FL.crowd.length),1)[0];f.sty='vip';f.slot=s;FL.vip.push(f)}
-  FL.game={start:now+600,n:0,done:false,shown:0,r:seeded(dayNo*7919)};FL.next=now+1400;flPlay.textContent='Restart';flStatEl.textContent='Go.';
+  let s;while(FL.vip.length<5&&(s=freeSlot())>=0&&FL.crowd.length>4){const f=FL.crowd.splice(Math.floor(Math.random()*FL.crowd.length),1)[0];f.sty='vip';f.slot=s;FL.vip.push(f)}
+  FL.game={start:now+600,n:0,done:false,shown:0,r:seeded(dayNo*7919)};FL.next=now+1400;flPlay.textContent='Restart';flStatEl.textContent='Go. Tap the VIPs.';
   floorC.scrollIntoView({block:'nearest',behavior:'smooth'})});
 // invite: WhatsApp and e-mail links, and a story image to post (made here in the browser)
 const flUrl=()=>`https://www.redesignrecords.com/${best!=null?`?booth=${(best/1000).toFixed(2)}`:''}#floor`;
