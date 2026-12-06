@@ -197,11 +197,11 @@ h2{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 8px;font-weight:90
 .clip{overflow:hidden}.clip video{height:100%;width:auto;max-width:100%;aspect-ratio:9/16;object-fit:cover;border:1px solid #333;display:block}
 .clipcap{position:absolute;left:50%;top:22px;transform:translateX(-50%);display:grid;gap:2px;text-align:center;text-shadow:0 1px 8px #000}
 .clipcap b{font-size:16px;letter-spacing:.04em;white-space:nowrap}.clipcap span{font-size:13px;color:#cfcfcf;letter-spacing:.06em}
-.clipx{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:1px solid #555;background:#000;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.clipx{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:0;border:1px solid #555;background:#000;color:#fff;font-size:24px;line-height:1;cursor:pointer}
 @keyframes clipin{from{opacity:0}to{opacity:1}}
 @media(max-width:600px){.prow em{display:none}}@media(max-width:760px){.clip{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92)}.clip video{height:auto;max-height:86svh;width:auto;max-width:92vw}}
 .pacts{display:flex;gap:10px;margin-top:12px;padding-left:80px}
-.pact{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #fff;border-radius:999px;background:#000;color:#fff;font:inherit;font-size:13px;font-weight:700;letter-spacing:.06em;text-decoration:none;cursor:pointer}
+.pact{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #fff;border-radius:0;background:#000;color:#fff;font:inherit;font-size:13px;font-weight:700;letter-spacing:.06em;text-decoration:none;cursor:pointer}
 .pact[aria-pressed=true],a.pact{background:#fff;color:#000}
 .pact.soon,.btn.soon{background:transparent;border:1px solid #444;color:#8a8a8a;cursor:default}
 .btn.soon:hover{background:transparent;color:#8a8a8a}
@@ -511,7 +511,7 @@ aud.addEventListener('play',ui);aud.addEventListener('pause',ui);
 
 // places: drone loop of the cover location
 {const PL={
-  rr035:{v:'assets/rr035-place.mp4',poster:'assets/rr035-place.jpg',t:'RR035 Paws',co:'Tomorrowland Ibiza &middot; 38.884&deg; N &middot; 1.403&deg; E',listen:'paws',rel:'rr035'},
+  rr035:{v:'assets/rr035-place.mp4',poster:'assets/rr035-place.jpg',t:'RR035 Paws',co:'38.884&deg; N &middot; 1.403&deg; E',listen:'paws',rel:'rr035'},
   rr036:{v:'assets/rr036-place.mp4',poster:'assets/rr036-place.jpg',t:'RR036 Turismo',co:'38.998&deg; N &middot; 1.397&deg; E',listen:'turismo',rel:'rr036'},
   rr037:{v:'assets/rr037-place.mp4',poster:'assets/rr037-place.jpg',t:'RR037 Farmhouse',co:'38.99&deg; N &middot; 1.48&deg; E',listen:'farmhouse',rel:'rr037'}};
  const clip=document.getElementById('clip'),v=document.getElementById('clipv'),x=document.getElementById('clipx');
