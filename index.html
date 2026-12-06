@@ -188,7 +188,8 @@ h2{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 8px;font-weight:90
 .pacts{display:flex;gap:10px;margin-top:12px;padding-left:80px}
 .pact{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #fff;border-radius:999px;background:#000;color:#fff;font:inherit;font-size:13px;font-weight:700;letter-spacing:.06em;text-decoration:none;cursor:pointer}
 .pact[aria-pressed=true],a.pact{background:#fff;color:#000}
-.pact.soon{border-color:#555;color:#bbb;cursor:default}
+.pact.soon,.btn.soon{background:transparent;border:1px solid #444;color:#9a9a9a;cursor:default}
+.btn.soon:hover{background:transparent;color:#9a9a9a}
 .clipacts{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:10px;white-space:nowrap}
 @media(max-width:600px){.pacts{padding-left:0}}
 /* about + footer */
@@ -244,7 +245,7 @@ footer .loc{color:#fff;font-weight:500;letter-spacing:.06em}
       <p class="who">Sebastiaan Hooft</p>
       <div class="date">Out Friday 11 December 2026</div>
       <div class="btns">
-        <a class="btn" href="https://www.beatport.com/label/redesign-records/99354">Buy on Beatport</a>
+        <span class="btn soon" data-buy="rr036" data-cls="btn" aria-disabled="true">Soon on Beatport</span>
         <a class="btn ghost" href="#releases">Full catalogue</a>
       </div>
     </div>
@@ -258,8 +259,8 @@ footer .loc{color:#fff;font-weight:500;letter-spacing:.06em}
       <h2>Every cover is a place.</h2>
       <p class="sub">Our covers are photos we shot ourselves, on the island.</p>
       <ul class="plist">
-        <li><button class="prow" data-clip="rr037" aria-label="Watch the RR037 Farmhouse location"><img src="assets/rr037-place.jpg" alt="" width="64" height="64" loading="lazy"><div><b>RR037 Farmhouse</b><span>38.99&deg; N &middot; 1.48&deg; E</span></div><em aria-hidden="true">&#9654; See the place</em></button><div class="pacts"><button class="pact" data-listen="farmhouse">&#9654; Listen</button><span class="pact soon">Out 15 January</span></div></li>
-        <li><button class="prow" data-clip="rr036" aria-label="Watch the RR036 Turismo location"><img src="covers/rr036.jpg" alt="" width="64" height="64" loading="lazy"><div><b>RR036 Turismo</b><span>38.998&deg; N &middot; 1.397&deg; E</span></div><em aria-hidden="true">&#9654; See the place</em></button><div class="pacts"><button class="pact" data-listen="turismo">&#9654; Listen</button><a class="pact" href="https://www.beatport.com/label/redesign-records/99354">Buy on Beatport</a></div></li>
+        <li><button class="prow" data-clip="rr037" aria-label="Watch the RR037 Farmhouse location"><img src="assets/rr037-place.jpg" alt="" width="64" height="64" loading="lazy"><div><b>RR037 Farmhouse</b><span>38.99&deg; N &middot; 1.48&deg; E</span></div><em aria-hidden="true">&#9654; See the place</em></button><div class="pacts"><button class="pact" data-listen="farmhouse">&#9654; Listen</button><span class="pact soon" data-buy="rr037" data-cls="pact" aria-disabled="true">Soon on Beatport</span></div></li>
+        <li><button class="prow" data-clip="rr036" aria-label="Watch the RR036 Turismo location"><img src="covers/rr036.jpg" alt="" width="64" height="64" loading="lazy"><div><b>RR036 Turismo</b><span>38.998&deg; N &middot; 1.397&deg; E</span></div><em aria-hidden="true">&#9654; See the place</em></button><div class="pacts"><button class="pact" data-listen="turismo">&#9654; Listen</button><span class="pact soon" data-buy="rr036" data-cls="pact" aria-disabled="true">Soon on Beatport</span></div></li>
       </ul>
     </div>
     <div class="rv">
@@ -362,10 +363,6 @@ const R=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const card=r=>{const[c,a,t,b]=r;const buy=c==='RR036'
-  ?`<a class="buy" href="https://www.beatport.com/label/redesign-records/99354">Out 11.12.2026 &rarr;</a>`
-  :b?`<a class="buy" href="${BP+esc(b)}">Buy on Beatport &rarr;</a>`:`<span class="arch">Archive</span>`;
-  return `<article class="card rv"><div class="img"><img loading="lazy" src="covers/${c.toLowerCase()}.jpg" alt="${esc(c+' '+a+', '+t)} cover" width="800" height="800"><span class="no">${c}</span></div><div class="meta"><span class="t">${esc(t)}</span><span class="a">${esc(a)}</span>${buy}</div></article>`};
 
 
 const tk=['RR036 <em>Sebastiaan Hooft</em> Turismo <em>out 11.12.2026</em>','RR037 <em>Sebastiaan Hooft</em> Farmhouse <em>out 15.01.2027</em>','Redesign Records <em>Ibiza</em>','Built for the underground'];
@@ -449,6 +446,18 @@ const words=[...document.querySelectorAll('#words li')];let lastW=-1;
 const litName=b=>{if(!nameLis)return;const i=b%nameLis.length;nameLis.forEach((x,j)=>x.classList.toggle('lit',j===i))};
 const litWord=st=>{const w=Math.floor(st/2)%words.length;if(w!==lastW){words.forEach((x,i)=>x.classList.toggle('lit',i===w));lastW=w}};
 
+// release status: one place decides Soon / Pre-order / Beatport exclusive / Buy, everywhere on the page
+const LABEL_BP='https://www.beatport.com/label/redesign-records/99354';
+const REL={
+  rr036:{out:'2026-12-11T00:00:00+01:00',buy:'',preorder:'',exclusiveUntil:''},
+  rr037:{out:'2027-01-15T00:00:00+01:00',buy:'',preorder:'',exclusiveUntil:''}};
+const relState=k=>{const r=REL[k],now=Date.now();
+  if(now<Date.parse(r.out))return r.preorder?{t:'Pre-order on Beatport',href:r.preorder}:{t:'Soon on Beatport'};
+  if(r.exclusiveUntil&&now<Date.parse(r.exclusiveUntil))return{t:'Beatport exclusive',href:r.buy||LABEL_BP};
+  return{t:'Buy on Beatport',href:r.buy||LABEL_BP}};
+const buyHTML=(k,cls)=>{const st=relState(k);return st.href?`<a class="${cls}" href="${esc(st.href)}">${st.t}</a>`:`<span class="${cls} soon" aria-disabled="true">${st.t}</span>`};
+document.querySelectorAll('[data-buy]').forEach(el=>{el.outerHTML=buyHTML(el.dataset.buy,el.dataset.cls)});
+
 // hero sound toggle
 const btn=document.getElementById('sound'),lab=document.getElementById('slabel'),sub=document.getElementById('ssub');
 const TR={turismo:{src:'assets/turismo-teaser.mp3',name:'RR036 Turismo',short:'Turismo',sub:'RR036 &middot; out 11 December'},farmhouse:{src:'assets/farmhouse-teaser.mp3',name:'RR037 Farmhouse',short:'Farmhouse',sub:'RR037 &middot; out 15 January'}};
@@ -467,11 +476,11 @@ aud.addEventListener('play',ui);aud.addEventListener('pause',ui);
 
 // places: drone loop of the cover location
 {const PL={
-  rr036:{v:'assets/rr036-place.mp4',poster:'assets/rr036-place.jpg',t:'RR036 Turismo',co:'38.998&deg; N &middot; 1.397&deg; E',listen:'turismo',buy:'https://www.beatport.com/label/redesign-records/99354'},
-  rr037:{v:'assets/rr037-place.mp4',poster:'assets/rr037-place.jpg',t:'RR037 Farmhouse',co:'38.99&deg; N &middot; 1.48&deg; E',listen:'farmhouse',soon:'Out 15 January'}};
+  rr036:{v:'assets/rr036-place.mp4',poster:'assets/rr036-place.jpg',t:'RR036 Turismo',co:'38.998&deg; N &middot; 1.397&deg; E',listen:'turismo',rel:'rr036'},
+  rr037:{v:'assets/rr037-place.mp4',poster:'assets/rr037-place.jpg',t:'RR037 Farmhouse',co:'38.99&deg; N &middot; 1.48&deg; E',listen:'farmhouse',rel:'rr037'}};
  const clip=document.getElementById('clip'),v=document.getElementById('clipv'),x=document.getElementById('clipx');
  const open=k=>{const d=PL[k];v.poster=d.poster;v.src=d.v;document.getElementById('cliptitle').textContent=d.t;document.getElementById('clipco').innerHTML=d.co;
-   document.getElementById('clipacts').innerHTML='<button class="pact" data-listen="'+d.listen+'">&#9654; Listen</button>'+(d.buy?'<a class="pact" href="'+d.buy+'">Buy on Beatport</a>':'<span class="pact soon">'+d.soon+'</span>');
+   document.getElementById('clipacts').innerHTML='<button class="pact" data-listen="'+d.listen+'">&#9654; Listen</button>'+buyHTML(d.rel,'pact');
    ui();clip.hidden=false;v.play().catch(()=>{});x.focus({preventScroll:true})};
  const close=()=>{v.pause();clip.hidden=true};
  document.querySelectorAll('[data-clip]').forEach(el=>{el.addEventListener('click',()=>open(el.dataset.clip));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(el.dataset.clip)}})});

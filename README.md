@@ -13,3 +13,5 @@ To feature a new release:
 4. Optional: a short black and white location loop as `assets/rrNNN-place.mp4` (480 px wide, about 2 MB) for the Places pin.
 
 Island time: the stars, the moon and the footer clock follow the real sun and moon over Es Cubells. Everything is calculated in the browser.
+
+Buy buttons: every Beatport button for a new release is driven by `REL` in `index.html` (search for `// release status`). Per release set `out` (release date), and when known `preorder` (pre-order URL), `buy` (release URL) and `exclusiveUntil` (end of a Beatport exclusive). Before the date the button reads "Soon on Beatport" and can't be clicked, or "Pre-order on Beatport" if `preorder` is set. From the date it reads "Beatport exclusive" until `exclusiveUntil`, then "Buy on Beatport". The page switches by itself on those dates.
