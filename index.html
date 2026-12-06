@@ -545,13 +545,13 @@ const figure=(x,y,s,f,t,k,beat,alpha,sty)=>{const g=FG||flc,L=s*FL.dpr;g.save();
   g.restore()};
 // someone from the crowd walks up to the booth
 const sneak=now=>{const s=freeSlot();if(s<0||FL.crowd.length<4)return;const f=FL.crowd.splice(Math.floor(Math.random()*FL.crowd.length),1)[0];f.slot=s;
-  const[tx,ty]=slotXY(s);FL.move.push({f,up:true,a:[f.sx||FL.W/2,f.sy||FL.H*.8,scaleOf(f.d)],b:[tx,ty,scaleOf(.35)],t0:now,dur:2000})};
+  const[tx,ty]=slotXY(s);FL.move.push({f,up:true,a:[f.sx||FL.W/2,f.sy||FL.H*.8,scaleOf(f.d)],b:[tx,ty,scaleOf(.35)],t0:now,dur:FL.game&&!FL.game.done?2400:1200})};
 // a VIP goes back down to the floor
 const sendDown=(v,now,x,d)=>{FL.vip.splice(FL.vip.indexOf(v),1);v.sty=STY[Math.floor(Math.random()*STY.length)];v.x=x!=null?x:Math.random();v.d=d!=null?d:.35+Math.random()*.6;
   const[sx,sy]=v.slot>=0?slotXY(v.slot):[v.dx,v.dy];FL.move.push({f:v,up:false,a:[sx,sy,scaleOf(.35)],b:[24+v.x*(FL.W-48),depthY(v.d),scaleOf(v.d)],t0:now,dur:650});
   if(FL.game&&!FL.game.done)FL.game.n++};
 const flUpdate=now=>{const g=FL.game,live=g&&!g.done;
-  if(now>=FL.next){if(live||(!g&&FL.vip.length+FL.move.filter(m=>m.up).length<5))sneak(now);FL.next=now+(live?1700+RND()*900:350)}
+  if(now>=FL.next){if(live?g.sn<3:(!g&&FL.vip.length+FL.move.filter(m=>m.up).length<5)){sneak(now);if(live)g.sn++}FL.next=now+(live?2800+RND()*1000:350)}
   for(let i=FL.move.length-1;i>=0;i--){const m=FL.move[i];if(now-m.t0>=m.dur){FL.move.splice(i,1);if(m.up){m.f.sty='vip';FL.vip.push(m.f)}else FL.crowd.push(m.f)}}
   if(live){if(!FL.vip.length&&!FL.move.some(m=>m.up)&&!FL.drag)endGame(now);else if(now-g.start>60000)endGame(now,true);else hud(now)}};
 const drawFloor=(t,k,beat)=>{if(!FL.W)return;const now=performance.now();flUpdate(now);const wp=FL.win?(now-FL.win)/1000:9,party=wp<3&&!still;if(party)k=Math.max(k,Math.abs(Math.sin(wp*Math.PI*2.4)));const pop=FL.pop?Math.max(0,1-(now-FL.pop)/250):0;const g=flc,W=FL.W,H=FL.H,P=FL.dpr,B=FL.booth;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,floorC.width,floorC.height);
@@ -598,7 +598,7 @@ let best=null,bestN=0;
 // one booth a day, the same for everyone (like a daily puzzle): numbered from launch day, seeded by that number
 const dayNo=Math.floor((Date.now()-Date.UTC(2026,11,6))/864e5)+1;
 const seeded=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const rank=sec=>sec<4?'Headliner':sec<6?'Peak time':sec<8?'Resident':sec<10?'Warm-up':'Still on the guest list';
+const rank=sec=>sec<3?'Headliner':sec<4.5?'Peak time':sec<6.5?'Resident':sec<10?'Warm-up':'Still on the guest list';
 const hud=now=>{const g=FL.game;
   if(!g){flClock.textContent='0.00';flLeft.textContent='Tap a VIP to start';flLeft.classList.add('idle');return}
   flLeft.classList.remove('idle');
@@ -612,7 +612,7 @@ const endGame=(now,out)=>{const g=FL.game;g.done=true;g.out=!!out;g.time=now-g.s
     const up=()=>{const p=Math.min(1,(performance.now()-t0)/700);t.textContent=(sec*(1-Math.pow(1-p,3))).toFixed(2)+' s';if(p<1)requestAnimationFrame(up)};up()},out?0:1100)};
 const fillBooth=()=>{for(const m of FL.move.filter(m=>m.up)){FL.move.splice(FL.move.indexOf(m),1);m.f.sty='vip';FL.vip.push(m.f)}
   let s;while(FL.vip.length<5&&(s=freeSlot())>=0&&FL.crowd.length>4){const f=FL.crowd.splice(Math.floor(Math.random()*FL.crowd.length),1)[0];f.sty='vip';f.slot=s;FL.vip.push(f)}};
-function startGame(now){fillBooth();FL.game={start:now,n:0,done:false,time:0,r:seeded(dayNo*7919)};FL.next=now+1700;FL.win=0}
+function startGame(now){fillBooth();FL.game={start:now,n:0,sn:0,done:false,time:0,r:seeded(dayNo*7919)};FL.next=now+2500;FL.win=0}
 document.getElementById('flagain').addEventListener('click',()=>{flWin.hidden=true;FL.game=null;FL.win=0;FL.next=0;hud(0);floorC.scrollIntoView({block:'nearest',behavior:'smooth'})});
 hud(0);
 // invite: WhatsApp and e-mail links, and a story image to post (made here in the browser)
