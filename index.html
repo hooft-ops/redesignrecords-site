@@ -185,6 +185,11 @@ h2{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 8px;font-weight:90
 .clipx{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:1px solid #555;background:#000;color:#fff;font-size:24px;line-height:1;cursor:pointer}
 @keyframes clipin{from{opacity:0}to{opacity:1}}
 @media(max-width:600px){.prow em{display:none}}
+.pacts{display:flex;gap:10px;margin-top:12px;padding-left:80px}
+.pact{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #fff;border-radius:999px;background:#000;color:#fff;font:inherit;font-size:13px;font-weight:700;letter-spacing:.06em;text-decoration:none;cursor:pointer}
+.pact[aria-pressed=true],.pact:last-child{background:#fff;color:#000}
+.clipacts{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:10px;white-space:nowrap}
+@media(max-width:600px){.pacts{padding-left:0}}
 /* about + footer */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start;border-top:1px solid var(--g2)}
 .about p{margin:0 0 16px;font-size:clamp(17px,1.6vw,19px);color:#d8d8d8;max-width:60ch}
@@ -252,7 +257,7 @@ footer .loc{color:#fff;font-weight:500;letter-spacing:.06em}
       <h2>Every cover is a place.</h2>
       <p class="sub">Our covers are photos we shot ourselves, on the island.</p>
       <ul class="plist">
-        <li><button class="prow" data-clip="rr036" aria-label="Watch the RR036 Turismo location"><img src="covers/rr036.jpg" alt="" width="64" height="64" loading="lazy"><div><b>RR036 Turismo</b><span>38.998&deg; N &middot; 1.397&deg; E</span></div><em aria-hidden="true">&#9654; See the place</em></button></li>
+        <li><button class="prow" data-clip="rr036" aria-label="Watch the RR036 Turismo location"><img src="covers/rr036.jpg" alt="" width="64" height="64" loading="lazy"><div><b>RR036 Turismo</b><span>38.998&deg; N &middot; 1.397&deg; E</span></div><em aria-hidden="true">&#9654; See the place</em></button><div class="pacts"><button class="pact" data-listen>&#9654; Listen</button><a class="pact" href="https://www.beatport.com/label/redesign-records/99354">Buy on Beatport</a></div></li>
       </ul>
     </div>
     <div class="rv">
@@ -265,6 +270,7 @@ footer .loc{color:#fff;font-weight:500;letter-spacing:.06em}
         <div class="clip" id="clip" hidden>
           <video id="clipv" muted loop playsinline preload="none" poster="assets/rr036-place.jpg"><source src="assets/rr036-place.mp4" type="video/mp4"></video>
           <div class="clipcap"><b>RR036 Turismo</b><span>38.998&deg; N &middot; 1.397&deg; E</span></div>
+          <div class="clipacts"><button class="pact" data-listen>&#9654; Listen</button><a class="pact" href="https://www.beatport.com/label/redesign-records/99354">Buy on Beatport</a></div>
           <button class="clipx" id="clipx" aria-label="Close">&times;</button>
         </div>
       </div>
@@ -449,6 +455,10 @@ const toggle=async()=>{
 };
 btn.addEventListener('click',toggle);
 document.getElementById('logo').addEventListener('click',toggle);
+const listens=[...document.querySelectorAll('[data-listen]')];
+const syncListen=()=>listens.forEach(b=>{const on=!aud.paused;b.setAttribute('aria-pressed',on);b.innerHTML=on?'&#10073;&#10073; Pause':'&#9654; Listen'});
+listens.forEach(b=>b.addEventListener('click',async e=>{e.stopPropagation();await toggle();syncListen()}));
+aud.addEventListener('play',syncListen);aud.addEventListener('pause',syncListen);
 
 
 // places: drone loop of the cover location
