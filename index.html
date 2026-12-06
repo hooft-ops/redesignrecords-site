@@ -345,7 +345,7 @@ footer .loc{color:#fff;font-weight:500;letter-spacing:.06em}
 
 <footer>
   <img src="assets/redesign-logo-white.png" alt="Redesign">
-  <span class="loc">Es Cubells, Ibiza<span id="itime"></span></span>
+  <span class="loc">Es Cubells, Ibiza</span>
   <span class="clean">No cookies. No trackers. No pop-ups.</span>
   <span>&copy; <span id="yr">2026</span> Redesign Records &middot; founded by Sebastiaan Hooft</span>
 </footer>
@@ -402,10 +402,7 @@ const sunAlt=date=>{const R=Math.PI/180,d=date/86400000-10957.5,M=R*(357.5291+.9
   return Math.asin(Math.sin(f)*Math.sin(dec)+Math.cos(f)*Math.cos(dec)*Math.cos(H))/R};
 const moonPhase=date=>((date-Date.UTC(2000,0,6,18,14))/86400000/29.530588853%1+1)%1;
 let night=1,phase=0;
-const hm=d=>new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d);
-const skyTick=()=>{const now=Date.now(),a=sunAlt(now);night=Math.min(1,Math.max(0,-a/12));phase=moonPhase(now);
-  let ev='';const up=a>-.833;for(let t=now+120000;t<now+86400000;t+=120000){if((sunAlt(t)>-.833)!==up){ev=(up?'sunset ':'sunrise ')+hm(t);break}}
-  const el=document.getElementById('itime');if(el)el.textContent=' · '+hm(now)+(ev?' · '+ev:'')};
+const skyTick=()=>{const now=Date.now(),a=sunAlt(now);night=Math.min(1,Math.max(0,-a/12));phase=moonPhase(now);};
 skyTick();setInterval(skyTick,30000);
 const drawMoon=(W,H)=>{const r=Math.max(9,Math.min(W,H)*.018),cx=W*.86,cy=H*.17,p=phase;
   fc.globalAlpha=.07;fc.fillStyle='#fff';fc.beginPath();fc.arc(cx,cy,r,0,6.283);fc.fill();
