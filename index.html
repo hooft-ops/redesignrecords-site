@@ -329,7 +329,7 @@ footer img{height:22px;width:auto;opacity:.9}
       <h2>The Midnight Project</h2>
       <p>The Midnight Project is a weekly techno discovery podcast by Ibiza-based DJ Sebastiaan Hooft. One hour of new and unreleased techno, picked from hundreds of promos every week.</p>
       <div class="btns">
-        <a class="btn" href="https://sebastiaanhooft.com/the-midnight-project">Listen now</a>
+        <a class="btn" href="https://www.sebastiaanhooft.com/the-midnight-project/">Listen now</a>
         <a class="btn ghost" href="https://www.1001tracklists.com/source/80bhhv/the-midnight-project/index.html">Tracklists</a>
         <button class="btn ghost" data-cal="tmp">+ Calendar</button>
       </div>
@@ -360,8 +360,8 @@ footer img{height:22px;width:auto;opacity:.9}
     <div class="links">
       <a href="https://www.beatport.com/label/redesign-records/99354">Beatport <span>Buy the tracks</span></a>
       <a href="https://www.instagram.com/redesignrecords/">Instagram <span>@redesignrecords</span></a>
-      <a href="https://sebastiaanhooft.com/the-midnight-project">The Midnight Project <span>Weekly podcast</span></a>
-      <a href="https://sebastiaanhooft.com">Sebastiaan Hooft <span>Artist site</span></a>
+      <a href="https://www.sebastiaanhooft.com/the-midnight-project/">The Midnight Project <span>Weekly podcast</span></a>
+      <a href="https://www.sebastiaanhooft.com/">Sebastiaan Hooft <span>Artist site</span></a>
     </div>
   </div>
 </section>
@@ -559,7 +559,7 @@ aud.addEventListener('play',ui);aud.addEventListener('pause',ui);
  const CAL={
   rr036:()=>['redesign-rr036-turismo.ics',ics('rr036','DTSTART;VALUE=DATE:20261211\r\nDTEND;VALUE=DATE:20261212\r\nSUMMARY:Sebastiaan Hooft - Turismo (RR036) out on Beatport\r\nURL:'+LABEL_BP+'\r\nDESCRIPTION:Redesign Records. Built for the underground.\r\n')],
   rr037:()=>['redesign-rr037-farmhouse.ics',ics('rr037','DTSTART;VALUE=DATE:20270115\r\nDTEND;VALUE=DATE:20270116\r\nSUMMARY:Sebastiaan Hooft - Farmhouse (RR037) out on Beatport\r\nURL:'+LABEL_BP+'\r\nDESCRIPTION:Redesign Records. Built for the underground.\r\n')],
-  tmp:()=>['the-midnight-project.ics',ics('the-midnight-project','DTSTART;TZID=Europe/Amsterdam:20261209T060000\r\nDURATION:PT1H\r\nRRULE:FREQ=WEEKLY;BYDAY=WE\r\nSUMMARY:The Midnight Project - new episode\r\nURL:https://sebastiaanhooft.com/the-midnight-project\r\nDESCRIPTION:A weekly techno discovery podcast by Ibiza-based DJ Sebastiaan Hooft.\r\n',true)]};
+  tmp:()=>['the-midnight-project.ics',ics('the-midnight-project','DTSTART;TZID=Europe/Amsterdam:20261209T060000\r\nDURATION:PT1H\r\nRRULE:FREQ=WEEKLY;BYDAY=WE\r\nSUMMARY:The Midnight Project - new episode\r\nURL:https://www.sebastiaanhooft.com/the-midnight-project/\r\nDESCRIPTION:A weekly techno discovery podcast by Ibiza-based DJ Sebastiaan Hooft.\r\n',true)]};
  document.querySelectorAll('[data-cal]').forEach(b=>{const k=b.dataset.cal;if(REL[k]&&Date.now()>=Date.parse(REL[k].out)){b.remove();return}
    b.addEventListener('click',e=>{e.stopPropagation();const[f,t]=CAL[k]();const a=document.createElement('a');a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(t);a.download=f;document.body.appendChild(a);a.click();a.remove()})});}
 
