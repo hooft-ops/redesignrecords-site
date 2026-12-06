@@ -56,12 +56,12 @@ button{font:inherit}
 .steps i:nth-child(4n+1){background:#3c3c3c}
 .steps i.on{background:#fff}
 .tag{margin:0;font-size:clamp(16px,2vw,20px);font-weight:400;color:#8f8f8f;letter-spacing:.02em;text-align:center}
-.sound{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 22px;border:1px solid #fff;background:#000;color:#fff;cursor:pointer;font-weight:500;letter-spacing:.06em;font-size:15px}
+.sound{text-decoration:none;display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 22px;border:1px solid #fff;background:#000;color:#fff;cursor:pointer;font-weight:500;letter-spacing:.06em;font-size:15px}
 .sound:hover,.sound[aria-pressed=true]{background:#fff;color:#000}
 .sound b{font-weight:700}
 .bars{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
 .bars span{width:3px;background:currentColor;height:30%}
-.sound[aria-pressed=true] .bars span{animation:eq .43s infinite alternate}
+.playing .sound .bars span{animation:eq .43s infinite alternate}
 .bars span:nth-child(2){animation-delay:-.2s!important}.bars span:nth-child(3){animation-delay:-.1s!important}
 @keyframes eq{to{height:100%}}
 
@@ -119,6 +119,34 @@ h2{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 8px;font-weight:90
 .card .buy:hover{text-decoration:underline}
 .card .arch{margin-top:10px;min-height:44px;display:flex;align-items:center;font-size:14px;color:#5c5c5c;border-top:1px solid var(--g2)}
 
+/* deck */
+.deck{border-top:1px solid var(--g2)}
+.deckwrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.usb{display:flex;align-items:center;gap:14px;max-width:380px;padding:10px 16px 10px 10px;border:1px solid #3a3a3a;background:#0b0b0b;cursor:grab;touch-action:none;user-select:none;transition:opacity .3s}
+.usb img{width:64px;height:64px;object-fit:cover}
+.usb div{display:grid;flex:1}.usb b{font-size:18px}.usb span{color:var(--g1);font-size:14px}.usb i{color:#555;font-style:normal;letter-spacing:-.3em}
+.usb.drag{position:fixed;z-index:60;cursor:grabbing;box-shadow:0 20px 60px #000;border-color:#fff;pointer-events:none}
+.usb.used{opacity:.25}
+.cdj{background:linear-gradient(#141414,#0a0a0a);border:1px solid #262626;padding:clamp(14px,2.4vw,24px);display:grid;gap:18px;max-width:560px;width:100%;justify-self:center;transition:border-color .3s}
+.cdj.over{border-color:#fff}
+.scr{background:#020202;border:1px solid #222;padding:10px 12px;font-variant-numeric:tabular-nums;font-size:13px;letter-spacing:.06em;color:#bdbdbd}
+.scrtop,.scrbot{display:flex;justify-content:space-between;gap:10px}
+#wave{display:block;width:100%;height:56px;margin:8px 0}
+.cdjmid{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:18px;align-items:center}
+.jog{aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#1b1b1b 0 2deg,#0f0f0f 2deg 4deg);border:2px solid #2c2c2c;display:grid;place-items:center;touch-action:none;cursor:grab;box-shadow:inset 0 0 40px #000}
+.jogin{width:62%;aspect-ratio:1;border-radius:50%;background:#050505;border:1px solid #333;display:grid;place-items:center;position:relative}
+.jogin::after{content:"";position:absolute;top:6%;left:50%;width:3px;height:14%;background:#fff;transform:translateX(-50%);border-radius:2px}
+.jogc{width:70%;aspect-ratio:1;border-radius:50%;background:#111 center/cover;filter:grayscale(1) contrast(1.1)}
+.tempo{display:grid;justify-items:center;gap:8px;height:100%}
+.tempo input{writing-mode:vertical-lr;direction:rtl;width:28px;height:100%;min-height:160px;accent-color:#fff}
+.tempo span{font-size:12px;color:var(--g1);font-variant-numeric:tabular-nums}
+.cdjbtns{display:flex;gap:14px}
+.cdjbtns button{width:72px;height:72px;border-radius:50%;border:2px solid #3a3a3a;background:#0c0c0c;color:#fff;font-weight:700;letter-spacing:.06em;cursor:pointer;font-size:15px}
+.cdjbtns .play[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px #000,0 0 0 4px #fff}
+.cdjbtns .cue.on{border-color:#fff}
+.nudge{animation:nudge .4s}
+@keyframes nudge{30%{transform:translateX(-6px)}60%{transform:translateX(6px)}}
+@media(max-width:760px){.deckwrap{grid-template-columns:minmax(0,1fr)}}
 /* artists */
 .artists{border-top:1px solid var(--g2);padding-block:clamp(64px,9vw,140px)}
 .names{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:.05em 0;font-size:clamp(36px,6.6vw,96px);font-weight:900;line-height:1.04;text-transform:uppercase;letter-spacing:-.015em}
@@ -167,7 +195,8 @@ footer .loc{color:#fff;font-weight:500;letter-spacing:.06em}
   <a href="#top" aria-label="Redesign Records, back to top"><img src="assets/redesign-logo-white.png" alt="Redesign"></a>
   <nav>
     <a href="#latest">Turismo</a>
-    <a href="#artists" class="keep">Artists</a>
+    <a href="#deck" class="keep">Play</a>
+    <a href="#artists">Artists</a>
     <a href="#midnight">The Midnight Project</a>
     <a href="https://www.beatport.com/label/redesign-records/99354" class="keep">Beatport</a>
   </nav>
@@ -179,7 +208,7 @@ footer .loc{color:#fff;font-weight:500;letter-spacing:.06em}
   <div class="core">
     <h1 style="margin:0"><img class="logo" id="logo" src="assets/redesign-logo-white.png" alt="Redesign Records" width="1400" height="286"></h1>
     <div class="steps" id="steps" aria-hidden="true"></div>
-    <button class="sound" id="sound" aria-pressed="false"><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span><span id="slabel">Sound on <b>RR036 Turismo</b></span></button>
+    <a class="sound" id="sound" href="#deck"><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span><span id="slabel">Play <b>RR036 Turismo</b></span></a>
   </div>
 </section>
 
@@ -197,6 +226,33 @@ footer .loc{color:#fff;font-weight:500;letter-spacing:.06em}
         <a class="btn" href="https://www.beatport.com/label/redesign-records/99354">Buy on Beatport</a>
         <a class="btn ghost" href="#releases">Full catalogue</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="band deck" id="deck">
+  <div class="wrap deckwrap">
+    <div class="deckcopy rv">
+      <div class="cat">Play it</div>
+      <h2>Load the deck</h2>
+      <p class="sub" id="dhint">Drag Turismo onto the player, hit play, and ride the jog wheel.</p>
+      <div class="usb" id="usb" role="button" tabindex="0" aria-label="Load RR036 Turismo onto the player">
+        <img src="covers/rr036.jpg" alt="" width="64" height="64">
+        <div><b>Turismo</b><span>Sebastiaan Hooft &middot; 140 BPM</span></div>
+        <i aria-hidden="true">&#8942;&#8942;</i>
+      </div>
+    </div>
+    <div class="cdj rv" id="cdj">
+      <div class="scr" id="scr">
+        <div class="scrtop"><span id="dtitle">NO TRACK</span><span id="dbpm">---.- BPM</span></div>
+        <canvas id="wave" aria-hidden="true"></canvas>
+        <div class="scrbot"><span id="dtime">00:00</span><span id="drem">-00:00</span></div>
+      </div>
+      <div class="cdjmid">
+        <div class="jog" id="jog" aria-label="Jog wheel: drag to bend or search" role="slider" tabindex="0" aria-valuetext="jog"><div class="jogin" id="jogin"><div class="jogc" id="jogc"></div></div></div>
+        <div class="tempo"><input type="range" id="tempo" min="-8" max="8" step="0.1" value="0" aria-label="Tempo"><span id="tval">0.0%</span></div>
+      </div>
+      <div class="cdjbtns"><button class="cue" id="cue">CUE</button><button class="play" id="play" aria-pressed="false">&#9654;&#10074;&#10074;</button></div>
     </div>
   </div>
 </section>
@@ -296,7 +352,7 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 // beat engine
 const BPM=140,BEAT=60/BPM,STEP=BEAT/4;
 const steps=document.getElementById('steps');steps.innerHTML='<i></i>'.repeat(16);const cells=[...steps.children];
-const root=document.documentElement,aud=document.getElementById('aud'),btn=document.getElementById('sound'),lab=document.getElementById('slabel');
+const root=document.documentElement,aud=document.getElementById('aud');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let ctx=null,an=null,buf=null,env=0,avg=0,last=-1,t0=performance.now();
 const startAudio=async()=>{
@@ -304,10 +360,7 @@ const startAudio=async()=>{
   if(ctx&&ctx.state==='suspended')await ctx.resume();
   await aud.play();
 };
-btn.addEventListener('click',async()=>{
-  if(aud.paused){try{await startAudio();btn.setAttribute('aria-pressed','true');lab.innerHTML='Sound off <b>RR036 Turismo</b>'}catch(e){lab.textContent='Audio blocked by this browser'}}
-  else{aud.pause();btn.setAttribute('aria-pressed','false');lab.innerHTML='Sound on <b>RR036 Turismo</b>'}
-});
+
 // haze and light beams
 const fx=document.getElementById('fx'),fc=fx.getContext('2d');
 const small=matchMedia('(max-width:700px)').matches;const DPR=small?1:Math.min(window.devicePixelRatio||1,1.5);let heroOn=true;new IntersectionObserver(es=>{heroOn=es[0].isIntersecting}).observe(document.querySelector('.hero'));let tbuf=null;
@@ -348,6 +401,56 @@ tickCd();setInterval(tickCd,1000);
 const words=[...document.querySelectorAll('#words li')];let lastW=-1;
 const litName=b=>{if(!nameLis)return;const i=b%nameLis.length;nameLis.forEach((x,j)=>x.classList.toggle('lit',j===i))};
 const litWord=st=>{const w=Math.floor(st/2)%words.length;if(w!==lastW){words.forEach((x,i)=>x.classList.toggle('lit',i===w));lastW=w}};
+
+// CDJ deck
+{
+const PEAKS=[97,81,94,87,90,87,84,92,79,95,81,93,81,93,79,93,77,94,84,90,90,83,91,81,88,78,93,74,91,78,90,73,92,81,89,89,81,90,78,91,79,93,77,92,77,92,74,97,81,86,86,81,91,80,91,74,95,78,92,77,91,74,92,81,88,86,83,89,83,96,81,95,83,90,79,94,76,94,79,87,87,82,91,78,94,81,92,82,94,80,92,76,94,81,88,86,81,91,79,90,76,92,78,93,77,93,76,91,83,90,87,83,89,82,89,81,92,74,91,78,90,77,95,83,84,88,85,90,53,37,41,35,44,39,34,40,41,97,87,91,89,89,91,83,93,79,92,79,93,84,96,79,96,88,91,89,91,94,84,93,84,91,82,94,76,91,76,92,79,89,91,84,92,83,94,82,92,81,94,81,95,76,98,84,89,89,82,93,83,91,81,94,77,94,81,95,81,92,83,93,89,90,91,78,92,85,97,83,99,85,98,77,99,83,95,92,87,96,88,93,81,95,85,97,89,96,82,97,84,92,89,86,94,83,97,89,95,62,48,17];
+const cdj=document.getElementById('cdj'),usb=document.getElementById('usb'),hint=document.getElementById('dhint');
+const wave=document.getElementById('wave'),wc=wave.getContext('2d'),playB=document.getElementById('play'),cueB=document.getElementById('cue');
+const jog=document.getElementById('jog'),jogin=document.getElementById('jogin'),jogc=document.getElementById('jogc'),tempo=document.getElementById('tempo');
+const dT=document.getElementById('dtitle'),dB=document.getElementById('dbpm'),dTime=document.getElementById('dtime'),dRem=document.getElementById('drem'),tval=document.getElementById('tval');
+let loaded=false,bend=0,brake=1,ang=0,lastT=performance.now(),cueHeld=false;
+aud.preservesPitch=false;aud.mozPreservesPitch=false;aud.webkitPreservesPitch=false;
+const tRate=()=>1+tempo.value/100;
+const fmt=s=>{s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')};
+const sizeWave=()=>{wave.width=wave.clientWidth*DPR;wave.height=wave.clientHeight*DPR;drawWave()};
+const drawWave=()=>{const W=wave.width,H=wave.height;wc.clearRect(0,0,W,H);const n=PEAKS.length,bw=W/n,pos=loaded&&aud.duration?aud.currentTime/aud.duration:0;
+  for(let i=0;i<n;i++){const h=(loaded?PEAKS[i]/100:.04)*H*.9;wc.fillStyle=i/n<pos?'#fff':'#5a5a5a';wc.fillRect(i*bw,(H-h)/2,Math.max(1,bw-1*DPR),h)}
+  if(loaded){wc.fillStyle='#fff';wc.fillRect(pos*W-1*DPR,0,2*DPR,H)}};
+const waveObs=new ResizeObserver(sizeWave);waveObs.observe(wave);
+const load=()=>{if(loaded)return;loaded=true;usb.classList.add('used');jogc.style.backgroundImage='url(covers/rr036.jpg)';dT.textContent='TURISMO';aud.preload='auto';aud.load();hint.textContent='Loaded. Hit play.';updBpm();drawWave()};
+const updBpm=()=>{dB.textContent=(140*tRate()).toFixed(1)+' BPM';tval.textContent=(tempo.value>0?'+':'')+(+tempo.value).toFixed(1)+'%'};
+tempo.addEventListener('input',updBpm);
+// drag the track onto the player
+let drag=null;
+usb.addEventListener('pointerdown',e=>{if(loaded)return;const r=usb.getBoundingClientRect();drag={dx:e.clientX-r.left,dy:e.clientY-r.top,x0:e.clientX,y0:e.clientY,moved:false,w:r.width};usb.setPointerCapture(e.pointerId)});
+usb.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>6){drag.moved=true;usb.style.width=drag.w+'px';usb.classList.add('drag')}
+  if(drag.moved){usb.style.left=(e.clientX-drag.dx)+'px';usb.style.top=(e.clientY-drag.dy)+'px';const c=cdj.getBoundingClientRect();cdj.classList.toggle('over',e.clientX>c.left&&e.clientX<c.right&&e.clientY>c.top&&e.clientY<c.bottom)}});
+const endDrag=e=>{if(!drag)return;const c=cdj.getBoundingClientRect(),hit=!drag.moved||(e.clientX>c.left&&e.clientX<c.right&&e.clientY>c.top&&e.clientY<c.bottom);
+  usb.classList.remove('drag');usb.style.left=usb.style.top=usb.style.width='';cdj.classList.remove('over');drag=null;if(hit)load()};
+usb.addEventListener('pointerup',endDrag);usb.addEventListener('pointercancel',endDrag);
+usb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();load()}});
+const need=()=>{if(loaded)return false;hint.textContent='Load the track first: drag Turismo onto the player.';usb.classList.remove('nudge');void usb.offsetWidth;usb.classList.add('nudge');return true};
+const setPlaying=on=>{playB.setAttribute('aria-pressed',on);document.body.classList.toggle('playing',on)};
+const play=async()=>{brake=1;try{await startAudio();setPlaying(true);hint.textContent='Ride the jog wheel to bend the tempo.'}catch(e){hint.textContent='Your browser blocked the audio. Tap play again.'}};
+const stop=()=>{const t0=performance.now();setPlaying(false);const step=()=>{brake=Math.max(0,1-(performance.now()-t0)/450);if(brake>.06&&!aud.paused){requestAnimationFrame(step)}else{aud.pause();brake=1}};step()};
+playB.addEventListener('click',()=>{if(need())return;aud.paused||playB.getAttribute('aria-pressed')==='false'?play():stop()});
+cueB.addEventListener('pointerdown',e=>{if(need())return;if(!aud.paused&&playB.getAttribute('aria-pressed')==='true'){aud.pause();setPlaying(false);aud.currentTime=0;return}cueHeld=true;cueB.classList.add('on');aud.currentTime=0;startAudio().catch(()=>{})});
+const cueUp=()=>{if(!cueHeld)return;cueHeld=false;cueB.classList.remove('on');aud.pause();aud.currentTime=0};
+cueB.addEventListener('pointerup',cueUp);cueB.addEventListener('pointerleave',cueUp);
+// jog wheel
+let jd=null;const angAt=e=>{const r=jog.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI};
+jog.addEventListener('pointerdown',e=>{if(need())return;jd={a:angAt(e)};jog.setPointerCapture(e.pointerId)});
+jog.addEventListener('pointermove',e=>{if(!jd)return;let a=angAt(e),d=a-jd.a;if(d>180)d-=360;if(d<-180)d+=360;jd.a=a;ang+=d;
+  if(!aud.paused){bend=Math.max(-.5,Math.min(.5,bend+d*.012))}else if(aud.duration){aud.currentTime=Math.max(0,Math.min(aud.duration-.05,aud.currentTime+d*.01))}});
+const jUp=()=>{jd=null};jog.addEventListener('pointerup',jUp);jog.addEventListener('pointercancel',jUp);
+const deckLoop=now=>{const dt=Math.min(.05,(now-lastT)/1000);lastT=now;bend*=Math.pow(.02,dt);
+  const r=Math.max(.0625,tRate()*(1+bend)*brake);if(Math.abs(aud.playbackRate-r)>.002)aud.playbackRate=r;
+  if(!aud.paused)ang+=dt*200*r;jogin.style.transform=`rotate(${ang}deg)`;
+  if(loaded){const d=aud.duration||48;dTime.textContent=fmt(aud.currentTime);dRem.textContent='-'+fmt(d-aud.currentTime);drawWave()}
+  requestAnimationFrame(deckLoop)};
+requestAnimationFrame(deckLoop);
+}
 
 // reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
