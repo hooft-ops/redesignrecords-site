@@ -368,7 +368,7 @@ const card=r=>{const[c,a,t,b]=r;const buy=c==='RR036'
   return `<article class="card rv"><div class="img"><img loading="lazy" src="covers/${c.toLowerCase()}.jpg" alt="${esc(c+' '+a+', '+t)} cover" width="800" height="800"><span class="no">${c}</span></div><div class="meta"><span class="t">${esc(t)}</span><span class="a">${esc(a)}</span>${buy}</div></article>`};
 
 
-const tk=['RR036 <em>Sebastiaan Hooft</em> Turismo <em>out 11.12.2026</em>','Redesign Records <em>Ibiza</em>','Built for the underground'];
+const tk=['RR036 <em>Sebastiaan Hooft</em> Turismo <em>out 11.12.2026</em>','RR037 <em>Sebastiaan Hooft</em> Farmhouse <em>out 15.01.2027</em>','Redesign Records <em>Ibiza</em>','Built for the underground'];
 document.getElementById('tick').innerHTML=[...tk,...tk,...tk,...tk].map(s=>`<span>${s}</span><span>&mdash;</span>`).join('');
 {const cats=[];for(let i=36;i>=1;i--)cats.push('RR'+String(i).padStart(3,'0'));const h=cats.map(c=>`<span>${c}</span>`).join('');document.getElementById('digrow').innerHTML=h+h;const h2=[...cats].reverse().map(c=>`<span>${c}</span>`).join('');document.getElementById('digrow2').innerHTML=h2+h2}
 const ARTISTS=['Sebastiaan Hooft','Haddock','Misjn','Charles Mooyaart','Slim Black','Fabio Salvati','Hans J','Saints (CL)','Paula Sanz','Raftek','Silvius','Laybe','Bruno Power','Emison'];
@@ -451,14 +451,14 @@ const litWord=st=>{const w=Math.floor(st/2)%words.length;if(w!==lastW){words.for
 
 // hero sound toggle
 const btn=document.getElementById('sound'),lab=document.getElementById('slabel'),sub=document.getElementById('ssub');
-const TR={turismo:{src:'assets/turismo-teaser.mp3',name:'RR036 Turismo',sub:'RR036 &middot; out 11 December'},farmhouse:{src:'assets/farmhouse-teaser.mp3',name:'RR037 Farmhouse',sub:'RR037 Farmhouse &middot; out 15 January'}};
+const TR={turismo:{src:'assets/turismo-teaser.mp3',name:'RR036 Turismo',short:'Turismo',sub:'RR036 &middot; out 11 December'},farmhouse:{src:'assets/farmhouse-teaser.mp3',name:'RR037 Farmhouse',short:'Farmhouse',sub:'RR037 &middot; out 15 January'}};
 let curT='turismo';
-const ui=()=>{const on=!aud.paused,t=TR[curT];btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',on?'Pause '+t.name:'Play RR036 Turismo with sound');lab.textContent=on?'Pause':'Play Turismo';sub.innerHTML=on?t.sub:'Sound on &middot; the logo moves to the beat';
+const ui=()=>{const on=!aud.paused,t=TR[curT];btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',(on?'Pause ':'Play ')+t.name);lab.textContent=on?'Pause '+t.short:'Play '+t.short;sub.innerHTML=on?t.sub:'Sound on &middot; the logo moves to the beat';
   document.querySelectorAll('[data-listen]').forEach(b=>{const me=on&&b.dataset.listen===curT;b.setAttribute('aria-pressed',me);b.innerHTML=me?'&#10073;&#10073; Pause':'&#9654; Listen'})};
 const playT=async k=>{if(k===curT&&!aud.paused){aud.pause();return}
   if(k!==curT){curT=k;aud.src=TR[k].src}
   try{await startAudio()}catch(e){sub.textContent='Tap again to allow sound'}};
-const toggle=()=>aud.paused?playT('turismo'):aud.pause();
+const toggle=()=>aud.paused?playT(curT):aud.pause();
 btn.addEventListener('click',toggle);
 document.getElementById('logo').addEventListener('click',toggle);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-listen]');if(b){e.stopPropagation();playT(b.dataset.listen)}});
