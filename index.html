@@ -68,7 +68,7 @@ button{font:inherit}
 #fx{position:absolute;inset:0;width:100%;height:100%;z-index:-3}
 .vig{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,#0000 40%,#000 100%)}
 .core{display:grid;justify-items:center;gap:clamp(28px,5vh,56px);width:100%}
-.logo{width:min(84vw,1100px);height:auto;transform:scale(calc(1 + var(--k)*.022));will-change:transform}
+.logo{width:min(84vw,1100px);transform:scale(calc(1 + var(--k)*.022));will-change:transform}
 .steps{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:clamp(3px,.7vw,8px);width:min(84vw,1100px)}
 .steps i{height:clamp(6px,1vw,10px);background:var(--g2);transition:background .06s}
 .steps i:nth-child(4n+1){background:#3c3c3c}
@@ -87,6 +87,10 @@ button{font:inherit}
 .sound b{font-weight:700;font-size:17px;letter-spacing:.04em}
 .sound small{font-size:13px;color:#8a8a8a;letter-spacing:.02em}
 .logo{cursor:pointer}
+.mission{margin:0;height:1.05em;display:grid;place-items:center;font-size:min(9.4vw,124px);font-weight:900;line-height:1;text-transform:uppercase;letter-spacing:-.01em;filter:url(#rough);user-select:none;-webkit-user-select:none}
+.mission .mw{display:block;white-space:nowrap}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mission.still{font-size:min(6vw,72px);height:auto;text-align:center;white-space:normal}.mission.still .mw{white-space:normal}
 .bars{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
 .bars span{width:3px;background:currentColor;height:30%}
 .sound[aria-pressed=true] .bars span{animation:eq .43s infinite alternate}
@@ -247,9 +251,9 @@ footer img{height:22px;width:auto;opacity:.9}
 <section class="hero" aria-label="Redesign Records">
   <canvas id="fx" aria-hidden="true"></canvas><div class="vig" aria-hidden="true"></div>
   <div class="core">
-    <h1 style="margin:0"><img class="logo" id="logo" src="assets/redesign-logo-white.png" alt="Redesign Records" width="1400" height="286"></h1>
+    <h1 class="logo mission" id="logo"><span class="vh">Redesign Records. Built for the underground.</span><span class="mw" id="mw" aria-hidden="true">Built</span></h1>
     <div class="steps" id="steps" aria-hidden="true"></div>
-    <button class="sound" id="sound" aria-pressed="false" aria-label="Play RR035 Paws with sound"><span class="pic" aria-hidden="true"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></span><span class="stxt"><b id="slabel">Play Paws</b><small id="ssub">Sound on &middot; the logo moves to the beat</small></span></button>
+    <button class="sound" id="sound" aria-pressed="false" aria-label="Play RR035 Paws with sound"><span class="pic" aria-hidden="true"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></span><span class="stxt"><b id="slabel">Play Paws</b><small id="ssub">Sound on &middot; the words move to the beat</small></span></button>
     <div class="np" id="np" hidden aria-live="polite"></div>
   </div>
   <p class="skyhint">The real sky over Es Cubells, right now. Tap a star.</p>
@@ -460,8 +464,10 @@ const drawFx=(t,k,beat)=>{const W=fx.width,H=fx.height;if(!W)return;fc.fillStyle
     if(st.r>1.2&&st.t>.2){fc.globalAlpha=st.t*.35*st.v;fc.fillRect(st.x-r*5,st.y-.5*DPR,r*10,DPR);fc.fillRect(st.x-.5*DPR,st.y-r*5,DPR,r*10)}}
   fc.globalAlpha=1;drawMoon(W,H)};
 let stillAt=-1e9;
+const mw=document.getElementById('mw'),MW=['Built','for','the','underground.'];
+if(still){mw.textContent='Built for the underground.';document.getElementById('logo').classList.add('still')}
 const frame=now=>{
-  if(still){if(heroOn&&now-stillAt>10000){drawFx(0,0,-1);stillAt=now}requestAnimationFrame(frame);return}
+  if(still){if(heroOn&&fx.width&&now-stillAt>2000){drawFx(0,0,-1);stillAt=now}requestAnimationFrame(frame);return}
   let k,pos;
   if(!aud.paused&&an){
     an.getByteFrequencyData(buf);
@@ -473,7 +479,7 @@ const frame=now=>{
   root.style.setProperty('--k',k.toFixed(3));
   if(heroOn)drawFx(now/1000,k,Math.floor(pos/BEAT))
   const st=Math.floor(pos/STEP)%16;
-  if(st!==last){if(last>=0)cells[last].classList.remove('on');cells[st].classList.add('on');last=st;if(st%4===0){litWord(Math.floor(pos/BEAT));litName(Math.floor(pos/BEAT))}}
+  if(st!==last){if(last>=0)cells[last].classList.remove('on');cells[st].classList.add('on');last=st;if(st%4===0){const bt=Math.floor(pos/BEAT);litWord(bt);litName(bt);mw.textContent=MW[bt%4]}}
   requestAnimationFrame(frame);
 };
 requestAnimationFrame(frame);
@@ -507,7 +513,7 @@ const btn=document.getElementById('sound'),lab=document.getElementById('slabel')
 const TR={paws:{src:'assets/paws-teaser.mp3',name:'RR035 Paws',short:'Paws',sub:'RR035 &middot; out now',rel:'rr035'},turismo:{src:'assets/turismo-teaser.mp3',name:'RR036 Turismo',short:'Turismo',sub:'RR036 &middot; out 11 December',rel:'rr036'},farmhouse:{src:'assets/farmhouse-teaser.mp3',name:'RR037 Farmhouse',short:'Farmhouse',sub:'RR037 &middot; out 15 January',rel:'rr037'}};
 const ORDER=Object.keys(TR);let radio=false;const np=document.getElementById('np');
 let curT='paws';
-const ui=()=>{const on=!aud.paused,t=TR[curT];btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',(on?'Pause ':'Play ')+t.name);lab.textContent=on?'Pause '+t.short:'Play '+t.short;sub.innerHTML=on?t.sub+(radio?' &middot; label radio':''):'Sound on &middot; the logo moves to the beat';
+const ui=()=>{const on=!aud.paused,t=TR[curT];btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',(on?'Pause ':'Play ')+t.name);lab.textContent=on?'Pause '+t.short:'Play '+t.short;sub.innerHTML=on?t.sub+(radio?' &middot; label radio':''):'Sound on &middot; the words move to the beat';
   if(on||!np.hidden){np.hidden=false;np.innerHTML=`<img src="covers/${t.rel}.jpg" alt="" width="44" height="44"><span><b>${t.name}</b><small>${radio?'Next: '+TR[ORDER[(ORDER.indexOf(curT)+1)%ORDER.length]].short:'Sebastiaan Hooft'}</small></span>`+buyHTML(t.rel,'pact')}
   document.querySelectorAll('[data-listen]').forEach(b=>{const me=on&&b.dataset.listen===curT;b.setAttribute('aria-pressed',me);b.innerHTML=me?'&#10073;&#10073; Pause':'&#9654; Listen'})};
 const playT=async k=>{if(k===curT&&!aud.paused){aud.pause();return}
