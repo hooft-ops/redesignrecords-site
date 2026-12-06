@@ -32,7 +32,7 @@ button{font:inherit}
 .grain{position:fixed;inset:-50%;z-index:50;pointer-events:none;opacity:.13;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .5s steps(1) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-7%,4%)}40%{transform:translate(5%,-6%)}60%{transform:translate(-3%,8%)}80%{transform:translate(8%,2%)}}
 .scratch{position:fixed;inset:0;z-index:49;pointer-events:none;opacity:.05;background:repeating-linear-gradient(90deg,#fff0 0 37px,#fff 37px 38px,#fff0 38px 211px)}
-.logo{filter:drop-shadow(0 0 calc(var(--k)*36px) #fff8)}
+.logo{opacity:calc(.86 + var(--k)*.14)}
 .names,.latest h3,.tmp h2,.words{filter:url(#rough)}
 .kb img,.card img{filter:contrast(1.18) brightness(.92)}
 /* top bar */
@@ -50,7 +50,7 @@ button{font:inherit}
 #fx{position:absolute;inset:0;width:100%;height:100%;z-index:-3}
 .vig{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,#0000 40%,#000 100%)}
 .core{display:grid;justify-items:center;gap:clamp(28px,5vh,56px);width:100%}
-.logo{width:min(84vw,1100px);height:auto;transform:translateX(calc(var(--j)*1px)) scale(calc(1 + var(--k)*.065));will-change:transform}
+.logo{width:min(84vw,1100px);height:auto;transform:scale(calc(1 + var(--k)*.022));will-change:transform}
 .steps{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:clamp(3px,.7vw,8px);width:min(84vw,1100px)}
 .steps i{height:clamp(6px,1vw,10px);background:var(--g2);transition:background .06s}
 .steps i:nth-child(4n+1){background:#3c3c3c}
@@ -177,7 +177,7 @@ footer .loc{color:#fff;font-weight:500;letter-spacing:.06em}
 <section class="hero" aria-label="Redesign Records">
   <canvas id="fx" aria-hidden="true"></canvas><div class="vig" aria-hidden="true"></div>
   <div class="core">
-    <h1 style="margin:0"><img class="logo" id="logo" src="assets/redesign-logo-rough.png" alt="Redesign Records" width="1400" height="286"></h1>
+    <h1 style="margin:0"><img class="logo" id="logo" src="assets/redesign-logo-white.png" alt="Redesign Records" width="1400" height="286"></h1>
     <div class="steps" id="steps" aria-hidden="true"></div>
     <button class="sound" id="sound" aria-pressed="false"><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span><span id="slabel">Sound on <b>RR036 Turismo</b></span></button>
   </div>
@@ -327,11 +327,10 @@ const frame=now=>{
     an.getByteFrequencyData(buf);
     const bin=ctx.sampleRate/an.fftSize;let s=0,n=0;for(let i=Math.max(1,Math.floor(40/bin));i<=Math.ceil(130/bin);i++){s+=buf[i];n++}
     const v=s/n/255;avg=avg*.97+v*.03;const hit=Math.max(0,(v-avg*.92))/(1-avg*.92+1e-3);
-    env=Math.max(hit*1.6,env*.86);k=Math.min(1,env);pos=aud.currentTime;
-  }else{pos=(now-t0)/1000;const ph=(pos%BEAT)/BEAT;k=Math.exp(-ph*7)*.55}
+    env=Math.max(hit*1.6,env*.78);k=Math.min(1,env);pos=aud.currentTime;
+  }else{pos=(now-t0)/1000;const ph=(pos%BEAT)/BEAT;k=Math.exp(-ph*14)*.7}
   if(still)k=0;
   root.style.setProperty('--k',k.toFixed(3));
-  root.style.setProperty('--j',(k>.8&&Math.random()<.35?(Math.random()-.5)*14:0).toFixed(1));
   if(heroOn)drawFx(now/1000,k)
   const st=Math.floor(pos/STEP)%16;
   if(st!==last){if(last>=0)cells[last].classList.remove('on');cells[st].classList.add('on');last=st;if(st%4===0){litWord(Math.floor(pos/BEAT));litName(Math.floor(pos/BEAT))}}
