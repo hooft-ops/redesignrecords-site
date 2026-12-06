@@ -3,13 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Redesign Records</title>
-<meta name="description" content="Redesign Records. Built for the underground.">
-<meta property="og:title" content="Redesign Records">
-<meta property="og:description" content="Built for the underground.">
-<meta property="og:image" content="https://redesignrecords.com/covers/rr035.jpg">
+<title>Redesign Records | Underground techno label, Ibiza</title>
+<meta name="description" content="Redesign Records is an underground techno label from Ibiza, releasing music by Sebastiaan Hooft. Out now: Paws (RR035) on Beatport. Built for the underground.">
+<link rel="canonical" href="https://www.redesignrecords.com/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Redesign Records">
+<meta property="og:url" content="https://www.redesignrecords.com/">
+<meta property="og:title" content="Redesign Records | Underground techno label, Ibiza">
+<meta property="og:description" content="Built for the underground. Out now: Paws by Sebastiaan Hooft.">
+<meta property="og:image" content="https://www.redesignrecords.com/covers/rr035.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="RR035 Sebastiaan Hooft, Paws cover">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Redesign Records | Underground techno label, Ibiza">
+<meta name="twitter:description" content="Built for the underground. Out now: Paws by Sebastiaan Hooft.">
+<meta name="twitter:image" content="https://www.redesignrecords.com/covers/rr035.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.redesignrecords.com/#label", "name": "Redesign Records", "alternateName": "Redesign", "url": "https://www.redesignrecords.com/", "logo": "https://www.redesignrecords.com/assets/icon-512.png", "slogan": "Built for the underground.", "founder": {"@type": "Person", "name": "Sebastiaan Hooft"}, "foundingDate": "2015", "location": {"@type": "Place", "name": "Ibiza, Spain"}, "sameAs": ["https://www.beatport.com/label/redesign-records/99354"]}, {"@type": "WebSite", "@id": "https://www.redesignrecords.com/#site", "name": "Redesign Records", "url": "https://www.redesignrecords.com/", "publisher": {"@id": "https://www.redesignrecords.com/#label"}, "inLanguage": "en"}, {"@type": "MusicAlbum", "name": "Paws", "alternateName": "RR035", "albumReleaseType": "https://schema.org/SingleRelease", "byArtist": {"@type": "Person", "name": "Sebastiaan Hooft"}, "recordLabel": {"@id": "https://www.redesignrecords.com/#label"}, "datePublished": "2026-08-01", "image": "https://www.redesignrecords.com/covers/rr035.jpg", "genre": "Techno", "url": "https://www.beatport.com/release/paws/7193444"}, {"@type": "MusicAlbum", "name": "Turismo", "alternateName": "RR036", "albumReleaseType": "https://schema.org/SingleRelease", "byArtist": {"@type": "Person", "name": "Sebastiaan Hooft"}, "recordLabel": {"@id": "https://www.redesignrecords.com/#label"}, "datePublished": "2026-12-11", "image": "https://www.redesignrecords.com/covers/rr036.jpg", "genre": "Techno"}, {"@type": "MusicAlbum", "name": "Farmhouse", "alternateName": "RR037", "albumReleaseType": "https://schema.org/SingleRelease", "byArtist": {"@type": "Person", "name": "Sebastiaan Hooft"}, "recordLabel": {"@id": "https://www.redesignrecords.com/#label"}, "datePublished": "2027-01-15", "image": "https://www.redesignrecords.com/covers/rr037.jpg", "genre": "Techno"}]}</script>
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="assets/redesign-logo-white.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/jost-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Jost';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/jost-latin-400-normal.woff2) format('woff2')}
@@ -289,7 +304,7 @@ footer .loc{color:#fff;font-weight:500;letter-spacing:.06em}
 <section class="band artists" id="artists">
   <div class="wrap">
     <div class="cat rv" style="margin-bottom:22px">Released on Redesign</div>
-    <ul class="names rv" id="names"></ul>
+    <ul class="names rv" id="names"><li>Sebastiaan Hooft</li><li>Haddock</li><li>Misjn</li><li>Charles Mooyaart</li><li>Slim Black</li><li>Fabio Salvati</li><li>Hans J</li><li>Saints (CL)</li><li>Paula Sanz</li><li>Raftek</li><li>Silvius</li><li>Laybe</li><li>Bruno Power</li><li>Emison</li></ul>
   </div>
 </section>
 
@@ -372,7 +387,7 @@ const tk=['RR035 <em>Sebastiaan Hooft</em> Paws <em>out now</em>','RR036 <em>Seb
 document.getElementById('tick').innerHTML=[...tk,...tk,...tk,...tk].map(s=>`<span>${s}</span><span>&mdash;</span>`).join('');
 {const cats=[];for(let i=36;i>=1;i--)cats.push('RR'+String(i).padStart(3,'0'));const h=cats.map(c=>`<span>${c}</span>`).join('');document.getElementById('digrow').innerHTML=h+h;const h2=[...cats].reverse().map(c=>`<span>${c}</span>`).join('');document.getElementById('digrow2').innerHTML=h2+h2}
 const ARTISTS=['Sebastiaan Hooft','Haddock','Misjn','Charles Mooyaart','Slim Black','Fabio Salvati','Hans J','Saints (CL)','Paula Sanz','Raftek','Silvius','Laybe','Bruno Power','Emison'];
-const namesEl=document.getElementById('names');namesEl.innerHTML=ARTISTS.map(n=>`<li>${esc(n)}</li>`).join('');
+const namesEl=document.getElementById('names');if(!namesEl.children.length)namesEl.innerHTML=ARTISTS.map(n=>`<li>${esc(n)}</li>`).join('');
 const nameLis=[...namesEl.children];
 document.getElementById('yr').textContent=new Date().getFullYear();
 
