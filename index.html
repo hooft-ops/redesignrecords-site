@@ -59,9 +59,19 @@ button{font:inherit}
 .steps i:nth-child(4n+1){background:#3c3c3c}
 .steps i.on{background:#fff}
 .tag{margin:0;font-size:clamp(16px,2vw,20px);font-weight:400;color:#8f8f8f;letter-spacing:.02em;text-align:center}
-.sound{text-decoration:none;display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 22px;border:1px solid #fff;background:#000;color:#fff;cursor:pointer;font-weight:500;letter-spacing:.06em;font-size:15px}
-.sound:hover,.sound[aria-pressed=true]{background:#fff;color:#000}
-.sound b{font-weight:700}
+.sound{display:inline-flex;align-items:center;gap:16px;padding:10px 26px 10px 10px;border:1px solid #fff;border-radius:999px;background:#000;color:#fff;cursor:pointer;font:inherit;text-align:left}
+@media(hover:hover){.sound:hover{background:#fff;color:#000}.sound:hover .pic{background:#000;color:#fff}.sound:hover small{color:#555}}
+.sound .pic{position:relative;flex:none;width:52px;height:52px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center}
+.sound .pic svg{width:24px;height:24px;fill:currentColor}
+.sound .i-pause,.sound[aria-pressed=true] .i-play{display:none}
+.sound[aria-pressed=true] .i-pause{display:block}
+.sound .pic::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid #fff;animation:ping 2.2s ease-out infinite}
+.sound[aria-pressed=true] .pic::after{animation:none;opacity:0}
+@keyframes ping{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.6);opacity:0}}
+.sound .stxt{display:grid;gap:2px}
+.sound b{font-weight:700;font-size:17px;letter-spacing:.04em}
+.sound small{font-size:13px;color:#9a9a9a;letter-spacing:.02em}
+.logo{cursor:pointer}
 .bars{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
 .bars span{width:3px;background:currentColor;height:30%}
 .sound[aria-pressed=true] .bars span{animation:eq .43s infinite alternate}
@@ -176,7 +186,8 @@ footer .loc{color:#fff;font-weight:500;letter-spacing:.06em}
 
 @media(max-width:600px){.logo,.steps{width:86vw}.hero{padding-top:84px}.cd b{font-size:clamp(30px,9vw,44px)}.dig-cta span{font-size:30px}.top nav{gap:4px 16px}}
 @media(max-width:760px){.latest,.about{grid-template-columns:minmax(0,1fr)}.top nav a:not(.keep){display:none}}
-@media(prefers-reduced-motion:reduce){.grain{animation:none}.dig-row{animation:none}.rv{opacity:1;transform:none}.kb img{animation:none}.logo,.latest .cover,.hero::before{transform:none!important;filter:none!important}.tick div{animation:none}html{scroll-behavior:auto}}
+
+@media(prefers-reduced-motion:reduce){.sound .pic::after{animation:none}.grain{animation:none}.dig-row{animation:none}.rv{opacity:1;transform:none}.kb img{animation:none}.logo,.latest .cover,.hero::before{transform:none!important;filter:none!important}.tick div{animation:none}html{scroll-behavior:auto}}
 .about .demos{margin-top:18px;font-size:14px;color:#8a8a8a;max-width:42ch;line-height:1.6}
 </style>
 </head>
@@ -199,7 +210,7 @@ footer .loc{color:#fff;font-weight:500;letter-spacing:.06em}
   <div class="core">
     <h1 style="margin:0"><img class="logo" id="logo" src="assets/redesign-logo-white.png" alt="Redesign Records" width="1400" height="286"></h1>
     <div class="steps" id="steps" aria-hidden="true"></div>
-    <button class="sound" id="sound" aria-pressed="false"><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span><span id="slabel">Sound on <b>RR036 Turismo</b></span></button>
+    <button class="sound" id="sound" aria-pressed="false" aria-label="Play RR036 Turismo with sound"><span class="pic" aria-hidden="true"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></span><span class="stxt"><b id="slabel">Play Turismo</b><small id="ssub">Sound on &middot; the logo moves to the beat</small></span></button>
   </div>
 </section>
 
@@ -392,11 +403,14 @@ const litName=b=>{if(!nameLis)return;const i=b%nameLis.length;nameLis.forEach((x
 const litWord=st=>{const w=Math.floor(st/2)%words.length;if(w!==lastW){words.forEach((x,i)=>x.classList.toggle('lit',i===w));lastW=w}};
 
 // hero sound toggle
-const btn=document.getElementById('sound'),lab=document.getElementById('slabel');
-btn.addEventListener('click',async()=>{
-  if(aud.paused){try{await startAudio();btn.setAttribute('aria-pressed','true');lab.innerHTML='Sound off <b>RR036 Turismo</b>'}catch(e){lab.textContent='Audio blocked by this browser'}}
-  else{aud.pause();btn.setAttribute('aria-pressed','false');lab.innerHTML='Sound on <b>RR036 Turismo</b>'}
-});
+const btn=document.getElementById('sound'),lab=document.getElementById('slabel'),sub=document.getElementById('ssub');
+const setSound=on=>{btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',on?'Pause RR036 Turismo':'Play RR036 Turismo with sound');lab.textContent=on?'Pause':'Play Turismo';sub.innerHTML=on?'RR036 &middot; out 11 December':'Sound on &middot; the logo moves to the beat'};
+const toggle=async()=>{
+  if(aud.paused){try{await startAudio();setSound(true)}catch(e){sub.textContent='Tap again to allow sound'}}
+  else{aud.pause();setSound(false)}
+};
+btn.addEventListener('click',toggle);
+document.getElementById('logo').addEventListener('click',toggle);
 
 // reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
