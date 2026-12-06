@@ -464,7 +464,7 @@ const drawFx=(t,k,beat)=>{const W=fx.width,H=fx.height;if(!W)return;fc.fillStyle
     if(st.r>1.2&&st.t>.2){fc.globalAlpha=st.t*.35*st.v;fc.fillRect(st.x-r*5,st.y-.5*DPR,r*10,DPR);fc.fillRect(st.x-.5*DPR,st.y-r*5,DPR,r*10)}}
   fc.globalAlpha=1;drawMoon(W,H)};
 let stillAt=-1e9;
-const mw=document.getElementById('mw'),MW=['Built','for','the','underground.'];// a 32-bar phrase: one word per bar for the first four bars, UNDERGROUND. holds for the other 28
+const mw=document.getElementById('mw'),MW=['Built','for','the','underground.'];// a 32-beat loop (8 bars): BUILT FOR THE on beats 1-3, UNDERGROUND. from beat 4 to 32
 if(still){mw.textContent='Built for the underground.';document.getElementById('logo').classList.add('still')}
 const frame=now=>{
   if(still){if(heroOn&&fx.width&&now-stillAt>2000){drawFx(0,0,-1);stillAt=now}requestAnimationFrame(frame);return}
@@ -479,7 +479,7 @@ const frame=now=>{
   root.style.setProperty('--k',k.toFixed(3));
   if(heroOn)drawFx(now/1000,k,Math.floor(pos/BEAT))
   const st=Math.floor(pos/STEP)%16;
-  if(st!==last){if(last>=0)cells[last].classList.remove('on');cells[st].classList.add('on');last=st;if(st%4===0){const bt=Math.floor(pos/BEAT);litWord(bt);litName(bt);mw.textContent=MW[Math.min(3,Math.floor(bt/4)%32)]}}
+  if(st!==last){if(last>=0)cells[last].classList.remove('on');cells[st].classList.add('on');last=st;if(st%4===0){const bt=Math.floor(pos/BEAT);litWord(bt);litName(bt);mw.textContent=MW[Math.min(3,bt%32)]}}
   requestAnimationFrame(frame);
 };
 requestAnimationFrame(frame);
