@@ -32,7 +32,7 @@ button{font:inherit}
 .grain{position:fixed;inset:-50%;z-index:50;pointer-events:none;opacity:.13;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .5s steps(1) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-7%,4%)}40%{transform:translate(5%,-6%)}60%{transform:translate(-3%,8%)}80%{transform:translate(8%,2%)}}
 .scratch{position:fixed;inset:0;z-index:49;pointer-events:none;opacity:.05;background:repeating-linear-gradient(90deg,#fff0 0 37px,#fff 37px 38px,#fff0 38px 211px)}
-.logo{opacity:calc(.86 + var(--k)*.14)}
+.logo{opacity:calc(.94 + var(--k)*.06)}
 .names,.latest h3,.tmp h2,.words{filter:url(#rough)}
 .kb img,.card img{filter:contrast(1.18) brightness(.92)}
 /* top bar */
@@ -313,14 +313,14 @@ const fx=document.getElementById('fx'),fc=fx.getContext('2d');
 const small=matchMedia('(max-width:700px)').matches;const DPR=small?1:Math.min(window.devicePixelRatio||1,1.5);let heroOn=true;new IntersectionObserver(es=>{heroOn=es[0].isIntersecting}).observe(document.querySelector('.hero'));let tbuf=null;
 const fit=()=>{fx.width=Math.round(fx.clientWidth*DPR);fx.height=Math.round(fx.clientHeight*DPR)};
 const fitObs=new ResizeObserver(fit);fitObs.observe(fx);
-const blobs=[...Array(small?3:6)].map((_,i)=>({x:Math.random(),y:.3+Math.random()*.6,r:.35+Math.random()*.35,s:.02+Math.random()*.03,p:i*1.7}));
-const drawFx=(t,k)=>{const W=fx.width,H=fx.height;if(!W)return;fc.globalCompositeOperation='source-over';fc.fillStyle='#000';fc.fillRect(0,0,W,H);fc.globalCompositeOperation='lighter';
-  for(const b of blobs){const x=(b.x+Math.sin(t*b.s+b.p)*.18)*W,y=(b.y+Math.cos(t*b.s*.8+b.p)*.08)*H,r=b.r*Math.max(W,H);
-    const g=fc.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,255,255,${.01+k*.03})`);g.addColorStop(1,'rgba(255,255,255,0)');fc.fillStyle=g;fc.fillRect(0,0,W,H)}
-  for(let i=0;i<3;i++){const ox=W*(.2+.3*i),a=Math.sin(t*.13+i*2.1)*.5,len=H*1.4,w=W*.05;
-    fc.save();fc.translate(ox,-H*.05);fc.rotate(a);const g=fc.createLinearGradient(0,0,0,len);g.addColorStop(0,`rgba(255,255,255,${.045+k*.09})`);g.addColorStop(1,'rgba(255,255,255,0)');
-    fc.fillStyle=g;fc.beginPath();fc.moveTo(-2,0);fc.lineTo(2,0);fc.lineTo(w,len);fc.lineTo(-w,len);fc.closePath();fc.fill();fc.restore()}
-};
+const stars=[...Array(small?120:240)].map(()=>({x:Math.random(),y:Math.random(),r:Math.random()<.08?1.6:.4+Math.random()*.8,a:.12+Math.random()*.45,p:Math.random()*6.28,s:.4+Math.random()*1.2,t:0}));
+let lastBeat=-1;
+const drawFx=(t,k,beat)=>{const W=fx.width,H=fx.height;if(!W)return;fc.fillStyle='#000';fc.fillRect(0,0,W,H);
+  if(beat!==lastBeat){lastBeat=beat;for(const st of stars)if(Math.random()<.12)st.t=1}
+  for(const st of stars){st.t*=.9;const tw=.75+.25*Math.sin(t*st.s+st.p);const a=Math.min(1,st.a*tw+st.t*.55*(.4+k));
+    const r=st.r*DPR*(1+st.t*.8);fc.globalAlpha=a;fc.fillStyle='#fff';fc.beginPath();fc.arc(st.x*W,st.y*H,r,0,6.283);fc.fill();
+    if(st.r>1.2&&st.t>.2){fc.globalAlpha=st.t*.35;fc.fillRect(st.x*W-r*5,st.y*H-.5*DPR,r*10,DPR);fc.fillRect(st.x*W-.5*DPR,st.y*H-r*5,DPR,r*10)}}
+  fc.globalAlpha=1};
 const frame=now=>{
   let k,pos;
   if(!aud.paused&&an){
@@ -331,7 +331,7 @@ const frame=now=>{
   }else{pos=(now-t0)/1000;const ph=(pos%BEAT)/BEAT;k=Math.exp(-ph*14)*.7}
   if(still)k=0;
   root.style.setProperty('--k',k.toFixed(3));
-  if(heroOn)drawFx(now/1000,k)
+  if(heroOn)drawFx(now/1000,k,Math.floor(pos/BEAT))
   const st=Math.floor(pos/STEP)%16;
   if(st!==last){if(last>=0)cells[last].classList.remove('on');cells[st].classList.add('on');last=st;if(st%4===0){litWord(Math.floor(pos/BEAT));litName(Math.floor(pos/BEAT))}}
   requestAnimationFrame(frame);
