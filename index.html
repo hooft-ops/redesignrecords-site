@@ -244,6 +244,9 @@ footer img{height:22px;width:auto;opacity:.9}
 
 
 @media(max-width:600px){.logo,.steps{width:86vw}.hero{padding-top:84px}.cd b{font-size:clamp(30px,9vw,44px)}.dig-cta span{font-size:30px}.top nav{gap:4px 16px}}
+.navxs{display:none}
+@media(max-width:400px){.top nav{gap:4px 14px}.top{gap:10px}}
+@media(max-width:360px){.navxl{display:none}.navxs{display:inline}}
 @media(max-width:760px){.latest,.about{grid-template-columns:minmax(0,1fr)}.top nav a:not(.keep){display:none}}
 
 @media(prefers-reduced-motion:reduce){.sound .pic::after{animation:none}.grain{animation:none}.dig-row{animation:none}.rv{opacity:1;transform:none}.kb img{animation:none}.logo,.latest .cover,.hero::before{transform:none!important;filter:none!important}.tick div{animation:none}html{scroll-behavior:auto}}
@@ -260,6 +263,7 @@ footer img{height:22px;width:auto;opacity:.9}
     <a href="#places" class="keep">Places</a>
     <a href="#artists">Artists</a>
     <a href="#midnight">The Midnight Project</a>
+    <a href="#floor" class="keep" aria-label="Booth game"><span class="navxl">Booth game</span><span class="navxs" aria-hidden="true">Game</span></a>
     <a href="https://www.beatport.com/label/redesign-records/99354" class="keep">Beatport</a>
   </nav>
 </header>
