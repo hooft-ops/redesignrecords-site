@@ -143,7 +143,7 @@ def status_span(r, today):
 def row(r, today):
     out = r["out"] <= today
     return (f'<li><a href="/releases/{r["slug"]}/"><img src="/covers/thumbs/{r["cat"].lower()}.jpg" alt="" width="128" height="128" loading="lazy">'
-            f'<div><b>{e(r["title"])}</b><span>{r["cat"]} &middot; {ARTIST} &middot; Out {nice(r["out"])}</span></div></a></li>')
+            f'<div><b>{e(r["title"])}</b><span>{r["cat"]} &middot; {ARTIST} &middot; {"Released" if out else "Out"} {nice(r["out"])}</span></div></a></li>')
 
 def release_page(i, r, today):
     url = f'{SITE}/releases/{r["slug"]}/'
@@ -173,6 +173,7 @@ def release_page(i, r, today):
 <h1>{e(r["title"])}</h1>
 <p class="who"><a href="{ARTIST_URL}">{ARTIST}</a></p>
 <dl>
+<dt>Track</dt><dd>{e(r["title"])} (Original Mix)</dd>
 <dt>Release date</dt><dd>{when}</dd>
 <dt>Cover</dt><dd>Shot on Ibiza, {r["place"]}</dd>
 </dl>
