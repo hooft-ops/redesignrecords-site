@@ -65,17 +65,16 @@ dt{color:var(--g1)}dd{margin:0}
 h2{font-weight:700;letter-spacing:.08em;font-size:15px;color:var(--g1);margin:0 0 18px;text-transform:uppercase}
 .more{margin-top:clamp(56px,8vw,110px);border-top:1px solid var(--line);padding-top:32px}
 .list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.list a{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;padding:12px 0;text-decoration:none;border-bottom:1px solid var(--line)}
+.list a{display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:center;padding:12px 0;text-decoration:none;border-bottom:1px solid var(--line)}
 .list img{width:64px;height:64px;display:block;filter:grayscale(1)}
 .list b{display:block;font-size:20px;text-transform:uppercase;letter-spacing:.02em}
 .list span{color:var(--g1);font-size:15px}
-.list em{font-style:normal;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--g2)}
 .list a:hover b{text-decoration:underline}
-.big .list img{width:120px;height:120px}.big .list a{grid-template-columns:120px 1fr auto}
+.big .list img{width:120px;height:120px}.big .list a{grid-template-columns:120px 1fr}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;padding:28px max(5vw,20px);border-top:1px solid var(--line);color:var(--g1);font-size:14px}
 footer a{text-decoration:none}footer a:hover{color:#fff}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
-@media(max-width:760px){.rel{grid-template-columns:1fr}header nav{gap:14px;font-size:13px}header nav a+a{display:none}.list a,.big .list a{grid-template-columns:56px 1fr}.list img,.big .list img{width:56px;height:56px}.list em{display:none}}
+@media(max-width:760px){.rel{grid-template-columns:1fr}header nav{gap:14px;font-size:13px}header nav a+a{display:none}.list a,.big .list a{grid-template-columns:56px 1fr}.list img,.big .list img{width:56px;height:56px}}
 @media(prefers-reduced-motion:reduce){.grain{animation:none}}"""
 
 # Same rules as REL/relState in index.html
@@ -83,7 +82,7 @@ STATUS_JS = """<script>
 document.querySelectorAll('[data-out]').forEach(el=>{const d=el.dataset,now=Date.now(),on=x=>x&&now>=Date.parse(x);let t,href;
 if(now<Date.parse(d.out)){if(d.url&&on(d.pre)){t='Pre-order on Beatport';href=d.url}else t='Soon on Beatport'}
 else if(d.excl&&now<Date.parse(d.excl)){t='Beatport exclusive';href=d.url||d.label}else{t='Buy on Beatport';href=d.url||d.label}
-const n=document.createElement(href?'a':'span');n.className=href?'btn':'btn soon';n.textContent=t;if(href)n.href=href;else n.setAttribute('aria-disabled','true');el.replaceWith(n)});
+const n=document.createElement(href?'a':'span');n.className=href?'btn ghost':'btn soon';n.textContent=t;if(href)n.href=href;else n.setAttribute('aria-disabled','true');el.replaceWith(n)});
 document.querySelectorAll('[data-when]').forEach(el=>{if(Date.now()>=Date.parse(el.dataset.when))el.textContent=el.dataset.after});
 const a=document.getElementById('aud'),p=document.getElementById('play');
 if(a&&p){p.addEventListener('click',()=>{a.paused?a.play():a.pause()});a.addEventListener('play',()=>{p.textContent='\\u275A\\u275A Pause';p.setAttribute('aria-pressed','true')});a.addEventListener('pause',()=>{p.textContent='\\u25B6 Listen';p.setAttribute('aria-pressed','false')})}
@@ -134,23 +133,24 @@ FOOT = f"""<footer><span>Redesign Records &middot; Built for the underground. &m
 LABEL_LD = {"@type": "Organization", "@id": SITE + "/#label", "name": "Redesign Records", "url": SITE + "/"}
 ARTIST_LD = {"@type": "Person", "name": ARTIST, "url": ARTIST_URL}
 
-def status_span(r):
-    return (f'<span class="btn soon" data-out="{r["out"]}T00:00:00{r["tz"]}" data-url="{e(r["beatport"])}" '
-            f'data-pre="{r["preorder_from"]}" data-excl="{r["exclusive_until"]}" data-label="{LABEL_BP}">'
-            + ("Buy on Beatport" if r["beatport"] else "Soon on Beatport") + "</span>")
+def status_span(r, today):
+    data = (f'data-out="{r["out"]}T00:00:00{r["tz"]}" data-url="{e(r["beatport"])}" '
+            f'data-pre="{r["preorder_from"]}" data-excl="{r["exclusive_until"]}" data-label="{LABEL_BP}"')
+    if r["beatport"] and r["out"] <= today:  # works without JS too
+        return f'<a class="btn ghost" href="{e(r["beatport"])}" {data}>Buy on Beatport</a>'
+    return f'<span class="btn soon" {data}>Soon on Beatport</span>'
 
 def row(r, today):
     out = r["out"] <= today
     return (f'<li><a href="/releases/{r["slug"]}/"><img src="/covers/thumbs/{r["cat"].lower()}.jpg" alt="" width="128" height="128" loading="lazy">'
-            f'<div><b>{e(r["title"])}</b><span>{r["cat"]} &middot; {ARTIST} &middot; Out {nice(r["out"])}</span></div><em>View</em></a></li>')
+            f'<div><b>{e(r["title"])}</b><span>{r["cat"]} &middot; {ARTIST} &middot; Out {nice(r["out"])}</span></div></a></li>')
 
 def release_page(i, r, today):
     url = f'{SITE}/releases/{r["slug"]}/'
     img = f'{SITE}/covers/{r["cat"].lower()}.jpg'
     out = r["out"] <= today
     when = nice(r["out"])
-    desc = (f'{r["title"]} by {ARTIST}, {r["cat"]} on Redesign Records. Techno single, '
-            + (f'out now on Beatport since {when}.' if out else f'out {when} on Beatport.'))
+    desc = f'{r["title"]} by {ARTIST}, {r["cat"]} on Redesign Records. Techno single, out {when}. Built for the underground.'
     title = f'{r["title"]} by {ARTIST} ({r["cat"]}) | Redesign Records'
     alb = {"@type": "MusicAlbum", "@id": url + "#release", "name": r["title"], "alternateName": r["cat"],
            "albumReleaseType": "https://schema.org/SingleRelease", "byArtist": ARTIST_LD, "recordLabel": LABEL_LD,
@@ -173,19 +173,15 @@ def release_page(i, r, today):
 <h1>{e(r["title"])}</h1>
 <p class="who"><a href="{ARTIST_URL}">{ARTIST}</a></p>
 <dl>
-<dt>Track</dt><dd>{e(r["title"])} (Original Mix)</dd>
-<dt>Label</dt><dd>Redesign Records</dd>
-<dt>Catalogue</dt><dd>{r["cat"]}</dd>
 <dt>Release date</dt><dd>{when}</dd>
-<dt>Genre</dt><dd>Techno</dd>
 <dt>Cover</dt><dd>Shot on Ibiza, {r["place"]}</dd>
 </dl>
-<div class="btns">{status_span(r)}<button class="btn ghost" id="play" aria-pressed="false">&#9654; Listen</button></div>
+<div class="btns"><button class="btn ghost" id="play" aria-pressed="false">&#9654; Listen</button>{status_span(r, today)}</div>
 <audio id="aud" src="/assets/{r["teaser"]}" preload="none" playsinline></audio>
 <p class="note">Sebastiaan Hooft hosts <a href="{TMP_URL}">The Midnight Project</a>, a weekly techno discovery podcast. New episode every Wednesday, 6:00 CET.</p>
 </div>
 </article>
-<section class="more" aria-labelledby="more"><h2 id="more">More on Redesign</h2>
+<section class="more" aria-labelledby="more"><h2 id="more">Also on Redesign</h2>
 <ul class="list">{"".join(row(x, today) for x in others)}</ul>
 <p class="note" style="margin-top:22px"><a href="{LABEL_BP}">The full catalogue on Beatport &nearr;</a></p>
 </section>
@@ -198,7 +194,7 @@ def release_page(i, r, today):
 
 def hub(today):
     url = SITE + "/releases/"
-    desc = "All releases on Redesign Records, the underground techno label of Sebastiaan Hooft. Buy them on Beatport."
+    desc = "All releases on Redesign Records, the techno label founded by Sebastiaan Hooft in 2015. Built for the underground."
     title = "Releases | Redesign Records"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": url, "name": title, "url": url, "isPartOf": {"@id": SITE + "/#site"},
@@ -211,7 +207,7 @@ def hub(today):
     h += f"""<main class="big">
 <p class="cat">Redesign Records</p>
 <h1>Releases</h1>
-<p class="note" style="margin-bottom:36px">Built for the underground. Every release is on Beatport.</p>
+<p class="note" style="margin-bottom:36px">Built for the underground.</p>
 <ul class="list">{"".join(row(r, today) for r in RELEASES)}</ul>
 <p class="note" style="margin-top:28px"><a href="{LABEL_BP}">Earlier releases: the full catalogue on Beatport &nearr;</a></p>
 </main>

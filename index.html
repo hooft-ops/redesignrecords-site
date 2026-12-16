@@ -336,8 +336,8 @@ footer .rl a,.promo a,.demos a{text-decoration:underline;text-underline-offset:3
     <div class="rv">
       <div class="cat">Every Wednesday &middot; 6:00 CET</div>
       <h2>The Midnight Project</h2>
-      <p>The Midnight Project is a weekly techno discovery podcast by Ibiza-based DJ Sebastiaan Hooft. One hour of new and unreleased techno, picked from hundreds of promos every week. <span id="eps">230+</span> episodes since April 2022.</p>
-      <p class="promo">Labels and artists: send your promos for The Midnight Project by Instagram DM to <a href="https://www.instagram.com/sebastiaanhooft/">@sebastiaanhooft</a>.</p>
+      <p>The Midnight Project is a weekly techno discovery podcast by Ibiza-based DJ Sebastiaan Hooft. One hour of new and unreleased techno, picked from hundreds of promos every week. Every week since April 2022.</p>
+      <p class="promo">Promos for The Midnight Project: Instagram DM to <a href="https://www.instagram.com/sebastiaanhooft/">@sebastiaanhooft</a>.</p>
       <div class="btns">
         <a class="btn" href="https://www.sebastiaanhooft.com/the-midnight-project/">Listen now</a>
         <a class="btn ghost" href="https://www.1001tracklists.com/source/80bhhv/the-midnight-project/index.html">Tracklists</a>
@@ -364,7 +364,7 @@ footer .rl a,.promo a,.demos a{text-decoration:underline;text-underline-offset:3
     <div>
       <h2 class="rv">The label</h2>
       <p>Built for the underground. Founded by Sebastiaan Hooft in Amsterdam in 2015, now based on Ibiza.</p>
-      <p class="demos">We are not accepting demos at the moment. Our release schedule is full with music from Sebastiaan Hooft. Promos for <a href="#midnight">The Midnight Project</a> are always welcome.</p>
+      <p class="demos">We are not accepting demos at the moment. Our release schedule is full with music from Sebastiaan Hooft. Promos for <a href="#midnight">The Midnight Project</a> go by Instagram DM to @sebastiaanhooft.</p>
     </div>
     <div class="links">
       <a href="https://www.beatport.com/label/redesign-records/99354">Beatport <span>Buy the tracks</span></a>
@@ -485,7 +485,6 @@ requestAnimationFrame(frame);
 
 // countdown to next Wednesday 6:00 Amsterdam time
 const cdB=[...document.querySelectorAll('#cd b')];
-{const eps=document.getElementById('eps');if(eps){const w=Math.floor((Date.now()-Date.parse('2026-11-25T06:00:00+01:00'))/6048e5)+1;eps.textContent=(Math.floor((233+Math.max(0,w))/10)*10)+'+'}} // 233 episodes on 24 Nov 2026, one more every Wednesday
 const ams=d=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(d).map(x=>[x.type,x.value]));return Date.UTC(+p.year,p.month-1,+p.day,+p.hour,+p.minute,+p.second)-d.getTime()};
 const nextEp=()=>{const now=new Date();let t=new Date(now.getTime());for(let i=0;i<8;i++){const c=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()+i,6,0,0));const real=new Date(c.getTime()-ams(c));const wd=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Amsterdam',weekday:'short'}).format(real);if(wd==='Wed'&&real>now)return real}return now};
 let target=nextEp();
