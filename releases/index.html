@@ -51,7 +51,7 @@ h1{font-weight:900;text-transform:uppercase;font-size:clamp(44px,8vw,96px);line-
 .who{font-size:22px;margin:0 0 26px}
 .who a{text-decoration:none}.who a:hover{text-decoration:underline}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 22px;margin:0 0 30px;font-size:16px}
-dt{color:var(--g1)}dd{margin:0}
+dt{color:var(--g1)}dd{margin:0}dd a{text-underline-offset:3px}dd a:hover{color:var(--g2)}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 30px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:#fff;color:#000;text-decoration:none;font:inherit;font-weight:700;letter-spacing:.05em;font-size:15px;border:1px solid #fff;border-radius:0;cursor:pointer}
 .btn:hover{background:#000;color:#fff}
@@ -62,16 +62,19 @@ dt{color:var(--g1)}dd{margin:0}
 h2{font-weight:700;letter-spacing:.08em;font-size:15px;color:var(--g1);margin:0 0 18px;text-transform:uppercase}
 .more{margin-top:clamp(56px,8vw,110px);border-top:1px solid var(--line);padding-top:32px}
 .list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.list a{display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:center;padding:12px 0;text-decoration:none;border-bottom:1px solid var(--line)}
+.list li{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;border-bottom:1px solid var(--line);padding:12px 0}
+.list a.ri{flex:1 1 280px;display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:center;text-decoration:none}
+.ra{display:flex;gap:10px;flex-wrap:wrap}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px}
 .list img{width:64px;height:64px;display:block;filter:grayscale(1)}
 .list b{display:block;font-size:20px;text-transform:uppercase;letter-spacing:.02em}
 .list span{color:var(--g1);font-size:15px}
-.list a:hover b{text-decoration:underline}
-.big .list img{width:120px;height:120px}.big .list a{grid-template-columns:120px 1fr}
+.list a.ri:hover b{text-decoration:underline}
+.big .list img{width:120px;height:120px}.big .list a.ri{grid-template-columns:120px 1fr}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;padding:28px max(5vw,20px);border-top:1px solid var(--line);color:var(--g1);font-size:14px}
 footer a{text-decoration:none}footer a:hover{color:#fff}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
-@media(max-width:760px){.rel{grid-template-columns:1fr}header nav{gap:14px;font-size:13px}header nav a+a{display:none}.list a,.big .list a{grid-template-columns:56px 1fr}.list img,.big .list img{width:56px;height:56px}}
+@media(max-width:760px){.rel{grid-template-columns:1fr}header nav{gap:14px;font-size:13px}header nav a+a{display:none}.list a.ri,.big .list a.ri{grid-template-columns:56px 1fr}.ra{padding-left:74px}.list img,.big .list img{width:56px;height:56px}}
 @media(prefers-reduced-motion:reduce){.grain{animation:none}}
 </style>
 </head>
@@ -83,9 +86,20 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <p class="cat">Redesign Records</p>
 <h1>Releases</h1>
 <p class="note" style="margin-bottom:36px">Built for the underground.</p>
-<ul class="list"><li><a href="/releases/farmhouse/"><img src="/covers/thumbs/rr037.jpg" alt="" width="128" height="128" loading="lazy"><div><b>Farmhouse</b><span>RR037 &middot; Sebastiaan Hooft &middot; Out 15 January 2027</span></div></a></li><li><a href="/releases/turismo/"><img src="/covers/thumbs/rr036.jpg" alt="" width="128" height="128" loading="lazy"><div><b>Turismo</b><span>RR036 &middot; Sebastiaan Hooft &middot; Released 11 December 2026</span></div></a></li><li><a href="/releases/paws/"><img src="/covers/thumbs/rr035.jpg" alt="" width="128" height="128" loading="lazy"><div><b>Paws</b><span>RR035 &middot; Sebastiaan Hooft &middot; Released 1 August 2026</span></div></a></li></ul>
+<ul class="list"><li><a class="ri" href="/releases/farmhouse/"><img src="/covers/thumbs/rr037.jpg" alt="" width="128" height="128" loading="lazy"><div><b>Farmhouse</b><span>RR037 &middot; Sebastiaan Hooft &middot; Out 15 January 2027</span></div></a><div class="ra"><button class="btn ghost sm" data-src="/assets/farmhouse-teaser.mp3" aria-pressed="false" aria-label="Listen to Farmhouse">&#9654; Listen</button><span class="btn ghost sm soon" data-cls="btn ghost sm" data-out="2027-01-15T00:00:00+01:00" data-url="" data-pre="" data-excl="" data-label="https://www.beatport.com/label/redesign-records/99354">Soon on Beatport</span></div></li><li><a class="ri" href="/releases/turismo/"><img src="/covers/thumbs/rr036.jpg" alt="" width="128" height="128" loading="lazy"><div><b>Turismo</b><span>RR036 &middot; Sebastiaan Hooft &middot; Released 11 December 2026</span></div></a><div class="ra"><button class="btn ghost sm" data-src="/assets/turismo-teaser.mp3" aria-pressed="false" aria-label="Listen to Turismo">&#9654; Listen</button><a class="btn ghost sm" href="https://www.beatport.com/release/turismo/7761754" data-cls="btn ghost sm" data-out="2026-12-11T00:00:00+01:00" data-url="https://www.beatport.com/release/turismo/7761754" data-pre="" data-excl="" data-label="https://www.beatport.com/label/redesign-records/99354">Buy on Beatport</a></div></li><li><a class="ri" href="/releases/paws/"><img src="/covers/thumbs/rr035.jpg" alt="" width="128" height="128" loading="lazy"><div><b>Paws</b><span>RR035 &middot; Sebastiaan Hooft &middot; Released 1 August 2026</span></div></a><div class="ra"><button class="btn ghost sm" data-src="/assets/paws-teaser.mp3" aria-pressed="false" aria-label="Listen to Paws">&#9654; Listen</button><a class="btn ghost sm" href="https://www.beatport.com/release/paws/7193444" data-cls="btn ghost sm" data-out="2026-08-01T00:00:00+02:00" data-url="https://www.beatport.com/release/paws/7193444" data-pre="" data-excl="" data-label="https://www.beatport.com/label/redesign-records/99354">Buy on Beatport</a></div></li></ul>
 <p class="note" style="margin-top:28px"><a href="https://www.beatport.com/label/redesign-records/99354">Earlier releases: the full catalogue on Beatport &nearr;</a></p>
 </main>
 <footer><span>Redesign Records &middot; Built for the underground. &middot; Es Cubells, Ibiza</span><span><a href="https://www.beatport.com/label/redesign-records/99354">Beatport</a> &middot; <a href="https://www.instagram.com/redesignrecords/">Instagram</a> &middot; <a href="/privacy.html">Privacy &amp; legal</a> &middot; No cookies. No trackers.</span></footer>
+<script>
+document.querySelectorAll('[data-out]').forEach(el=>{const d=el.dataset,now=Date.now(),on=x=>x&&now>=Date.parse(x);let t,href;
+if(now<Date.parse(d.out)){if(d.url&&on(d.pre)){t='Pre-order on Beatport';href=d.url}else t='Soon on Beatport'}
+else if(d.excl&&now<Date.parse(d.excl)){t='Beatport exclusive';href=d.url||d.label}else{t='Buy on Beatport';href=d.url||d.label}
+const n=document.createElement(href?'a':'span');n.className=href?d.cls:d.cls+' soon';n.textContent=t;if(href)n.href=href;else n.setAttribute('aria-disabled','true');el.replaceWith(n)});
+document.querySelectorAll('[data-when]').forEach(el=>{if(Date.now()>=Date.parse(el.dataset.when))el.textContent=el.dataset.after});
+const a=new Audio();a.preload='none';let cur=null;const setB=(b,on)=>{b.innerHTML=on?'&#10074;&#10074; Pause':'&#9654; Listen';b.setAttribute('aria-pressed',on)};
+document.querySelectorAll('[data-src]').forEach(b=>b.addEventListener('click',()=>{if(cur===b&&!a.paused){a.pause();return}if(cur&&cur!==b)setB(cur,false);if(cur!==b){a.src=b.dataset.src;cur=b}a.play()}));
+a.addEventListener('play',()=>cur&&setB(cur,true));a.addEventListener('pause',()=>cur&&setB(cur,false));a.addEventListener('ended',()=>cur&&setB(cur,false));
+document.querySelectorAll('[data-hide-from]').forEach(el=>{if(Date.now()>=Date.parse(el.dataset.hideFrom))el.remove()});
+</script>
 </body>
 </html>

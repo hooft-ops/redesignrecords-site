@@ -207,6 +207,7 @@ h2.cat{font-size:15px;line-height:inherit;margin:0;letter-spacing:.08em;font-wei
 @keyframes clipin{from{opacity:0}to{opacity:1}}
 @media(max-width:600px){.prow em{display:none}}@media(max-width:760px){.clip{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92)}.clip video{height:auto;max-height:86svh;width:auto;max-width:92vw}}
 .pacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;padding-left:80px}
+.hbuy{margin:18px 0 0;font-size:14px;color:var(--g1);letter-spacing:.02em}.hbuy a{color:var(--g2);text-underline-offset:3px}.hbuy a:hover{color:#fff}
 .np{display:flex;align-items:center;gap:14px;margin-top:22px;text-align:left}.np img{width:44px;height:44px;display:block}.np span{display:flex;flex-direction:column;gap:2px;min-width:0}.np b{font-size:14px;font-weight:700;letter-spacing:.04em}.np small{font-size:12px;color:var(--g1)}.np .pact{margin-left:8px}
 .skyhint{position:absolute;left:max(5vw,16px,calc((100% - 1240px)/2));bottom:18px;margin:0;font-size:13px;color:var(--g1);letter-spacing:.02em;pointer-events:none}
 .starlab{position:absolute;z-index:3;pointer-events:none;transform:translate(14px,-50%);white-space:nowrap;font-size:12px;color:var(--g1);letter-spacing:.04em;animation:clipin .25s ease-out}.starlab b{display:block;color:#fff;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.starlab.left{transform:translate(calc(-100% - 14px),-50%);text-align:right}
@@ -226,6 +227,7 @@ h2.cat{font-size:15px;line-height:inherit;margin:0;letter-spacing:.08em;font-wei
 footer{padding:48px max(5vw,16px,calc((100% - 1240px)/2)) 40px;border-top:1px solid var(--g2);display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center;color:var(--g1);font-size:14px}
 footer .grp{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}footer .legal{color:var(--g1);text-decoration:underline;text-underline-offset:3px;padding:10px 0}footer .grp span,footer .grp a{color:var(--g1);font-size:14px;letter-spacing:0;font-weight:400}footer .legal:hover{color:#fff}
 footer img{height:22px;width:auto;opacity:.9}
+.pnote{margin:22px 0 0;font-weight:400;letter-spacing:.02em;text-wrap:pretty}.pnote a{color:var(--g2);text-decoration:underline;text-underline-offset:3px}.pnote a:hover{color:#fff}
 footer .rl a,.promo a,.demos a{text-decoration:underline;text-underline-offset:3px;color:inherit}footer .rl a:hover,.promo a:hover,.demos a:hover{color:#fff}
 
 
@@ -259,6 +261,7 @@ footer .rl a,.promo a,.demos a{text-decoration:underline;text-underline-offset:3
     <h1 class="logo mission" id="logo"><span class="vh">Redesign Records. Built for the underground.</span><span class="mw" id="mw" aria-hidden="true">Built</span></h1>
     <div class="steps" id="steps" aria-hidden="true"></div>
     <button class="sound" id="sound" aria-pressed="false" aria-label="Play RR036 Turismo with sound"><span class="pic" aria-hidden="true"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></span><span class="stxt"><b id="slabel">Play Turismo</b><small id="ssub">Sound on &middot; the words move to the beat</small></span></button>
+    <p class="hbuy" id="hbuy"><a href="releases/turismo/">RR036 Turismo</a> &middot; Out now &middot; <a href="https://www.beatport.com/release/turismo/7761754">Beatport</a></p>
     <div class="np" id="np" hidden aria-live="polite"></div>
   </div>
   <p class="skyhint">The real sky over Es Cubells, right now. Tap a star.</p>
@@ -291,8 +294,8 @@ footer .rl a,.promo a,.demos a{text-decoration:underline;text-underline-offset:3
       <p class="sub">The places behind our covers, on the island.</p>
       <ul class="plist">
         <li><button class="prow" data-clip="rr037" aria-label="Watch the RR037 Farmhouse location"><img src="covers/thumbs/rr037.jpg" alt="" width="64" height="64" loading="lazy"><div><b>RR037 Farmhouse</b><span>38.99&deg; N &middot; 1.48&deg; E</span></div><em aria-hidden="true">See the place</em></button><div class="pacts"><button class="pact" data-listen="farmhouse">&#9654; Listen</button><span class="pact soon" data-buy="rr037" data-cls="pact" aria-disabled="true">Soon on Beatport</span><button class="pact ghost" data-cal="rr037">+ Calendar</button></div></li>
-        <li><button class="prow" data-clip="rr036" aria-label="Watch the RR036 Turismo location"><img src="covers/thumbs/rr036.jpg" alt="" width="64" height="64" loading="lazy"><div><b>RR036 Turismo</b><span>38.998&deg; N &middot; 1.397&deg; E</span></div><em aria-hidden="true">See the place</em></button><div class="pacts"><button class="pact" data-listen="turismo">&#9654; Listen</button><span class="pact soon" data-buy="rr036" data-cls="pact" aria-disabled="true">Soon on Beatport</span><button class="pact ghost" data-cal="rr036">+ Calendar</button></div></li>
-        <li><button class="prow" data-clip="rr035" aria-label="Watch the RR035 Paws location"><img src="covers/thumbs/rr035.jpg" alt="" width="64" height="64" loading="lazy"><div><b>RR035 Paws</b><span>38.884&deg; N &middot; 1.403&deg; E</span></div><em aria-hidden="true">See the place</em></button><div class="pacts"><button class="pact" data-listen="paws">&#9654; Listen</button><span class="pact soon" data-buy="rr035" data-cls="pact" aria-disabled="true">Buy on Beatport</span></div></li>
+        <li><button class="prow" data-clip="rr036" aria-label="Watch the RR036 Turismo location"><img src="covers/thumbs/rr036.jpg" alt="" width="64" height="64" loading="lazy"><div><b>RR036 Turismo</b><span>38.998&deg; N &middot; 1.397&deg; E</span></div><em aria-hidden="true">See the place</em></button><div class="pacts"><button class="pact" data-listen="turismo">&#9654; Listen</button><a class="pact" data-buy="rr036" data-cls="pact" href="https://www.beatport.com/release/turismo/7761754">Buy on Beatport</a><button class="pact ghost" data-cal="rr036">+ Calendar</button></div></li>
+        <li><button class="prow" data-clip="rr035" aria-label="Watch the RR035 Paws location"><img src="covers/thumbs/rr035.jpg" alt="" width="64" height="64" loading="lazy"><div><b>RR035 Paws</b><span>38.884&deg; N &middot; 1.403&deg; E</span></div><em aria-hidden="true">See the place</em></button><div class="pacts"><button class="pact" data-listen="paws">&#9654; Listen</button><a class="pact" data-buy="rr035" data-cls="pact" href="https://www.beatport.com/release/paws/7193444">Buy on Beatport</a></div></li>
       </ul>
     </div>
     <div class="rv">
@@ -322,6 +325,7 @@ footer .rl a,.promo a,.demos a{text-decoration:underline;text-underline-offset:3
     <ul class="names rv" id="names"><li>Sebastiaan Hooft</li><li>Haddock</li><li>Misjn</li><li>Charles Mooyaart</li><li>Slim Black</li><li>Fabio Salvati</li><li>Hans J</li><li>Saints (CL)</li><li>Paula Sanz</li><li>Raftek</li><li>Silvius</li><li>Laybe</li><li>Bruno Power</li><li>Emison</li></ul>
     <h2 class="cat rv" style="margin:clamp(48px,7vw,96px) 0 22px">Our music has been played by</h2>
     <ul class="names played rv" id="played"><li>Carl Cox</li><li>Joris Voorn</li><li>Paco Osuna</li><li>Belocca</li><li>T78</li><li>XABI ONLY</li></ul>
+    <p class="cat rv pnote">Joris Voorn played Gentry at Awakenings in 2023. T78 played <a href="https://www.beatport.com/release/lets-go/5174089">Let&rsquo;s Go</a>. XABI ONLY played <a href="releases/turismo/">Turismo</a> and <a href="releases/farmhouse/">Farmhouse</a>.</p>
   </div>
 </section>
 
@@ -515,7 +519,7 @@ const TR={paws:{src:'assets/paws-teaser.mp3',name:'RR035 Paws',short:'Paws',sub:
 const ORDER=Object.keys(TR);let radio=false;const np=document.getElementById('np');
 let curT='turismo';
 const ui=()=>{const on=!aud.paused,t=TR[curT];btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',(on?'Pause ':'Play ')+t.name);lab.textContent=on?'Pause '+t.short:'Play '+t.short;sub.innerHTML=on?t.sub+' &middot; '+(isOut(REL[t.rel].out)?'out now':'out '+t.when)+(radio?' &middot; label radio':''):'Sound on &middot; the words move to the beat';
-  if(on||!np.hidden){np.hidden=false;np.innerHTML=`<img src="covers/thumbs/${t.rel}.jpg" alt="" width="44" height="44"><span><b>${t.name}</b><small>${radio?'Next: '+TR[ORDER[(ORDER.indexOf(curT)+1)%ORDER.length]].short:'Sebastiaan Hooft'}</small></span>`+buyHTML(t.rel,'pact')}
+  if(on||!np.hidden){np.hidden=false;const hb=document.getElementById('hbuy');if(hb)hb.hidden=true;np.innerHTML=`<img src="covers/thumbs/${t.rel}.jpg" alt="" width="44" height="44"><span><b>${t.name}</b><small>${radio?'Next: '+TR[ORDER[(ORDER.indexOf(curT)+1)%ORDER.length]].short:'Sebastiaan Hooft'}</small></span>`+buyHTML(t.rel,'pact')}
   document.querySelectorAll('[data-listen]').forEach(b=>{const me=on&&b.dataset.listen===curT;b.setAttribute('aria-pressed',me);b.innerHTML=me?'&#10073;&#10073; Pause':'&#9654; Listen'})};
 const playT=async k=>{if(k===curT&&!aud.paused){aud.pause();return}
   if(k!==curT){curT=k;aud.src=TR[k].src}
@@ -564,8 +568,8 @@ aud.addEventListener('play',ui);aud.addEventListener('pause',ui);
  const stamp=()=>new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
  const ics=(uid,body,tz)=>'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Redesign Records//redesignrecords.com//EN\r\nCALSCALE:GREGORIAN\r\n'+(tz?TZ:'')+'BEGIN:VEVENT\r\nUID:'+uid+'@redesignrecords.com\r\nDTSTAMP:'+stamp()+'\r\n'+body+'END:VEVENT\r\nEND:VCALENDAR\r\n';
  const CAL={
-  rr036:()=>['redesign-rr036-turismo.ics',ics('rr036','DTSTART;VALUE=DATE:20261211\r\nDTEND;VALUE=DATE:20261212\r\nSUMMARY:Sebastiaan Hooft - Turismo (RR036) out on Beatport\r\nURL:'+LABEL_BP+'\r\nDESCRIPTION:Redesign Records. Built for the underground.\r\n')],
-  rr037:()=>['redesign-rr037-farmhouse.ics',ics('rr037','DTSTART;VALUE=DATE:20270115\r\nDTEND;VALUE=DATE:20270116\r\nSUMMARY:Sebastiaan Hooft - Farmhouse (RR037) out on Beatport\r\nURL:'+LABEL_BP+'\r\nDESCRIPTION:Redesign Records. Built for the underground.\r\n')],
+  rr036:()=>['redesign-rr036-turismo.ics',ics('rr036','DTSTART;VALUE=DATE:20261211\r\nDTEND;VALUE=DATE:20261212\r\nSUMMARY:Sebastiaan Hooft - Turismo (RR036) out on Beatport\r\nURL:https://www.redesignrecords.com/releases/turismo/\r\nDESCRIPTION:Redesign Records. Built for the underground.\r\n')],
+  rr037:()=>['redesign-rr037-farmhouse.ics',ics('rr037','DTSTART;VALUE=DATE:20270115\r\nDTEND;VALUE=DATE:20270116\r\nSUMMARY:Sebastiaan Hooft - Farmhouse (RR037) out on Beatport\r\nURL:https://www.redesignrecords.com/releases/farmhouse/\r\nDESCRIPTION:Redesign Records. Built for the underground.\r\n')],
   tmp:()=>['the-midnight-project.ics',ics('the-midnight-project','DTSTART;TZID=Europe/Amsterdam:20261209T060000\r\nDURATION:PT1H\r\nRRULE:FREQ=WEEKLY;BYDAY=WE\r\nSUMMARY:The Midnight Project - new episode\r\nURL:https://www.sebastiaanhooft.com/the-midnight-project/\r\nDESCRIPTION:A weekly techno discovery podcast by Ibiza-based DJ Sebastiaan Hooft.\r\n',true)]};
  document.querySelectorAll('[data-cal]').forEach(b=>{const k=b.dataset.cal;if(REL[k]&&Date.now()>=Date.parse(REL[k].out)){b.remove();return}
    b.addEventListener('click',e=>{e.stopPropagation();const[f,t]=CAL[k]();const a=document.createElement('a');a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(t);a.download=f;document.body.appendChild(a);a.click();a.remove()})});}
