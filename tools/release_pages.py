@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the release pages: releases/index.html and releases/<slug>/index.html.
 
-Edit RELEASES below (newest first) and run:  python3 tools/release_pages.py
+Data comes from data/catalogue.json (releases with "page": true). Run:  python3 tools/build.py
 Dates and Beatport links follow AMPsuite, the same data as REL in index.html.
 """
 import html, json, os
@@ -13,20 +13,23 @@ ARTIST_URL = "https://www.sebastiaanhooft.com/"
 LABEL_BP = "https://www.beatport.com/label/redesign-records/99354"
 TMP_URL = "https://www.sebastiaanhooft.com/the-midnight-project/"
 
-RELEASES = [  # newest first; bpm/key/length as on Beatport, or from the master until Beatport lists it (leave "" to hide a row); played = (DJ, show, tracklist URL) from a public tracklist only
-    dict(cat="RR037", title="Farmhouse", slug="farmhouse", out="2027-01-15", tz="+01:00",
-         beatport="", preorder_from="", exclusive_until="", teaser="farmhouse-teaser.mp3", bpm=130, key="", length="5:56",
-         played=("XABI ONLY", "Journeys 495", "https://www.1001tracklists.com/tracklist/15wpywm1/xabi-only-journeys-495-2026-12-10.html"),
-         place="38.99&deg; N &middot; 1.48&deg; E"),
-    dict(cat="RR036", title="Turismo", slug="turismo", out="2026-12-11", tz="+01:00",
-         beatport="https://www.beatport.com/release/turismo/7761754", preorder_from="", exclusive_until="",
-         teaser="turismo-teaser.mp3", bpm=140, key="Eb minor (2A)", length="3:27",
-         played=("XABI ONLY", "Journeys 492", "https://www.1001tracklists.com/tracklist/cu4d8z1/xabi-only-journeys-492-2026-11-27.html"), place="38.998&deg; N &middot; 1.397&deg; E"),
-    dict(cat="RR035", title="Paws", slug="paws", out="2026-08-01", tz="+02:00",
-         beatport="https://www.beatport.com/release/paws/7193444", preorder_from="", exclusive_until="",
-         teaser="paws-teaser.mp3", bpm=145, key="Ab minor (1A)", length="4:13",
-         played=("XABI ONLY", "Journeys 457", "https://www.1001tracklists.com/tracklist/20w19v11/xabi-only-journeys-457-2026-07-13.html"), place="38.884&deg; N &middot; 1.403&deg; E"),
-]
+DATA = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "catalogue.json")))
+PLAYS = DATA["support"]["plays"]
+CAMELOT = {"Ab minor": "1A", "Eb minor": "2A", "Bb minor": "3A", "F minor": "4A", "C minor": "5A", "G minor": "6A", "D minor": "7A",
+    "A minor": "8A", "E minor": "9A", "B minor": "10A", "F# minor": "11A", "Db minor": "12A", "B major": "1B", "F# major": "2B",
+    "Db major": "3B", "Ab major": "4B", "Eb major": "5B", "Bb major": "6B", "F major": "7B", "C major": "8B", "G major": "9B",
+    "D major": "10B", "A major": "11B", "E major": "12B"}
+def key_s(k):
+    return f"{k} ({CAMELOT[k]})" if k in CAMELOT else k
+
+def _rel(r):
+    t = r["tracks"][0]
+    p = next((x for x in PLAYS if x["track"] == r["title"]), None)
+    return dict(r, out=r["date"], bpm=t.get("bpm", ""), key=key_s(t["key"]) if t.get("key") else "", length=t.get("length", ""),
+                genre=t.get("genre", ""), played=(p["dj"], p["context"], p["url"]) if p else None)
+
+# Releases with their own page (newest first), from data/catalogue.json. Edit the data there, then run tools/build.py.
+RELEASES = [_rel(r) for r in DATA["releases"] if r.get("page")]
 
 MONTHS = "January February March April May June July August September October November December".split()
 def nice(d):
@@ -168,7 +171,7 @@ def ics(r):
             "DESCRIPTION:Redesign Records. Built for the underground.\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n")
 
 def facts(r):
-    rows = [("BPM", str(r["bpm"]) if r["bpm"] else ""), ("Key", r["key"]), ("Length", r["length"])]
+    rows = [("Genre", r["genre"]), ("BPM", str(r["bpm"]) if r["bpm"] else ""), ("Key", r["key"]), ("Length", r["length"])]
     out = "".join(f"<dt>{k}</dt><dd>{e(v)}</dd>\n" for k, v in rows if v)
     if r.get("played"):
         dj, show, url = r["played"]
@@ -180,18 +183,33 @@ def cal(r, today):
         return ""
     return (f'<a class="btn ghost" href="/releases/{r["slug"]}/{r["slug"]}.ics" download data-hide-from="{r["out"]}T00:00:00{r["tz"]}">+ Calendar</a>')
 
+def recording_ld(t):
+    name = f'{t["title"]} ({t["version"]})' if t.get("version") else t["title"]
+    rec = {"@type": "MusicRecording", "name": name, "byArtist": ARTIST_LD, "genre": t.get("genre") or "Techno",
+           "recordingOf": {"@type": "MusicComposition", "name": t["title"], "composer": ARTIST_LD}}
+    if t.get("key"): rec["recordingOf"]["musicalKey"] = t["key"]
+    if t.get("bpm"): rec["additionalProperty"] = [{"@type": "PropertyValue", "name": "BPM", "value": t["bpm"]}]
+    same = [t[k] for k in ("beatport_track", "spotify_track") if t.get(k)]
+    if same: rec["sameAs"] = same
+    return rec
+
+def listen_links(r):
+    links = [(k, v) for k, v in r.get("links", {}).items() if k != "Beatport"]
+    if not links: return ""
+    return '<p class="note">Also on ' + " &middot; ".join(f'<a href="{e(v)}">{e(k)}</a>' for k, v in links) + "</p>\n"
+
 def release_page(i, r, today):
     url = f'{SITE}/releases/{r["slug"]}/'
     img = f'{SITE}/covers/{r["cat"].lower()}.jpg'
     out = r["out"] <= today
     when = nice(r["out"])
-    desc = f'{r["title"]} by {ARTIST}, {r["cat"]} on Redesign Records. Techno single, out {when}. Built for the underground.'
+    desc = f'{r["title"]} by {ARTIST}, {r["cat"]} on Redesign Records. Techno single, {"released" if out else "out"} {when}.'
     title = f'{r["title"]} by {ARTIST} ({r["cat"]}) | Redesign Records'
     alb = {"@type": "MusicAlbum", "@id": url + "#release", "name": r["title"], "alternateName": r["cat"],
            "albumReleaseType": "https://schema.org/SingleRelease", "byArtist": ARTIST_LD, "recordLabel": LABEL_LD,
            "datePublished": r["out"], "image": img, "genre": "Techno", "url": url, "numTracks": 1,
-           "track": {"@type": "MusicRecording", "name": f'{r["title"]} (Original Mix)', "byArtist": ARTIST_LD}}
-    if r["beatport"]: alb["sameAs"] = [r["beatport"]]
+           "track": [recording_ld(t) for t in r["tracks"]]}
+    if r.get("links"): alb["sameAs"] = list(r["links"].values())
     ld = {"@context": "https://schema.org", "@graph": [alb, {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Redesign Records", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": "Releases", "item": SITE + "/releases/"},
@@ -210,10 +228,11 @@ def release_page(i, r, today):
 <dl>
 <dt>Track</dt><dd>{e(r["title"])} (Original Mix)</dd>
 {facts(r)}<dt>Release date</dt><dd>{when}</dd>
+<dt>Label</dt><dd>Redesign Records</dd>
 <dt>Cover</dt><dd>Shot on Ibiza, {r["place"]}</dd>
 </dl>
 <div class="btns"><button class="btn ghost" data-src="/assets/{r["teaser"]}" aria-pressed="false">&#9654; Listen</button>{status_span(r, today)}{cal(r, today)}</div>
-<p class="note">Sebastiaan Hooft hosts <a href="{TMP_URL}">The Midnight Project</a>, a weekly techno discovery podcast. New episode every Wednesday, 6:00 CET.</p>
+{listen_links(r)}<p class="note">Sebastiaan Hooft hosts <a href="{TMP_URL}">The Midnight Project</a>, a weekly techno discovery podcast. New episode every Wednesday, 6:00 CET.</p>
 </div>
 </article>
 <section class="more" aria-labelledby="more"><h2 id="more">Also on Redesign</h2>
@@ -252,9 +271,7 @@ def hub(today):
 """
     return h
 
-if __name__ == "__main__":
-    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-    today = date.today().isoformat()
+def build(root, today):
     os.makedirs(os.path.join(root, "releases"), exist_ok=True)
     open(os.path.join(root, "releases", "index.html"), "w").write(hub(today))
     for i, r in enumerate(RELEASES):
@@ -262,4 +279,7 @@ if __name__ == "__main__":
         open(os.path.join(d, "index.html"), "w").write(release_page(i, r, today))
         if r["out"] > today:
             open(os.path.join(d, r["slug"] + ".ics"), "w", newline="").write(ics(r))
-    print("wrote", 1 + len(RELEASES), "pages")
+    print("wrote", 1 + len(RELEASES), "release pages")
+
+if __name__ == "__main__":
+    build(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."), date.today().isoformat())
