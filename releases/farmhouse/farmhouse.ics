@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Redesign Records//redesignrecords.com//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:rr037@redesignrecords.com
+DTSTAMP:20261216T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Sebastiaan Hooft - Farmhouse (RR037) out on Beatport
+URL:https://www.redesignrecords.com/releases/farmhouse/
+DESCRIPTION:Redesign Records. Built for the underground.
+END:VEVENT
+END:VCALENDAR
