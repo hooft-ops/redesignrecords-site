@@ -98,7 +98,8 @@ def ld():
            "url": L["url"], "logo": SITE + "/assets/icon-512.png", "slogan": L["slogan"], "description": L["summary"],
            "foundingDate": L["founded"], "foundingLocation": {"@type": "Place", "name": L["founding_location"]},
            "location": {"@type": "Place", "name": L["location"]}, "knowsAbout": ["Techno", L["beatport_genre"]],
-           "founder": {"@id": SITE + "/label/#sebastiaan-hooft"}, "sameAs": list(L["profiles"].values())}
+           "founder": {"@id": SITE + "/label/#sebastiaan-hooft"}, "sameAs": list(L["profiles"].values()),
+           "email": L["email"], "contactPoint": {"@type": "ContactPoint", "email": L["email"], "contactType": "licensing, press and booking"}}
     pod = {"@type": "PodcastSeries", "name": POD["name"], "url": POD["url"], "description": POD["description"],
            "startDate": POD["first_episode"], "genre": "Techno", "inLanguage": "en",
            "author": {"@id": SITE + "/label/#sebastiaan-hooft"}}
@@ -180,7 +181,7 @@ def label_page(today):
 <ul>
 <li><b>Demos.</b> {e(L["demos"])}</li>
 <li><b>Promos.</b> {e(L["promos"])}</li>
-<li><b>Licensing, sync and press.</b> {e(L["licensing"])}</li>
+<li><b>Licensing, sync, press and booking.</b> For licensing, sync, press and booking requests, email <a href="mailto:{L["email"]}">{L["email"]}</a>.</li>
 </ul>
 <p class="small">Last updated {nice(stamp(today))}.</p>
 </main>
@@ -192,7 +193,7 @@ def label_page(today):
 # ---------- llms.txt ----------
 def llms(today):
     out = [f"# {L['name']}", "", f"> {L['summary']}", "",
-           f"Founded {L['founded']} in {L['founding_location']} by {L['founder']}. Based in {L['location']}. Genre: {L['genre']}; on Beatport: {L['beatport_genre']}. {L['demos']}", "",
+           f"Contact for licensing, press and booking: {L['email']}. Founded {L['founded']} in {L['founding_location']} by {L['founder']}. Based in {L['location']}. Genre: {L['genre']}; on Beatport: {L['beatport_genre']}. {L['demos']}", "",
            "## Label", "",
            f"- [Label facts and full catalogue]({URL}): identity, history, every release with BPM, key and links, DJ support, contact",
            f"- [All label data as plain text]({SITE}/llms-full.txt)",
@@ -238,7 +239,7 @@ def llms_full(today):
           f"- Submit: {POD['submit']}", "",
           "## DJ support", SUP["source_note"]] + [f"- {dj}: " + "; ".join(f"{p['track']} ({p['context']}, {p['date']}) {p['url']}" for p in ps) for dj, ps in by_dj()] + [
           "",
-          "## Demos, promos and licensing", f"- Demos: {L['demos']}", f"- Promos: {L['promos']}", f"- Licensing, sync and press: {L['licensing']}", ""]
+          "## Demos, promos and licensing", f"- Demos: {L['demos']}", f"- Promos: {L['promos']}", f"- Licensing, sync, press and booking: {L['email']}", ""]
     return "\n".join(o)
 
 def catalogue_json(today):
