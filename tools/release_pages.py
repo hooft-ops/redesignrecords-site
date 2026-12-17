@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the release pages: releases/index.html and releases/<slug>/index.html.
 
-Edit RELEASES below (newest first) and run:  python3 tools/release_pages.py
+Data comes from data/catalogue.json (releases with "page": true). Run tools/build.py.
 Dates and Beatport links follow AMPsuite, the same data as REL in index.html.
 """
 import html, json, os
@@ -13,17 +13,10 @@ ARTIST_URL = "https://www.sebastiaanhooft.com/"
 LABEL_BP = "https://www.beatport.com/label/redesign-records/99354"
 TMP_URL = "https://www.sebastiaanhooft.com/the-midnight-project/"
 
-RELEASES = [  # newest first
-    dict(cat="RR037", title="Farmhouse", slug="farmhouse", out="2027-01-15", tz="+01:00",
-         beatport="", preorder_from="", exclusive_until="", teaser="farmhouse-teaser.mp3",
-         place="38.99&deg; N &middot; 1.48&deg; E"),
-    dict(cat="RR036", title="Turismo", slug="turismo", out="2026-12-11", tz="+01:00",
-         beatport="https://www.beatport.com/release/turismo/7761754", preorder_from="", exclusive_until="",
-         teaser="turismo-teaser.mp3", place="38.998&deg; N &middot; 1.397&deg; E"),
-    dict(cat="RR035", title="Paws", slug="paws", out="2026-08-01", tz="+02:00",
-         beatport="https://www.beatport.com/release/paws/7193444", preorder_from="", exclusive_until="",
-         teaser="paws-teaser.mp3", place="38.884&deg; N &middot; 1.403&deg; E"),
-]
+DATA = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "catalogue.json")))
+# Releases with their own page (newest first), from data/catalogue.json
+RELEASES = [dict(r, out=r["date"]) for r in DATA["releases"] if r.get("page")]
+PLAYS = DATA["support"]["plays"]
 
 MONTHS = "January February March April May June July August September October November December".split()
 def nice(d):
@@ -145,18 +138,55 @@ def row(r, today):
     return (f'<li><a href="/releases/{r["slug"]}/"><img src="/covers/thumbs/{r["cat"].lower()}.jpg" alt="" width="128" height="128" loading="lazy">'
             f'<div><b>{e(r["title"])}</b><span>{r["cat"]} &middot; {ARTIST} &middot; {"Released" if out else "Out"} {nice(r["out"])}</span></div></a></li>')
 
+CAMELOT = {"Ab minor": "1A", "Eb minor": "2A", "Bb minor": "3A", "F minor": "4A", "C minor": "5A", "G minor": "6A", "D minor": "7A",
+    "A minor": "8A", "E minor": "9A", "B minor": "10A", "F# minor": "11A", "Db minor": "12A", "B major": "1B", "F# major": "2B",
+    "Db major": "3B", "Ab major": "4B", "Eb major": "5B", "Bb major": "6B", "F major": "7B", "C major": "8B", "G major": "9B",
+    "D major": "10B", "A major": "11B", "E major": "12B"}
+def key_s(k):
+    return f"{k} ({CAMELOT[k]})" if k in CAMELOT else k
+
+def recording_ld(t, r):
+    name = f'{t["title"]} ({t["version"]})' if t.get("version") else t["title"]
+    rec = {"@type": "MusicRecording", "name": name, "byArtist": ARTIST_LD, "genre": t.get("genre") or "Techno",
+           "recordingOf": {"@type": "MusicComposition", "name": t["title"], "composer": ARTIST_LD}}
+    if t.get("key"): rec["recordingOf"]["musicalKey"] = t["key"]
+    if t.get("bpm"): rec["additionalProperty"] = [{"@type": "PropertyValue", "name": "BPM", "value": t["bpm"]}]
+    same = [t[k] for k in ("beatport_track", "spotify_track") if t.get(k)]
+    if same: rec["sameAs"] = same
+    return rec
+
+def track_rows(r):
+    out = []
+    for t in r["tracks"]:
+        out.append(f'<dt>Track</dt><dd>{e(t["title"])} ({e(t["version"])})</dd>')
+        if t.get("genre"): out.append(f'<dt>Genre</dt><dd>{e(t["genre"])}</dd>')
+        if t.get("bpm"): out.append(f'<dt>BPM</dt><dd>{t["bpm"]}</dd>')
+        out.append(f'<dt>Key</dt><dd>{e(key_s(t["key"])) if t.get("key") else "On Beatport from release day"}</dd>')
+    return "\n".join(out)
+
+def listen_links(r):
+    links = [(k, v) for k, v in r.get("links", {}).items() if k != "Beatport"]
+    if not links: return ""
+    return '<p class="note">Also on ' + " &middot; ".join(f'<a href="{e(v)}">{e(k)}</a>' for k, v in links) + "</p>\n"
+
+def played(r):
+    ps = [p for p in PLAYS if p["track"] == r["title"]]
+    if not ps: return ""
+    items = "; ".join(f'<a href="{e(p["url"])}">{e(p["dj"])}, {e(p["context"])}</a> ({nice(p["date"])})' for p in ps)
+    return f'<p class="note">Played by {items}.</p>\n'
+
 def release_page(i, r, today):
     url = f'{SITE}/releases/{r["slug"]}/'
     img = f'{SITE}/covers/{r["cat"].lower()}.jpg'
     out = r["out"] <= today
     when = nice(r["out"])
-    desc = f'{r["title"]} by {ARTIST}, {r["cat"]} on Redesign Records. Techno single, out {when}. Built for the underground.'
+    desc = f'{r["title"]} by {ARTIST}, {r["cat"]} on Redesign Records. Techno single, {"released" if out else "out"} {when}.'
     title = f'{r["title"]} by {ARTIST} ({r["cat"]}) | Redesign Records'
     alb = {"@type": "MusicAlbum", "@id": url + "#release", "name": r["title"], "alternateName": r["cat"],
            "albumReleaseType": "https://schema.org/SingleRelease", "byArtist": ARTIST_LD, "recordLabel": LABEL_LD,
            "datePublished": r["out"], "image": img, "genre": "Techno", "url": url, "numTracks": 1,
-           "track": {"@type": "MusicRecording", "name": f'{r["title"]} (Original Mix)', "byArtist": ARTIST_LD}}
-    if r["beatport"]: alb["sameAs"] = [r["beatport"]]
+           "track": [recording_ld(t, r) for t in r["tracks"]]}
+    if r.get("links"): alb["sameAs"] = list(r["links"].values())
     ld = {"@context": "https://schema.org", "@graph": [alb, {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Redesign Records", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": "Releases", "item": SITE + "/releases/"},
@@ -173,12 +203,13 @@ def release_page(i, r, today):
 <h1>{e(r["title"])}</h1>
 <p class="who"><a href="{ARTIST_URL}">{ARTIST}</a></p>
 <dl>
-<dt>Track</dt><dd>{e(r["title"])} (Original Mix)</dd>
+{track_rows(r)}
 <dt>Release date</dt><dd>{when}</dd>
+<dt>Label</dt><dd>Redesign Records</dd>
 <dt>Cover</dt><dd>Shot on Ibiza, {r["place"]}</dd>
 </dl>
 <div class="btns"><button class="btn ghost" id="play" aria-pressed="false">&#9654; Listen</button>{status_span(r, today)}</div>
-<audio id="aud" src="/assets/{r["teaser"]}" preload="none" playsinline></audio>
+{listen_links(r)}{played(r)}<audio id="aud" src="/assets/{r["teaser"]}" preload="none" playsinline></audio>
 <p class="note">Sebastiaan Hooft hosts <a href="{TMP_URL}">The Midnight Project</a>, a weekly techno discovery podcast. New episode every Wednesday, 6:00 CET.</p>
 </div>
 </article>
@@ -217,12 +248,13 @@ def hub(today):
 """
     return h
 
-if __name__ == "__main__":
-    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-    today = date.today().isoformat()
+def build(root, today):
     os.makedirs(os.path.join(root, "releases"), exist_ok=True)
     open(os.path.join(root, "releases", "index.html"), "w").write(hub(today))
     for i, r in enumerate(RELEASES):
         d = os.path.join(root, "releases", r["slug"]); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w").write(release_page(i, r, today))
-    print("wrote", 1 + len(RELEASES), "pages")
+    print("wrote", 1 + len(RELEASES), "release pages")
+
+if __name__ == "__main__":
+    build(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."), date.today().isoformat())

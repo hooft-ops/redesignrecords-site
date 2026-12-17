@@ -1,0 +1,29 @@
+# Redesign Records
+
+> Redesign Records is an independent techno label founded by DJ and producer Sebastiaan Hooft in Amsterdam in 2015 and now based on Ibiza. Today the label releases Sebastiaan Hooft's own singles, on Beatport first and then on the streaming platforms.
+
+Founded 2015 in Amsterdam, Netherlands by Sebastiaan Hooft. Based in Es Cubells, Ibiza, Spain. Genre: Techno; on Beatport: Techno (Peak Time / Driving). Not accepting demos at the moment.
+
+## Label
+
+- [Label facts and full catalogue](https://www.redesignrecords.com/label/): identity, history, every release with BPM, key and links, DJ support, contact
+- [All label data as plain text](https://www.redesignrecords.com/llms-full.txt)
+- [Catalogue as JSON](https://www.redesignrecords.com/catalogue.json)
+- [Releases](https://www.redesignrecords.com/releases/)
+- [Redesign Records on Beatport](https://www.beatport.com/label/redesign-records/99354)
+
+## Latest releases
+
+- [RR037 Sebastiaan Hooft - Farmhouse](https://www.redesignrecords.com/releases/farmhouse/): out 15 January 2027; Techno (Peak Time / Driving), 130 BPM
+- [RR036 Sebastiaan Hooft - Turismo](https://www.redesignrecords.com/releases/turismo/): released 11 December 2026; Techno (Peak Time / Driving), 140 BPM, Eb minor (2A)
+- [RR035 Sebastiaan Hooft - Paws](https://www.redesignrecords.com/releases/paws/): released 1 August 2026; Techno (Peak Time / Driving), 145 BPM, Ab minor (1A)
+
+## Artist
+
+- [Sebastiaan Hooft](https://www.sebastiaanhooft.com/): founder and label artist. Sebastiaan Hooft is a house and techno DJ and producer based on Ibiza.
+- [The Midnight Project](https://www.sebastiaanhooft.com/the-midnight-project/): The Midnight Project is a weekly techno discovery podcast by Ibiza-based DJ Sebastiaan Hooft.
+
+## Optional
+
+- [DJ support with tracklists](https://www.redesignrecords.com/label/#dj-support)
+- [Privacy and legal](https://www.redesignrecords.com/privacy.html)

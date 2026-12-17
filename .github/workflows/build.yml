@@ -1,0 +1,35 @@
+name: Rebuild label data
+
+# Regenerates release pages, /label/, llms.txt, llms-full.txt, catalogue.json and sitemap.xml
+# from data/catalogue.json. Runs on every push that touches the data or the tools, and once a day
+# so release-day changes ("out now", upcoming -> released) go live without anyone touching the site.
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/**", "tools/**"]
+  schedule:
+    - cron: "15 0 * * *"   # 01:15 Ibiza time in winter, just after midnight releases
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/build.py
+      - name: Commit if anything changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Rebuild label data ($(date -u +%F))"
+            git push
+          fi
