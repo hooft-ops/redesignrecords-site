@@ -1,1 +1,1 @@
-*.whl
+__pycache__/

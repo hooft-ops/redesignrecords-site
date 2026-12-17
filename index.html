@@ -227,6 +227,7 @@ h2.cat{font-size:15px;line-height:inherit;margin:0;letter-spacing:.08em;font-wei
 footer{padding:48px max(5vw,16px,calc((100% - 1240px)/2)) 40px;border-top:1px solid var(--g2);display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center;color:var(--g1);font-size:14px}
 footer .grp{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}footer .legal{color:var(--g1);text-decoration:underline;text-underline-offset:3px;padding:10px 0}footer .grp span,footer .grp a{color:var(--g1);font-size:14px;letter-spacing:0;font-weight:400}footer .legal:hover{color:#fff}
 footer img{height:22px;width:auto;opacity:.9}
+.pnote{margin:22px 0 0;font-weight:400;letter-spacing:.02em;text-wrap:pretty}.pnote a{color:inherit;text-decoration:underline;text-underline-offset:3px}.pnote a:hover{color:#fff}
 footer .rl a,.promo a,.demos a{text-decoration:underline;text-underline-offset:3px;color:inherit}footer .rl a:hover,.promo a:hover,.demos a:hover{color:#fff}
 
 
@@ -292,8 +293,8 @@ footer .rl a,.promo a,.demos a{text-decoration:underline;text-underline-offset:3
       <p class="sub">The places behind our covers, on the island.</p>
       <ul class="plist">
         <li><button class="prow" data-clip="rr037" aria-label="Watch the RR037 Farmhouse location"><img src="covers/thumbs/rr037.jpg" alt="" width="64" height="64" loading="lazy"><div><b>RR037 Farmhouse</b><span>38.99&deg; N &middot; 1.48&deg; E</span></div><em aria-hidden="true">See the place</em></button><div class="pacts"><button class="pact" data-listen="farmhouse">&#9654; Listen</button><span class="pact soon" data-buy="rr037" data-cls="pact" aria-disabled="true">Soon on Beatport</span><button class="pact ghost" data-cal="rr037">+ Calendar</button></div></li>
-        <li><button class="prow" data-clip="rr036" aria-label="Watch the RR036 Turismo location"><img src="covers/thumbs/rr036.jpg" alt="" width="64" height="64" loading="lazy"><div><b>RR036 Turismo</b><span>38.998&deg; N &middot; 1.397&deg; E</span></div><em aria-hidden="true">See the place</em></button><div class="pacts"><button class="pact" data-listen="turismo">&#9654; Listen</button><span class="pact soon" data-buy="rr036" data-cls="pact" aria-disabled="true">Soon on Beatport</span><button class="pact ghost" data-cal="rr036">+ Calendar</button></div></li>
-        <li><button class="prow" data-clip="rr035" aria-label="Watch the RR035 Paws location"><img src="covers/thumbs/rr035.jpg" alt="" width="64" height="64" loading="lazy"><div><b>RR035 Paws</b><span>38.884&deg; N &middot; 1.403&deg; E</span></div><em aria-hidden="true">See the place</em></button><div class="pacts"><button class="pact" data-listen="paws">&#9654; Listen</button><span class="pact soon" data-buy="rr035" data-cls="pact" aria-disabled="true">Buy on Beatport</span></div></li>
+        <li><button class="prow" data-clip="rr036" aria-label="Watch the RR036 Turismo location"><img src="covers/thumbs/rr036.jpg" alt="" width="64" height="64" loading="lazy"><div><b>RR036 Turismo</b><span>38.998&deg; N &middot; 1.397&deg; E</span></div><em aria-hidden="true">See the place</em></button><div class="pacts"><button class="pact" data-listen="turismo">&#9654; Listen</button><a class="pact" data-buy="rr036" data-cls="pact" href="https://www.beatport.com/release/turismo/7761754">Buy on Beatport</a><button class="pact ghost" data-cal="rr036">+ Calendar</button></div></li>
+        <li><button class="prow" data-clip="rr035" aria-label="Watch the RR035 Paws location"><img src="covers/thumbs/rr035.jpg" alt="" width="64" height="64" loading="lazy"><div><b>RR035 Paws</b><span>38.884&deg; N &middot; 1.403&deg; E</span></div><em aria-hidden="true">See the place</em></button><div class="pacts"><button class="pact" data-listen="paws">&#9654; Listen</button><a class="pact" data-buy="rr035" data-cls="pact" href="https://www.beatport.com/release/paws/7193444">Buy on Beatport</a></div></li>
       </ul>
     </div>
     <div class="rv">
@@ -323,6 +324,7 @@ footer .rl a,.promo a,.demos a{text-decoration:underline;text-underline-offset:3
     <ul class="names rv" id="names"><li>Sebastiaan Hooft</li><li>Haddock</li><li>Misjn</li><li>Charles Mooyaart</li><li>Slim Black</li><li>Fabio Salvati</li><li>Hans J</li><li>Saints (CL)</li><li>Paula Sanz</li><li>Raftek</li><li>Silvius</li><li>Laybe</li><li>Bruno Power</li><li>Emison</li></ul>
     <h2 class="cat rv" style="margin:clamp(48px,7vw,96px) 0 22px">Our music has been played by</h2>
     <ul class="names played rv" id="played"><li>Carl Cox</li><li>Joris Voorn</li><li>Paco Osuna</li><li>Belocca</li><li>T78</li><li>XABI ONLY</li></ul>
+    <p class="cat rv pnote">Joris Voorn played Gentry at <a href="https://www.1001tracklists.com/tracklist/rqgdspk/joris-voorn-area-w-awakenings-festival-netherlands-2023-07-08.html">Awakenings</a> in 2023. T78 played Let&rsquo;s Go on <a href="https://www.1001tracklists.com/tracklist/1kx4shz9/t78-onlybombs-059-2025-08-04.html">#onlybombs</a>. XABI ONLY played <a href="releases/paws/">Paws</a>, <a href="releases/turismo/">Turismo</a> and <a href="releases/farmhouse/">Farmhouse</a> on Journeys.</p>
   </div>
 </section>
 
@@ -565,8 +567,8 @@ aud.addEventListener('play',ui);aud.addEventListener('pause',ui);
  const stamp=()=>new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
  const ics=(uid,body,tz)=>'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Redesign Records//redesignrecords.com//EN\r\nCALSCALE:GREGORIAN\r\n'+(tz?TZ:'')+'BEGIN:VEVENT\r\nUID:'+uid+'@redesignrecords.com\r\nDTSTAMP:'+stamp()+'\r\n'+body+'END:VEVENT\r\nEND:VCALENDAR\r\n';
  const CAL={
-  rr036:()=>['redesign-rr036-turismo.ics',ics('rr036','DTSTART;VALUE=DATE:20261211\r\nDTEND;VALUE=DATE:20261212\r\nSUMMARY:Sebastiaan Hooft - Turismo (RR036) out on Beatport\r\nURL:'+LABEL_BP+'\r\nDESCRIPTION:Redesign Records. Built for the underground.\r\n')],
-  rr037:()=>['redesign-rr037-farmhouse.ics',ics('rr037','DTSTART;VALUE=DATE:20270115\r\nDTEND;VALUE=DATE:20270116\r\nSUMMARY:Sebastiaan Hooft - Farmhouse (RR037) out on Beatport\r\nURL:'+LABEL_BP+'\r\nDESCRIPTION:Redesign Records. Built for the underground.\r\n')],
+  rr036:()=>['redesign-rr036-turismo.ics',ics('rr036','DTSTART;VALUE=DATE:20261211\r\nDTEND;VALUE=DATE:20261212\r\nSUMMARY:Sebastiaan Hooft - Turismo (RR036) out on Beatport\r\nURL:https://www.redesignrecords.com/releases/turismo/\r\nDESCRIPTION:Redesign Records. Built for the underground.\r\n')],
+  rr037:()=>['redesign-rr037-farmhouse.ics',ics('rr037','DTSTART;VALUE=DATE:20270115\r\nDTEND;VALUE=DATE:20270116\r\nSUMMARY:Sebastiaan Hooft - Farmhouse (RR037) out on Beatport\r\nURL:https://www.redesignrecords.com/releases/farmhouse/\r\nDESCRIPTION:Redesign Records. Built for the underground.\r\n')],
   tmp:()=>['the-midnight-project.ics',ics('the-midnight-project','DTSTART;TZID=Europe/Amsterdam:20261209T060000\r\nDURATION:PT1H\r\nRRULE:FREQ=WEEKLY;BYDAY=WE\r\nSUMMARY:The Midnight Project - new episode\r\nURL:https://www.sebastiaanhooft.com/the-midnight-project/\r\nDESCRIPTION:A weekly techno discovery podcast by Ibiza-based DJ Sebastiaan Hooft.\r\n',true)]};
  document.querySelectorAll('[data-cal]').forEach(b=>{const k=b.dataset.cal;if(REL[k]&&Date.now()>=Date.parse(REL[k].out)){b.remove();return}
    b.addEventListener('click',e=>{e.stopPropagation();const[f,t]=CAL[k]();const a=document.createElement('a');a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(t);a.download=f;document.body.appendChild(a);a.click();a.remove()})});}

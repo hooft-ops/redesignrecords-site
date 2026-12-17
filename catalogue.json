@@ -165,7 +165,8 @@
      "title": "Farmhouse",
      "version": "Original Mix",
      "bpm": 130,
-     "genre": "Techno (Peak Time / Driving)"
+     "genre": "Techno (Peak Time / Driving)",
+     "length": "5:56"
     }
    ],
    "links": {},
@@ -188,7 +189,8 @@
      "key": "Eb minor",
      "genre": "Techno (Peak Time / Driving)",
      "beatport_track": "https://www.beatport.com/track/turismo/31462654",
-     "spotify_track": "https://open.spotify.com/track/05ZdcpKn8h31ACDEMD2h9I"
+     "spotify_track": "https://open.spotify.com/track/05ZdcpKn8h31ACDEMD2h9I",
+     "length": "3:27"
     }
    ],
    "links": {
@@ -216,7 +218,8 @@
      "key": "Ab minor",
      "genre": "Techno (Peak Time / Driving)",
      "beatport_track": "https://www.beatport.com/track/paws/29704643",
-     "spotify_track": "https://open.spotify.com/track/6nTYzWe0zlcNKWpoTFbZz4"
+     "spotify_track": "https://open.spotify.com/track/6nTYzWe0zlcNKWpoTFbZz4",
+     "length": "4:13"
     }
    ],
    "links": {

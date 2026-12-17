@@ -18,4 +18,6 @@ Buy buttons: every Beatport button for a new release is driven by `REL` in `inde
 
 Label data (`data/catalogue.json`) is the single source for the release pages (`releases/`), the label facts page `/label/` (not in the menu, open to everyone), `/llms.txt`, `/llms-full.txt`, `/catalogue.json` and `sitemap.xml`. Edit the JSON and run `python3 tools/build.py`. A GitHub Action (`.github/workflows/build.yml`) also runs it on every push to `data/` or `tools/` and once a day, so release-day texts switch by themselves.
 
-For a new release: add it at the top of `releases` in `data/catalogue.json` with `"page": true` (cover and teaser as above), drop `"page"` from the oldest of the three featured, and add the footer release links in `index.html`. Only enter facts you can source (Beatport for BPM, key and genre). Never describe how a track sounds. The Beatport button on each page follows the same date rules as `REL`.
+For a new release: add it at the top of `releases` in `data/catalogue.json` with `"page": true` (cover and teaser as above), drop `"page"` from the oldest of the three featured, and add the footer release links in `index.html`. Only enter facts you can source (Beatport for BPM, key and genre; plays only with a public tracklist). Never describe how a track sounds. The Beatport button on each page follows the same date rules as `REL`.
+
+Release data in `RELEASES`: BPM, key (with Camelot) and length as Beatport lists them; `played` only from a public tracklist (DJ, show, tracklist URL). A `.ics` calendar file is written for unreleased releases.
