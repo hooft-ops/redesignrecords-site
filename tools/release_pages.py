@@ -13,7 +13,7 @@ ARTIST_URL = "https://www.sebastiaanhooft.com/"
 LABEL_BP = "https://www.beatport.com/label/redesign-records/99354"
 TMP_URL = "https://www.sebastiaanhooft.com/the-midnight-project/"
 
-RELEASES = [  # newest first; bpm/key/length as on Beatport (leave "" to hide a row); played = (DJ, show, tracklist URL) from a public tracklist only
+RELEASES = [  # newest first; bpm/key/length as on Beatport, or from the master until Beatport lists it (leave "" to hide a row); played = (DJ, show, tracklist URL) from a public tracklist only
     dict(cat="RR037", title="Farmhouse", slug="farmhouse", out="2027-01-15", tz="+01:00",
          beatport="", preorder_from="", exclusive_until="", teaser="farmhouse-teaser.mp3", bpm=130, key="", length="5:56",
          played=("XABI ONLY", "Journeys 495", "https://www.1001tracklists.com/tracklist/15wpywm1/xabi-only-journeys-495-2026-12-10.html"),
@@ -91,7 +91,7 @@ else if(d.excl&&now<Date.parse(d.excl)){t='Beatport exclusive';href=d.url||d.lab
 const n=document.createElement(href?'a':'span');n.className=href?d.cls:d.cls+' soon';n.textContent=t;if(href)n.href=href;else n.setAttribute('aria-disabled','true');el.replaceWith(n)});
 document.querySelectorAll('[data-when]').forEach(el=>{if(Date.now()>=Date.parse(el.dataset.when))el.textContent=el.dataset.after});
 const a=new Audio();a.preload='none';let cur=null;const setB=(b,on)=>{b.innerHTML=on?'&#10074;&#10074; Pause':'&#9654; Listen';b.setAttribute('aria-pressed',on)};
-document.querySelectorAll('[data-src]').forEach(b=>b.addEventListener('click',()=>{if(cur===b&&!a.paused){a.pause();return}if(cur&&cur!==b)setB(cur,false);if(cur!==b){a.src=b.dataset.src;cur=b}a.play()}));
+document.querySelectorAll('[data-src]').forEach(b=>b.addEventListener('click',()=>{if(cur===b&&!a.paused){a.pause();return}if(cur&&cur!==b)setB(cur,false);if(cur!==b){a.src=b.dataset.src;cur=b}a.play().catch(()=>{})}));
 a.addEventListener('play',()=>cur&&setB(cur,true));a.addEventListener('pause',()=>cur&&setB(cur,false));a.addEventListener('ended',()=>cur&&setB(cur,false));
 document.querySelectorAll('[data-hide-from]').forEach(el=>{if(Date.now()>=Date.parse(el.dataset.hideFrom))el.remove()});
 </script>"""
