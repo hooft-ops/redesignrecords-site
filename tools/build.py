@@ -5,9 +5,10 @@ and once a day, so "out now" texts and the llms files follow the release dates b
 import os, sys
 from datetime import date
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import release_pages, knowledge
+import release_pages, knowledge, featured
 
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 today = date.today().isoformat()
 release_pages.build(root, today)
 knowledge.build(root, today)
+featured.build(root)
