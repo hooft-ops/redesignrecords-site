@@ -123,7 +123,8 @@ h2.cat{font-size:15px;line-height:inherit;margin:0;letter-spacing:.08em;font-wei
 .latest{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
 .latest .cover{aspect-ratio:1;background:var(--g3);transform:scale(calc(1 + var(--k)*.012))}
 .cat{font-weight:700;letter-spacing:.08em;font-size:15px;color:var(--g1)}
-.latest .ttl{font-size:clamp(44px,8vw,104px);line-height:.95;margin:10px 0 6px;font-weight:900;text-transform:uppercase}
+.latest>div{container-type:inline-size;min-width:0}
+.latest .ttl{font-size:clamp(32px,min(max(44px,8vw),calc(100cqi / var(--n,7) * 1.3)),104px);line-height:.95;margin:10px 0 6px;font-weight:900;text-transform:uppercase}
 .latest .who{font-size:clamp(18px,2vw,22px);margin:0 0 22px}
 .date{display:inline-block;border:1px solid var(--g2);padding:8px 14px;font-size:15px;margin-bottom:26px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
@@ -245,7 +246,7 @@ footer .rl a,.promo a,.demos a{text-decoration:underline;text-underline-offset:3
 <header class="top">
   <a href="#top" aria-label="Redesign Records, back to top"><img src="assets/redesign-logo-white.png" alt="Redesign"></a>
   <nav>
-    <a href="#latest">Turismo</a>
+    <a href="#latest" id="navfeat">Turismo</a>
     <a href="releases/" class="keep">Releases</a>
     <a href="#places" class="keep">Places</a>
     <a href="#artists">Artists</a>
@@ -260,7 +261,7 @@ footer .rl a,.promo a,.demos a{text-decoration:underline;text-underline-offset:3
   <div class="core">
     <h1 class="logo mission" id="logo"><span class="vh">Redesign Records. Built for the underground.</span><span class="mw" id="mw" aria-hidden="true">Built</span></h1>
     <div class="steps" id="steps" aria-hidden="true"></div>
-    <button class="sound" id="sound" aria-pressed="false" aria-label="Play RR036 Turismo with sound"><span class="pic" aria-hidden="true"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></span><span class="stxt"><b id="slabel">Play Turismo</b><small id="ssub">Sound on &middot; the words move to the beat</small></span></button>
+    <button class="sound" id="sound" aria-pressed="false" aria-label="Play RR036 Turismo"><span class="pic" aria-hidden="true"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></span><span class="stxt"><b id="slabel">Play Turismo</b><small id="ssub">Sound on &middot; the words move to the beat</small></span></button>
     <div class="np" id="np" hidden aria-live="polite"></div>
   </div>
   <p class="skyhint">The real sky over Es Cubells, right now. Tap a star.</p>
@@ -270,18 +271,20 @@ footer .rl a,.promo a,.demos a{text-decoration:underline;text-underline-offset:3
 <div class="tick" aria-hidden="true"><div id="tick"></div></div>
 
 <section class="band" id="latest">
-  <div class="wrap latest">
+  <div class="wrap latest" id="feat">
+    <!--feat-->
     <a class="kb cover rv" href="releases/turismo/" aria-label="RR036 Turismo, release page"><img src="covers/rr036.jpg" alt="RR036 Sebastiaan Hooft, Turismo cover" width="800" height="800"></a>
     <div class="rv">
-      <div class="cat">RR036 &middot; Out now</div>
-      <h2 class="ttl">Turismo</h2>
+      <div class="cat">RR036</div>
+      <h2 class="ttl" style="--n:7">Turismo</h2>
       <p class="who">Sebastiaan Hooft</p>
-      <div class="date">Out 11 December 2026</div>
+      <div class="date">Released 11 December 2026</div>
       <div class="btns">
         <a class="btn" data-buy="rr036" data-cls="btn" href="https://www.beatport.com/release/turismo/7761754">Buy on Beatport</a>
         <a class="btn ghost" href="releases/turismo/">Release info</a>
       </div>
     </div>
+    <!--/feat-->
   </div>
 </section>
 
@@ -518,8 +521,9 @@ const REL={ // url = the track page on Beatport (one link per release); dates as
   rr037:{url:'',out:'2027-01-15T00:00:00+01:00',preorderFrom:'',exclusiveUntil:''}};
 const relState=k=>{const r=REL[k],now=Date.now(),on=d=>d&&now>=Date.parse(d);
   if(now<Date.parse(r.out))return r.url&&on(r.preorderFrom)?{t:'Pre-order on Beatport',href:r.url}:{t:'Soon on Beatport'};
-  if(r.exclusiveUntil&&now<Date.parse(r.exclusiveUntil))return{t:'Beatport exclusive',href:r.url||LABEL_BP};
-  return{t:'Buy on Beatport',href:r.url||LABEL_BP}};
+  if(!r.url)return{t:'Redesign on Beatport',href:LABEL_BP};
+  if(r.exclusiveUntil&&now<Date.parse(r.exclusiveUntil))return{t:'Beatport exclusive',href:r.url};
+  return{t:'Buy on Beatport',href:r.url}};
 const buyHTML=(k,cls)=>{const st=relState(k);return st.href?`<a class="${cls}" href="${esc(st.href)}">${st.t}</a>`:`<span class="${cls} soon" aria-disabled="true">${st.t}</span>`};
 document.querySelectorAll('[data-buy]').forEach(el=>{el.outerHTML=buyHTML(el.dataset.buy,el.dataset.cls)});
 
@@ -528,6 +532,13 @@ const btn=document.getElementById('sound'),lab=document.getElementById('slabel')
 const TR={paws:{src:'assets/paws-teaser.mp3',name:'RR035 Paws',short:'Paws',sub:'RR035',when:'1 August',rel:'rr035'},turismo:{src:'assets/turismo-teaser.mp3',name:'RR036 Turismo',short:'Turismo',sub:'RR036',when:'11 December',rel:'rr036'},farmhouse:{src:'assets/farmhouse-teaser.mp3',name:'RR037 Farmhouse',short:'Farmhouse',sub:'RR037',when:'15 January',rel:'rr037'}};
 const ORDER=Object.keys(TR);let radio=false;const np=document.getElementById('np');
 let curT='turismo';
+// featured = newest release that is out; switches by itself at the release moment (tools/featured.py does the same in the HTML)
+{const f=[...ORDER].reverse().find(k=>isOut(REL[TR[k].rel].out));
+ if(f&&f!==curT){const t=TR[f],k=t.rel,el=document.getElementById('feat'),
+  when=new Date(REL[k].out).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Madrid'});
+  curT=f;aud.src=t.src;lab.textContent='Play '+t.short;btn.setAttribute('aria-label','Play '+t.name);
+  const nv=document.getElementById('navfeat');if(nv)nv.textContent=t.short;
+  el.innerHTML=`<a class="kb cover" href="releases/${f}/" aria-label="${t.name}, release page"><img src="covers/${k}.jpg" alt="${t.sub} Sebastiaan Hooft, ${t.short} cover" width="800" height="800"></a><div><div class="cat">${t.sub}</div><h2 class="ttl" style="--n:${t.short.length}">${t.short}</h2><p class="who">Sebastiaan Hooft</p><div class="date">Released ${when}</div><div class="btns">${buyHTML(k,'btn')}<a class="btn ghost" href="releases/${f}/">Release info</a></div></div>`}}
 const ui=()=>{const on=!aud.paused,t=TR[curT];btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',(on?'Pause ':'Play ')+t.name);lab.textContent=on?'Pause '+t.short:'Play '+t.short;sub.innerHTML=on?t.sub+' &middot; '+(isOut(REL[t.rel].out)?'out now':'out '+t.when)+(radio?' &middot; label radio':''):'Sound on &middot; the words move to the beat';
   if(on||!np.hidden){np.hidden=false;np.innerHTML=`<img src="covers/thumbs/${t.rel}.jpg" alt="" width="44" height="44"><span><b>${t.name}</b><small>${radio?'Next: '+TR[ORDER[(ORDER.indexOf(curT)+1)%ORDER.length]].short:'Sebastiaan Hooft'}</small></span>`+buyHTML(t.rel,'pact')}
   document.querySelectorAll('[data-listen]').forEach(b=>{const me=on&&b.dataset.listen===curT;b.setAttribute('aria-pressed',me);b.innerHTML=me?'&#10073;&#10073; Pause':'&#9654; Listen'})};
